@@ -1,0 +1,57 @@
+.three-viewer {
+    position: relative;
+    min-height: 420px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+}
+
+.three-viewer__canvas {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+}
+
+.three-viewer canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.three-viewer__state {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    max-width: min(360px, calc(100% - 32px));
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.78);
+    color: #fff;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.three-viewer__state.is-hidden {
+    display: none;
+}
+
+.three-viewer__reset {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.86);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    padding: 8px 12px;
+}
+
+@media (max-width: 720px) {
+    .three-viewer,
+    .three-viewer__canvas {
+        min-height: 320px;
+    }
+}

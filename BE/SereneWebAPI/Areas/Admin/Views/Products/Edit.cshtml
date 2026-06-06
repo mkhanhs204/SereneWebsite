@@ -1,0 +1,31 @@
+@model AdminProductFormViewModel
+@{
+    ViewData["Title"] = "Sửa sản phẩm";
+}
+
+<section class="form-page wide">
+    <div class="filter-bar" style="justify-content:space-between;">
+        <h1>Sửa sản phẩm</h1>
+        @if (Model.ProductId.HasValue)
+        {
+            <a class="button primary" asp-area="Admin" asp-controller="ProductFit" asp-action="Edit" asp-route-productId="@Model.ProductId.Value">
+                Quản lý dữ liệu kích cỡ
+            </a>
+        }
+    </div>
+    @if (Model.ProductId.HasValue)
+    {
+        <section class="panel" style="margin-bottom:1.5rem;">
+            <div class="filter-bar" style="justify-content:space-between; align-items:center;">
+                <div>
+                    <h2>Dữ liệu AI Cố vấn kích cỡ</h2>
+                    <p class="muted">Nhập hồ sơ kích cỡ và số đo trang phục. Nếu không, khách hàng sẽ thấy thông báo "Sản phẩm này chưa có số đo kích cỡ."</p>
+                </div>
+                <a class="button primary" asp-area="Admin" asp-controller="ProductFit" asp-action="Edit" asp-route-productId="@Model.ProductId.Value">
+                    Mở bảng size
+                </a>
+            </div>
+        </section>
+    }
+    <partial name="_ProductForm" model="Model" />
+</section>

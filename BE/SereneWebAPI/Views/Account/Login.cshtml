@@ -1,0 +1,53 @@
+@model LoginViewModel
+@{
+    Layout = "~/Views/Shared/_AccountLayout.cshtml";
+    ViewData["Title"] = "Login";
+}
+
+<div class="acct-header">
+    <h1>Welcome <em>Back</em></h1>
+    <p>Sign in to continue your journey with Serene.</p>
+</div>
+
+<form asp-action="GoogleLogin" method="post" class="acct-form acct-external-form">
+    <input name="returnUrl" value="@Model.ReturnUrl" type="hidden" />
+    <button class="acct-google-submit" type="submit">
+        <span class="acct-google-mark">G</span>
+        Continue with Google
+    </button>
+</form>
+
+<div class="acct-divider"><span>or</span></div>
+
+<form asp-action="Login" method="post" class="acct-form" id="loginForm">
+    <input asp-for="ReturnUrl" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="acct-validation-summary"></div>
+
+    <div class="acct-field">
+        <label class="acct-field-label" asp-for="Email">Email address</label>
+        <input asp-for="Email" autocomplete="username email" placeholder="you@example.com" required />
+        <span asp-validation-for="Email"></span>
+    </div>
+
+    <div class="acct-field">
+        <label class="acct-field-label" asp-for="Password">Password</label>
+        <input asp-for="Password" autocomplete="current-password" placeholder="••••••••" required />
+        <span asp-validation-for="Password"></span>
+    </div>
+
+    <label class="acct-check">
+        <input asp-for="RememberMe" />
+        <span>Remember me</span>
+    </label>
+
+    <button class="acct-submit" type="submit">Sign In</button>
+</form>
+
+<div class="acct-footer-links">
+    <a asp-action="ForgotPassword">Forgot your password?</a>
+    <a asp-action="ResendVerification">Resend verification email</a>
+    <div class="acct-divider"><span>or</span></div>
+    <span style="font-size:.85rem;color:var(--clr-muted)">Don't have an account?
+        <a asp-action="Register" class="acct-link-primary">Create one</a>
+    </span>
+</div>

@@ -1,0 +1,212 @@
+@model AdminProductFitDataViewModel
+@{
+    ViewData["Title"] = "Dữ liệu kích cỡ sản phẩm";
+}
+
+<section class="form-page wide">
+    <div class="filter-bar" style="justify-content:space-between;">
+        <div>
+            <h1>Dữ liệu kích cỡ</h1>
+            <p class="muted">@Model.ProductName</p>
+        </div>
+        <a class="button" asp-area="Admin" asp-controller="Products" asp-action="Edit" asp-route-id="@Model.ProductId">Quay lại sản phẩm</a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert error">@TempData["ErrorMessage"]</div>
+    }
+
+    <section class="panel">
+        <div class="filter-bar" style="justify-content:space-between; align-items:flex-start;">
+            <div>
+                <h2>3D Product Preview</h2>
+                <p class="muted">Táº¡o model GLB tá»« áº£nh sáº£n pháº©m Ä‘á»ƒ customer xoay 360 Ä‘á»™ trong phÃ²ng thá»­ Ä‘á»“.</p>
+                @if (Model.LatestProduct3DAsset != null)
+                {
+                    <p class="muted">
+                        Tráº¡ng thÃ¡i: <strong>@Model.LatestProduct3DAsset.Status</strong>
+                        @if (!string.IsNullOrWhiteSpace(Model.LatestProduct3DAsset.ErrorMessage))
+                        {
+                            <span> - @Model.LatestProduct3DAsset.ErrorMessage</span>
+                        }
+                    </p>
+                }
+            </div>
+            <div class="filter-bar">
+                <form asp-area="Admin" asp-controller="Product3D" asp-action="Generate" method="post">
+                    <input type="hidden" name="productId" value="@Model.ProductId" />
+                    <button class="button primary" type="submit">Generate 3D Product</button>
+                </form>
+                <form asp-area="Admin" asp-controller="Product3D" asp-action="Generate" method="post">
+                    <input type="hidden" name="productId" value="@Model.ProductId" />
+                    <input type="hidden" name="regenerate" value="true" />
+                    <button class="button" type="submit">Regenerate</button>
+                </form>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.LatestProduct3DAsset?.ModelUrl))
+        {
+            @await Html.PartialAsync("_ThreeDViewer", Url.Action("ProductModel", "ThreeDAsset", new { area = "", assetId = Model.LatestProduct3DAsset.Product3DAssetId }))
+        }
+        else if (Model.LatestProduct3DAsset?.Status is ThreeDAssetStatus.Pending or ThreeDAssetStatus.Processing)
+        {
+            <div class="alert success" id="product-3d-polling">
+                Đang tạo model 3D thật từ Tripo3D. Trang sẽ tự cập nhật khi provider trả kết quả.
+            </div>
+        }
+    </section>
+
+    <form method="post" class="form-stack">
+        <input asp-for="ProductId" type="hidden" />
+        <input asp-for="ProductName" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="validation"></div>
+
+        <section class="panel">
+            <h2>Hồ sơ kích cỡ</h2>
+            <div class="grid three">
+                <label>
+                    Loại trang phục
+                    <select asp-for="GarmentType" asp-items="EnumDisplayHelper.GetSelectList<GarmentType>()"></select>
+                </label>
+                <label>
+                    Kiểu form
+                    <select asp-for="FitType" asp-items="EnumDisplayHelper.GetSelectList<ProductFitType>()"></select>
+                </label>
+                <label>
+                    Độ co giãn vải
+                    <select asp-for="FabricStretch" asp-items="EnumDisplayHelper.GetSelectList<FabricStretch>()"></select>
+                </label>
+            </div>
+            <div class="grid three">
+                <label>
+                    Độ dày vải
+                    <select asp-for="FabricThickness" asp-items="EnumDisplayHelper.GetSelectList<FabricThickness>()"></select>
+                </label>
+                <label>
+                    Độ rũ vải
+                    <select asp-for="FabricDrape" asp-items="EnumDisplayHelper.GetSelectList<FabricDrape>()"></select>
+                </label>
+                <label>
+                    Điểm co giãn
+                    <input asp-for="StretchScore" type="number" min="1" max="10" />
+                    <span asp-validation-for="StretchScore"></span>
+                </label>
+            </div>
+            <div class="grid three">
+                <label>
+                    Độ mềm
+                    <input asp-for="SoftnessScore" type="number" min="1" max="10" />
+                    <span asp-validation-for="SoftnessScore"></span>
+                </label>
+                <label>
+                    Độ thoáng khí
+                    <input asp-for="BreathabilityScore" type="number" min="1" max="10" />
+                    <span asp-validation-for="BreathabilityScore"></span>
+                </label>
+                <label>
+                    Độ ấm
+                    <input asp-for="WarmthScore" type="number" min="1" max="10" />
+                    <span asp-validation-for="WarmthScore"></span>
+                </label>
+            </div>
+            <label>
+                Ghi chú kích cỡ
+                <textarea asp-for="Notes" rows="3"></textarea>
+                <span asp-validation-for="Notes"></span>
+            </label>
+        </section>
+
+        <section class="panel">
+            <h2>Bảng size</h2>
+            <p class="muted">Các số đo dưới đây là số đo trang phục tính bằng centimet. Vòng ngực, eo, và hông được sử dụng bởi hệ thống AI phân tích kích cỡ.</p>
+
+            <div style="overflow-x:auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Size</th>
+                            <th>Ngực</th>
+                            <th>Vai</th>
+                            <th>Tay áo</th>
+                            <th>Dài áo</th>
+                            <th>Eo (thường)</th>
+                            <th>Eo (giãn)</th>
+                            <th>Hông</th>
+                            <th>Đùi</th>
+                            <th>Dài quần</th>
+                            <th>Đáy quần</th>
+                            <th>Ghi chú</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var i = 0; i < Model.SizeMeasurements.Count; i++)
+                        {
+                            <tr>
+                                <td>
+                                    <input asp-for="SizeMeasurements[i].ProductSizeMeasurementId" type="hidden" />
+                                    <input asp-for="SizeMeasurements[i].Size" style="min-width:64px;" />
+                                </td>
+                                <td><input asp-for="SizeMeasurements[i].Chest" type="number" step="0.1" style="min-width:88px;" /></td>
+                                <td><input asp-for="SizeMeasurements[i].Shoulder" type="number" step="0.1" style="min-width:88px;" /></td>
+                                <td><input asp-for="SizeMeasurements[i].SleeveLength" type="number" step="0.1" style="min-width:88px;" /></td>
+                                <td><input asp-for="SizeMeasurements[i].TopLength" type="number" step="0.1" style="min-width:88px;" /></td>
+                                <td><input asp-for="SizeMeasurements[i].WaistRelaxed" type="number" step="0.1" style="min-width:88px;" /></td>
+                                <td><input asp-for="SizeMeasurements[i].WaistStretched" type="number" step="0.1" style="min-width:88px;" /></td>
+                                <td><input asp-for="SizeMeasurements[i].Hip" type="number" step="0.1" style="min-width:88px;" /></td>
+                                <td><input asp-for="SizeMeasurements[i].Thigh" type="number" step="0.1" style="min-width:88px;" /></td>
+                                <td><input asp-for="SizeMeasurements[i].PantsLength" type="number" step="0.1" style="min-width:88px;" /></td>
+                                <td><input asp-for="SizeMeasurements[i].Inseam" type="number" step="0.1" style="min-width:88px;" /></td>
+                                <td><input asp-for="SizeMeasurements[i].MeasurementNote" style="min-width:180px;" /></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="filter-bar">
+            <button class="button primary" type="submit">Lưu dữ liệu kích cỡ</button>
+            <a class="button" asp-area="Admin" asp-controller="Products" asp-action="Edit" asp-route-id="@Model.ProductId">Hủy</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    @if (Model.LatestProduct3DAsset?.Status is ThreeDAssetStatus.Pending or ThreeDAssetStatus.Processing)
+    {
+        <script>
+            const product3DStatusUrl = '@Url.Action("Status", "Product3D", new { area = "Admin", assetId = Model.LatestProduct3DAsset.Product3DAssetId })';
+            const product3DMessage = document.getElementById('product-3d-polling');
+
+            async function pollProduct3D() {
+                const response = await fetch(product3DStatusUrl, { headers: { 'Accept': 'application/json' } });
+                const data = await response.json();
+
+                if (!data.success) {
+                    if (product3DMessage) product3DMessage.textContent = data.message || 'Không thể cập nhật trạng thái 3D.';
+                    window.setTimeout(pollProduct3D, 8000);
+                    return;
+                }
+
+                if (product3DMessage) {
+                    product3DMessage.textContent = `Trạng thái 3D: ${data.status}`;
+                }
+
+                if (data.status === 'Completed' || data.status === 'Failed') {
+                    window.location.reload();
+                    return;
+                }
+
+                window.setTimeout(pollProduct3D, 8000);
+            }
+
+            window.setTimeout(pollProduct3D, 3000);
+        </script>
+    }
+}

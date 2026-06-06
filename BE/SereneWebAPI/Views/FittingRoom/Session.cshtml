@@ -1,0 +1,285 @@
+@model FittingRoomSessionViewModel
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "Phiên thử đồ";
+    ViewData["ActiveMenu"] = "FittingRoom";
+    var session = Model.Session;
+    var product = session.Product;
+    var resultImage = session.TryOnResult?.ResultImageUrl;
+    var userImage = session.TryOnResult?.UserImageUrl;
+    var productImage = product.TryOnImageUrl ?? product.ThumbnailUrl ?? product.Images.OrderBy(i => i.DisplayOrder).FirstOrDefault()?.ImageUrl;
+    var preview = resultImage ?? userImage ?? productImage;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/tryon.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/fitting-room.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/fabric-feel.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/fit-feedback.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/ai-advisor.css" asp-append-version="true" />
+}
+
+<section class="tryon-page fitting-room-page">
+    <div class="tryon-shell">
+        <header class="tryon-hero fitting-hero">
+            <div>
+                <p class="tryon-kicker">Phiên thử đồ đã lưu</p>
+                <h1 class="tryon-title">@product.Name</h1>
+                <p class="tryon-subtitle">@session.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</p>
+            </div>
+            <span id="fitting-status" class="tryon-status @session.Status.ToString().ToLowerInvariant()">@session.Status</span>
+        </header>
+
+        <div class="fitting-room-tabs" role="tablist" aria-label="Fitting room sections">
+            <button class="fitting-room-tab is-active" type="button" data-fitting-tab="tryon">Ảnh Try-On</button>
+            <button class="fitting-room-tab" type="button" data-fitting-tab="preview3d">AI 360 Preview</button>
+            <button class="fitting-room-tab" type="button" data-fitting-tab="size">Size Analysis</button>
+            <button class="fitting-room-tab" type="button" data-fitting-tab="advisor">AI Advisor</button>
+        </div>
+
+        <div class="fitting-session-grid">
+            <section class="tryon-result-panel fitting-preview-panel">
+                <div class="fitting-room-panel is-active" data-fitting-panel="tryon">
+                @if (session.Status == FittingRoomSessionStatus.TryOnProcessing)
+                {
+                    <div class="tryon-loader" aria-label="Processing"></div>
+                    <p class="tryon-muted">Đang xử lý ảnh thử đồ ảo của bạn.</p>
+                }
+                else if (session.Status == FittingRoomSessionStatus.Failed)
+                {
+                    <p class="tryon-muted">@(session.TryOnResult?.ErrorMessage ?? "Phiên thử đồ này đã thất bại.")</p>
+                }
+                else if (!string.IsNullOrWhiteSpace(preview))
+                {
+                    <img class="tryon-preview fitting-session-preview" src="@preview" alt="@product.Name" />
+                }
+                else
+                {
+                    <p class="tryon-muted">Chưa có ảnh xem trước.</p>
+                }
+                </div>
+                @if (session.TryOnResult?.Status == TryOnStatus.Completed && !string.IsNullOrWhiteSpace(resultImage))
+                {
+                    <div class="fitting-3d-block fitting-room-panel" data-fitting-panel="preview3d">
+                        <h2>AI 360 Preview</h2>
+                        @if (Model.TryOn3DAsset?.Status == ThreeDAssetStatus.Completed && !string.IsNullOrWhiteSpace(Model.TryOn3DAsset.ModelUrl))
+                        {
+                            @await Html.PartialAsync("_ThreeDViewer", Url.Action("TryOnModel", "ThreeDAsset", new { assetId = Model.TryOn3DAsset.TryOn3DAssetId }))
+                        }
+                        else if (Model.TryOn3DAsset?.Status is ThreeDAssetStatus.Pending or ThreeDAssetStatus.Processing)
+                        {
+                            <div class="tryon-loader" aria-label="Processing"></div>
+                            <p class="tryon-muted">Äang táº¡o preview 360 tá»« áº£nh thá»­ Ä‘á»“.</p>
+                        }
+                        else if (Model.TryOn3DAsset?.Status == ThreeDAssetStatus.Failed)
+                        {
+                            <p class="tryon-muted">@(Model.TryOn3DAsset.ErrorMessage ?? "KhÃ´ng thá»ƒ táº¡o preview 360.")</p>
+                            <form asp-controller="TryOn3D" asp-action="Generate" asp-route-tryOnResultId="@session.TryOnResult.TryOnResultId" method="post">
+                                <input type="hidden" name="regenerate" value="true" />
+                                <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                                <button class="tryon-button" type="submit">Táº¡o láº¡i preview 360</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-controller="TryOn3D" asp-action="Generate" asp-route-tryOnResultId="@session.TryOnResult.TryOnResultId" method="post">
+                                <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                                <button class="tryon-button" type="submit">
+                                    <span class="material-symbols-outlined">view_in_ar</span>
+                                    Táº¡o preview 360
+                                </button>
+                            </form>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="fitting-3d-block fitting-room-panel" data-fitting-panel="preview3d">
+                        <h2>AI 360 Preview</h2>
+                        <p class="tryon-muted">Cáº§n hoÃ n táº¥t áº£nh Try-On trÆ°á»›c khi táº¡o báº£n xem 360.</p>
+                    </div>
+                }
+            </section>
+
+            <aside class="tryon-upload fitting-session-side">
+                <div>
+                    <p class="tryon-kicker">Sản phẩm</p>
+                    <h2>@product.Name</h2>
+                    <p class="tryon-muted">@product.Price.ToString("N0") VND</p>
+                </div>
+
+                <div class="fitting-room-panel" data-fitting-panel="size">
+                @if (Model.FitResult != null)
+                {
+                    <div class="fitting-result-strip compact">
+                        <div>
+                            <span>Đề xuất</span>
+                            <strong>@Model.FitResult.RecommendedSize</strong>
+                        </div>
+                        <div>
+                            <span>Độ thoải mái</span>
+                            <strong>@Model.FitResult.ComfortScore%</strong>
+                        </div>
+                        <div>
+                            <span>Độ tự tin</span>
+                            <strong>@Model.FitResult.ConfidenceScore%</strong>
+                        </div>
+                    </div>
+
+                    <div class="fitting-zone-grid compact">
+                        @foreach (var zone in Model.FitResult.Zones)
+                        {
+                            <div class="fitting-zone-card @zone.Status.ToLowerInvariant()">
+                                <span>@zone.Zone</span>
+                                <strong>@zone.Status</strong>
+                            </div>
+                        }
+                    </div>
+
+                    <details class="fitting-size-compare" open>
+                        <summary>So sánh kích cỡ</summary>
+                        @foreach (var item in Model.FitResult.SizeComparison)
+                        {
+                            <div class="fitting-size-row @(item.IsRecommended ? "recommended" : "")">
+                                <strong>@item.Size</strong>
+                                <span>@item.FitType</span>
+                                <span>@item.ComfortScore%</span>
+                            </div>
+                        }
+                    </details>
+                }
+
+                @await Html.PartialAsync("_FabricFeelCard", product.FitProfile)
+                </div>
+
+                <div class="fitting-room-panel" data-fitting-panel="advisor">
+                @await Html.PartialAsync("_AiAdvisorChat", Model.AiAdvisorConversation)
+                </div>
+
+                @if (session.Status == FittingRoomSessionStatus.Completed)
+                {
+                    if (Model.ExistingFeedback != null)
+                    {
+                        <div class="fit-feedback-done">
+                            <strong>Đã nhận được phản hồi kích cỡ</strong>
+                            <p>Đánh giá tổng quan: @Model.ExistingFeedback.OverallFeedback</p>
+                        </div>
+                    }
+                    else
+                    {
+                        @await Html.PartialAsync("_FitFeedbackForm", new FitFeedbackFormViewModel
+                        {
+                            ProductId = product.ProductId,
+                            VariantId = session.SelectedVariantId,
+                            FittingRoomSessionId = session.FittingRoomSessionId,
+                            FitRecommendationResultId = session.FitRecommendationResultId,
+                            SelectedSize = session.SelectedSize,
+                            ReturnUrl = Context.Request.Path + Context.Request.QueryString
+                        })
+                    }
+                }
+
+                <div class="fitting-actions">
+                    @if (!string.IsNullOrWhiteSpace(session.SelectedSize))
+                    {
+                        <form asp-controller="Cart" asp-action="Add" method="post">
+                            <input type="hidden" name="productId" value="@product.ProductId" />
+                            <input type="hidden" name="size" value="@session.SelectedSize" />
+                            @if (!string.IsNullOrWhiteSpace(session.SelectedVariant?.Color))
+                            {
+                                <input type="hidden" name="color" value="@session.SelectedVariant.Color" />
+                            }
+                            <input type="hidden" name="quantity" value="1" />
+                            <button class="tryon-button primary" type="submit">
+                                <span class="material-symbols-outlined">shopping_bag</span>
+                                Thêm kích cỡ @session.SelectedSize vào giỏ
+                            </button>
+                        </form>
+                    }
+
+                    @if (Model.FitResult != null && !string.IsNullOrWhiteSpace(product.TryOnImageUrl) && session.TryOnResultId == null)
+                    {
+                        <a class="tryon-button" asp-action="Product" asp-route-id="@product.ProductId" asp-route-fitRecommendationResultId="@Model.FitResult.FitRecommendationResultId">
+                            <span class="material-symbols-outlined">photo_camera</span>
+                            Thêm ảnh thử đồ
+                        </a>
+                    }
+
+                    <a class="tryon-button" asp-action="Product" asp-route-id="@product.ProductId">
+                        Tiếp tục thử đồ
+                    </a>
+                    <a class="tryon-button" asp-action="Index">
+                        Tất cả phiên thử đồ
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('[data-fitting-tab]').forEach((button) => {
+            button.addEventListener('click', () => {
+                const target = button.dataset.fittingTab;
+                document.querySelectorAll('[data-fitting-tab]').forEach((tab) => {
+                    tab.classList.toggle('is-active', tab === button);
+                });
+                document.querySelectorAll('[data-fitting-panel]').forEach((panel) => {
+                    panel.classList.toggle('is-active', panel.dataset.fittingPanel === target);
+                });
+            });
+        });
+    </script>
+
+    @if (session.Status == FittingRoomSessionStatus.TryOnProcessing)
+    {
+        <script>
+            const statusUrl = '@Url.Action("Status", "FittingRoom", new { id = session.FittingRoomSessionId })';
+            const statusLabel = document.getElementById('fitting-status');
+
+            async function pollFittingSession() {
+                const response = await fetch(statusUrl, { headers: { 'Accept': 'application/json' } });
+                const data = await response.json();
+
+                if (!data.success) {
+                    statusLabel.textContent = 'Failed';
+                    statusLabel.className = 'tryon-status failed';
+                    return;
+                }
+
+                statusLabel.textContent = data.status;
+                statusLabel.className = `tryon-status ${data.status.toLowerCase()}`;
+
+                if (data.status === 'Completed' || data.status === 'Failed') {
+                    window.location.href = data.redirectUrl;
+                    return;
+                }
+
+                window.setTimeout(pollFittingSession, 3000);
+            }
+
+            window.setTimeout(pollFittingSession, 3000);
+        </script>
+    }
+    @if (Model.TryOn3DAsset?.Status is ThreeDAssetStatus.Pending or ThreeDAssetStatus.Processing)
+    {
+        <script>
+            const tryOn3DStatusUrl = '@Url.Action("Status", "TryOn3D", new { assetId = Model.TryOn3DAsset.TryOn3DAssetId })';
+
+            async function pollTryOn3DSession() {
+                const response = await fetch(tryOn3DStatusUrl, { headers: { 'Accept': 'application/json' } });
+                const data = await response.json();
+
+                if (data.status === 'Completed' || data.status === 'Failed') {
+                    window.location.reload();
+                    return;
+                }
+
+                window.setTimeout(pollTryOn3DSession, 5000);
+            }
+
+            window.setTimeout(pollTryOn3DSession, 5000);
+        </script>
+    }
+}

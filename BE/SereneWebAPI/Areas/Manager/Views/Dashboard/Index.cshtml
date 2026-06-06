@@ -1,0 +1,70 @@
+@model ManagerDashboardViewModel
+@{
+    ViewData["Title"] = "Bảng điều khiển hoạt động";
+}
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <div style="display:flex; justify-content:space-between; align-items:start;">
+            <span class="stat-label">Doanh thu hôm nay</span>
+            <span class="material-symbols-outlined" style="color:var(--mngr-blue)">payments</span>
+        </div>
+        <div class="stat-value">@Model.TodayRevenue.ToString("N0") <small style="font-size:0.5em; color:var(--mngr-muted)">VND</small></div>
+    </div>
+    
+    <div class="stat-card">
+        <div style="display:flex; justify-content:space-between; align-items:start;">
+            <span class="stat-label">Đơn hàng chờ xử lý</span>
+            <span class="material-symbols-outlined" style="color:#e67e22">pending_actions</span>
+        </div>
+        <div class="stat-value">@Model.PendingOrderCount</div>
+        <a asp-controller="Orders" asp-action="Index" asp-route-status="Pending" style="font-size:0.75rem; color:var(--mngr-blue); text-decoration:none; font-weight:600;">Xem chi tiết →</a>
+    </div>
+
+    <div class="stat-card">
+        <div style="display:flex; justify-content:space-between; align-items:start;">
+            <span class="stat-label">Đang xử lý</span>
+            <span class="material-symbols-outlined" style="color:#3498db">sync</span>
+        </div>
+        <div class="stat-value">@Model.ProcessingOrderCount</div>
+    </div>
+
+    <div class="stat-card">
+        <div style="display:flex; justify-content:space-between; align-items:start;">
+            <span class="stat-label">Cảnh báo sắp hết hàng</span>
+            <span class="material-symbols-outlined" style="color:#e74c3c">warning</span>
+        </div>
+        <div class="stat-value">@Model.LowStockVariantCount</div>
+        <a asp-controller="Products" asp-action="Index" style="font-size:0.75rem; color:#e74c3c; text-decoration:none; font-weight:600;">Kiểm tra kho →</a>
+    </div>
+</div>
+
+<div class="dashboard-card" style="margin-top:2rem;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; border-bottom:1px solid var(--mngr-border); padding-bottom:1rem;">
+        <h2 style="margin:0; font-size:1.2rem; color:var(--mngr-navy);">Quản lý nhanh</h2>
+        <span class="material-symbols-outlined" style="color:var(--mngr-muted)">bolt</span>
+    </div>
+    
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
+        <a class="stat-card" asp-controller="Orders" asp-action="Index" style="text-decoration:none; border-style:dashed; cursor:pointer;">
+            <span class="material-symbols-outlined" style="font-size:2rem; color:var(--mngr-blue); margin-bottom:0.5rem;">receipt</span>
+            <span style="font-weight:700; color:var(--mngr-navy);">Quản lý đơn hàng</span>
+            <p style="font-size:0.8rem; color:var(--mngr-muted); margin:0.25rem 0 0;">Xem & xử lý đơn hàng của khách</p>
+        </a>
+        <a class="stat-card" asp-controller="Products" asp-action="Index" style="text-decoration:none; border-style:dashed; cursor:pointer;">
+            <span class="material-symbols-outlined" style="font-size:2rem; color:var(--mngr-blue); margin-bottom:0.5rem;">inventory</span>
+            <span style="font-weight:700; color:var(--mngr-navy);">Quản lý kho</span>
+            <p style="font-size:0.8rem; color:var(--mngr-muted); margin:0.25rem 0 0;">Cập nhật tồn kho và sản phẩm</p>
+        </a>
+        <a class="stat-card" asp-controller="Customers" asp-action="Index" style="text-decoration:none; border-style:dashed; cursor:pointer;">
+            <span class="material-symbols-outlined" style="font-size:2rem; color:var(--mngr-blue); margin-bottom:0.5rem;">person_search</span>
+            <span style="font-weight:700; color:var(--mngr-navy);">Thông tin khách hàng</span>
+            <p style="font-size:0.8rem; color:var(--mngr-muted); margin:0.25rem 0 0;">Xem danh sách và lịch sử</p>
+        </a>
+        <a class="stat-card" asp-controller="Coupons" asp-action="Index" style="text-decoration:none; border-style:dashed; cursor:pointer;">
+            <span class="material-symbols-outlined" style="font-size:2rem; color:var(--mngr-blue); margin-bottom:0.5rem;">confirmation_number</span>
+            <span style="font-weight:700; color:var(--mngr-navy);">Khuyến mãi</span>
+            <p style="font-size:0.8rem; color:var(--mngr-muted); margin:0.25rem 0 0;">Quản lý mã giảm giá</p>
+        </a>
+    </div>
+</div>

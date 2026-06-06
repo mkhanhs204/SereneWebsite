@@ -1,0 +1,74 @@
+@model BusinessObjects.Models.TryOn3DAsset
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "AI 360 Preview";
+    ViewData["ActiveMenu"] = "FittingRoom";
+}
+
+<section class="tryon-page fitting-room-page">
+    <div class="tryon-shell">
+        <header class="tryon-hero fitting-hero">
+            <div>
+                <p class="tryon-kicker">AI 360 Preview</p>
+                <h1 class="tryon-title">@Model.Product.Name</h1>
+                <p class="tryon-subtitle">Model 3D Ä‘Æ°á»£c táº¡o tá»« áº£nh Try-On Result.</p>
+            </div>
+            <span id="tryon3d-status" class="tryon-status @Model.Status.ToString().ToLowerInvariant()">@Model.Status</span>
+        </header>
+
+        @if (Model.Status == ThreeDAssetStatus.Completed && !string.IsNullOrWhiteSpace(Model.ModelUrl))
+        {
+            @await Html.PartialAsync("_ThreeDViewer", Url.Action("TryOnModel", "ThreeDAsset", new { assetId = Model.TryOn3DAssetId }))
+        }
+        else if (Model.Status == ThreeDAssetStatus.Failed)
+        {
+            <div class="tryon-upload">
+                <p class="tryon-muted">@(Model.ErrorMessage ?? "KhÃ´ng thá»ƒ táº¡o preview 3D.")</p>
+            </div>
+        }
+        else
+        {
+            <div class="tryon-result-panel">
+                <div class="tryon-loader" aria-label="Processing"></div>
+                <p class="tryon-muted">Äang táº¡o model 3D. QuÃ¡ trÃ¬nh nÃ y cÃ³ thá»ƒ máº¥t vÃ i phÃºt.</p>
+            </div>
+        }
+
+        <div class="fitting-actions">
+            <a class="tryon-button" asp-controller="FittingRoom" asp-action="Index">Quay láº¡i phÃ²ng thá»­ Ä‘á»“</a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @if (Model.Status is ThreeDAssetStatus.Pending or ThreeDAssetStatus.Processing)
+    {
+        <script>
+            const statusUrl = '@Url.Action("Status", "TryOn3D", new { assetId = Model.TryOn3DAssetId })';
+            const statusLabel = document.getElementById('tryon3d-status');
+
+            async function pollTryOn3D() {
+                const response = await fetch(statusUrl, { headers: { 'Accept': 'application/json' } });
+                const data = await response.json();
+
+                if (!data.success) {
+                    statusLabel.textContent = 'Failed';
+                    statusLabel.className = 'tryon-status failed';
+                    return;
+                }
+
+                statusLabel.textContent = data.status;
+                statusLabel.className = `tryon-status ${data.status.toLowerCase()}`;
+
+                if (data.status === 'Completed' || data.status === 'Failed') {
+                    window.location.href = data.viewUrl;
+                    return;
+                }
+
+                window.setTimeout(pollTryOn3D, 5000);
+            }
+
+            window.setTimeout(pollTryOn3D, 5000);
+        </script>
+    }
+}

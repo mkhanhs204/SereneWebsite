@@ -1,0 +1,269 @@
+@using BusinessObjects.Enums
+@model ProfileViewModel
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "Body Measurements | Serene";
+    ViewData["ActiveMenu"] = "Account";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/commerce.css" asp-append-version="true" />
+    <style>
+        .fit-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(26,42,58,0.06);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .fit-section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--clr-navy);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .fit-input-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .fit-preference-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .fit-checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+        .fit-checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--clr-navy);
+            font-weight: 500;
+            cursor: pointer;
+            padding: 1rem;
+            background: #fafafb;
+            border-radius: 8px;
+            border: 1px solid rgba(26,42,58,0.04);
+            transition: var(--transition);
+        }
+        .fit-checkbox-label:hover {
+            background: rgba(26,141,224,0.02);
+            border-color: rgba(26,141,224,0.15);
+        }
+        .fit-checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--clr-pink);
+            cursor: pointer;
+        }
+        @@media (max-width: 768px) {
+            .fit-input-grid, .fit-preference-grid, .fit-checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+}
+
+<section class="commerce-page">
+    <div class="commerce-shell">
+        <header class="commerce-header anim-reveal">
+            <div>
+                <p class="commerce-kicker">Cố vấn Kích cỡ AI</p>
+                <h1 class="commerce-title">Hồ sơ số đo</h1>
+                <p class="commerce-subtitle">Cập nhật hồ sơ để nhận đề xuất kích cỡ chính xác nhất.</p>
+            </div>
+            <div>
+                <a asp-controller="Account" asp-action="Profile" class="commerce-button small" style="width:auto;">
+                    <span class="material-symbols-outlined">arrow_back</span> Trở lại trang cá nhân
+                </a>
+            </div>
+        </header>
+
+        <div class="commerce-grid">
+            <section class="commerce-table-card anim-reveal" style="padding:3rem;">
+                <div class="fit-card-header">
+                    <div>
+                        <h2 style="font-family:'Cormorant Garamond',serif; font-size:2rem; color:var(--clr-navy); margin:0;">Số đo thông minh</h2>
+                        <p style="font-size:0.95rem; color:var(--clr-muted); line-height:1.6; margin-top:0.35rem;">
+                            Cung cấp số đo của bạn dưới đây để nhận được tư vấn vừa vặn theo thời gian thực cho mọi sản phẩm.
+                        </p>
+                    </div>
+                    <span class="material-symbols-outlined" style="color:var(--clr-pink); font-size:2.5rem; background:rgba(26,141,224,0.08); padding:0.75rem; border-radius:50%;">straighten</span>
+                </div>
+
+                <form asp-controller="Account" asp-action="UpdateBodyMeasurements" method="post" class="checkout-form">
+                    <div asp-validation-summary="ModelOnly" class="text-danger" style="margin-bottom:1.5rem; font-size:0.9rem;"></div>
+
+                    <!-- Section 1: Core Metrics -->
+                    <div>
+                        <h3 class="fit-section-title">
+                            <span class="material-symbols-outlined" style="font-size:1.3rem; color:var(--clr-pink);">accessibility_new</span>
+                            Số đo cơ bản
+                        </h3>
+                        <div class="fit-input-grid">
+                            <label style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--clr-navy);">
+                                Chiều cao (cm)
+                                <input asp-for="BodyMeasurement.Height" type="number" step="0.1" min="50" max="250" placeholder="165" style="padding: 1rem 1.25rem; border-radius: var(--radius-sm); border: 1.5px solid rgba(26,42,58,0.1); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; background: #fafafb; transition: var(--transition); outline: none;" />
+                                <span asp-validation-for="BodyMeasurement.Height" class="field-validation-error"></span>
+                            </label>
+                            <label style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--clr-navy);">
+                                Cân nặng (kg)
+                                <input asp-for="BodyMeasurement.Weight" type="number" step="0.1" min="20" max="300" placeholder="52" style="padding: 1rem 1.25rem; border-radius: var(--radius-sm); border: 1.5px solid rgba(26,42,58,0.1); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; background: #fafafb; transition: var(--transition); outline: none;" />
+                                <span asp-validation-for="BodyMeasurement.Weight" class="field-validation-error"></span>
+                            </label>
+                            <label style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--clr-navy);">
+                                Giới tính
+                                <select asp-for="BodyMeasurement.Gender" asp-items="EnumDisplayHelper.GetSelectList<Gender>()" style="padding: 1rem 1.25rem; border-radius: var(--radius-sm); border: 1.5px solid rgba(26,42,58,0.1); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; background: #fafafb; transition: var(--transition); outline: none;">
+                                    <option value="">Không muốn tiết lộ</option>
+                                </select>
+                                <span asp-validation-for="BodyMeasurement.Gender" class="field-validation-error"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Precise Measurements -->
+                    <div>
+                        <h3 class="fit-section-title">
+                            <span class="material-symbols-outlined" style="font-size:1.3rem; color:var(--clr-pink);">ruler</span>
+                            Số đo cơ thể
+                        </h3>
+                        <div class="fit-input-grid">
+                            <label style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--clr-navy);">
+                                Vòng ngực (cm)
+                                <input asp-for="BodyMeasurement.Chest" type="number" step="0.1" min="50" max="200" placeholder="88" style="padding: 1rem 1.25rem; border-radius: var(--radius-sm); border: 1.5px solid rgba(26,42,58,0.1); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; background: #fafafb; transition: var(--transition); outline: none;" />
+                                <span asp-validation-for="BodyMeasurement.Chest" class="field-validation-error"></span>
+                            </label>
+                            <label style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--clr-navy);">
+                                Vòng eo (cm)
+                                <input asp-for="BodyMeasurement.Waist" type="number" step="0.1" min="40" max="200" placeholder="70" style="padding: 1rem 1.25rem; border-radius: var(--radius-sm); border: 1.5px solid rgba(26,42,58,0.1); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; background: #fafafb; transition: var(--transition); outline: none;" />
+                                <span asp-validation-for="BodyMeasurement.Waist" class="field-validation-error"></span>
+                            </label>
+                            <label style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--clr-navy);">
+                                Vòng hông (cm)
+                                <input asp-for="BodyMeasurement.Hip" type="number" step="0.1" min="50" max="200" placeholder="92" style="padding: 1rem 1.25rem; border-radius: var(--radius-sm); border: 1.5px solid rgba(26,42,58,0.1); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; background: #fafafb; transition: var(--transition); outline: none;" />
+                                <span asp-validation-for="BodyMeasurement.Hip" class="field-validation-error"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Material & Style Tastes -->
+                    <div>
+                        <h3 class="fit-section-title">
+                            <span class="material-symbols-outlined" style="font-size:1.3rem; color:var(--clr-pink);">favorite</span>
+                            Sở thích chất liệu & Kiểu dáng
+                        </h3>
+                        <div class="fit-preference-grid">
+                            <label style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--clr-navy);">
+                                Kiểu dáng mong muốn
+                                <select asp-for="BodyMeasurement.PreferredFit" asp-items="EnumDisplayHelper.GetSelectList<PreferredFit>()" style="padding: 1rem 1.25rem; border-radius: var(--radius-sm); border: 1.5px solid rgba(26,42,58,0.1); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; background: #fafafb; transition: var(--transition); outline: none;"></select>
+                                <span asp-validation-for="BodyMeasurement.PreferredFit" class="field-validation-error"></span>
+                            </label>
+                            <label style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--clr-navy);">
+                                Chất liệu vải yêu thích
+                                <input asp-for="BodyMeasurement.PreferredMaterials" placeholder="Cotton, modal, lụa, lụa tơ tằm..." style="padding: 1rem 1.25rem; border-radius: var(--radius-sm); border: 1.5px solid rgba(26,42,58,0.1); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; background: #fafafb; transition: var(--transition); outline: none;" />
+                                <span asp-validation-for="BodyMeasurement.PreferredMaterials" class="field-validation-error"></span>
+                            </label>
+                        </div>
+                        <div style="margin-top:-1rem; margin-bottom:2.5rem;">
+                            <label style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--clr-navy);">
+                                Chất liệu không thích / Tránh
+                                <input asp-for="BodyMeasurement.DislikedMaterials" placeholder="Len, polyester thô..." style="padding: 1rem 1.25rem; border-radius: var(--radius-sm); border: 1.5px solid rgba(26,42,58,0.1); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; background: #fafafb; transition: var(--transition); outline: none;" />
+                                <span asp-validation-for="BodyMeasurement.DislikedMaterials" class="field-validation-error"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Specific Fit Preferences & Sensitivities -->
+                    <div>
+                        <h3 class="fit-section-title">
+                            <span class="material-symbols-outlined" style="font-size:1.3rem; color:var(--clr-pink);">settings_accessibility</span>
+                            Tùy chọn thoải mái
+                        </h3>
+                        <div class="fit-checkbox-grid">
+                            <label class="fit-checkbox-label">
+                                <input asp-for="BodyMeasurement.LikesOversize" />
+                                <div>
+                                    <span style="display:block; font-size:0.9rem; font-weight:600; color:var(--clr-navy);">Thích mặc form rộng (Oversize)</span>
+                                    <span style="display:block; font-size:0.75rem; color:var(--clr-muted); font-weight:normal;">Tôi thích form đồ rộng rãi, thoải mái</span>
+                                </div>
+                            </label>
+                            <label class="fit-checkbox-label">
+                                <input asp-for="BodyMeasurement.SensitiveSkin" />
+                                <div>
+                                    <span style="display:block; font-size:0.9rem; font-weight:600; color:var(--clr-navy);">Thân thiện với da nhạy cảm</span>
+                                    <span style="display:block; font-size:0.75rem; color:var(--clr-muted); font-weight:normal;">Ưu tiên sợi tự nhiên và đường may mềm mại</span>
+                                </div>
+                            </label>
+                            <label class="fit-checkbox-label">
+                                <input asp-for="BodyMeasurement.AvoidTightChest" />
+                                <div>
+                                    <span style="display:block; font-size:0.9rem; font-weight:600; color:var(--clr-navy);">Tránh chật ngực</span>
+                                    <span style="display:block; font-size:0.75rem; color:var(--clr-muted); font-weight:normal;">Cần sự thoải mái phần vòng 1</span>
+                                </div>
+                            </label>
+                            <label class="fit-checkbox-label">
+                                <input asp-for="BodyMeasurement.AvoidTightWaist" />
+                                <div>
+                                    <span style="display:block; font-size:0.9rem; font-weight:600; color:var(--clr-navy);">Tránh chật eo</span>
+                                    <span style="display:block; font-size:0.75rem; color:var(--clr-muted); font-weight:normal;">Cần thêm khoảng cử động và chun mềm</span>
+                                </div>
+                            </label>
+                            <label class="fit-checkbox-label">
+                                <input asp-for="BodyMeasurement.AvoidTightHip" />
+                                <div>
+                                    <span style="display:block; font-size:0.9rem; font-weight:600; color:var(--clr-navy);">Tránh chật hông</span>
+                                    <span style="display:block; font-size:0.75rem; color:var(--clr-muted); font-weight:normal;">Đủ rộng rãi phần mông hông</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="border-top: 1px solid rgba(26,42,58,0.06); padding-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem;">
+                        <a asp-controller="Account" asp-action="Profile" class="commerce-button" style="width:auto; margin:0;">Hủy</a>
+                        <button type="submit" class="commerce-button primary" style="width:auto; margin:0;">
+                            <span class="material-symbols-outlined">save</span> Lưu hồ sơ thông số
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <aside class="commerce-summary anim-reveal">
+                <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; margin-bottom:1.5rem;">Tại sao cần nhập Số đo?</h3>
+                <div style="display:flex; flex-direction:column; gap:1.5rem;">
+                    <div style="display:flex; gap:1rem; align-items:flex-start;">
+                        <span class="material-symbols-outlined" style="color:var(--clr-pink); font-size:1.75rem; margin-top:0.15rem;">auto_awesome</span>
+                        <div>
+                            <h4 style="font-size:0.95rem; color:var(--clr-navy); margin:0 0 0.25rem;">Thử đồ ảo bằng AI</h4>
+                            <p style="font-size:0.85rem; color:var(--clr-muted); line-height:1.5; margin:0;">Mô phỏng chính xác độ rủ và sự vừa vặn của trang phục trên dáng người của bạn.</p>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:1rem; align-items:flex-start;">
+                        <span class="material-symbols-outlined" style="color:var(--clr-pink); font-size:1.75rem; margin-top:0.15rem;">workspace_premium</span>
+                        <div>
+                            <h4 style="font-size:0.95rem; color:var(--clr-navy); margin:0 0 0.25rem;">Hạn chế đổi trả</h4>
+                            <p style="font-size:0.85rem; color:var(--clr-muted); line-height:1.5; margin:0;">So sánh số đo thực tế của bạn với kích thước sản phẩm để chọn size hoàn hảo nhất.</p>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:1rem; align-items:flex-start;">
+                        <span class="material-symbols-outlined" style="color:var(--clr-pink); font-size:1.75rem; margin-top:0.15rem;">spa</span>
+                        <div>
+                            <h4 style="font-size:0.95rem; color:var(--clr-navy); margin:0 0 0.25rem;">Thoải mái tối đa</h4>
+                            <p style="font-size:0.85rem; color:var(--clr-muted); line-height:1.5; margin:0;">Tự động loại bỏ các chất liệu gây kích ứng và kiểu dáng không phù hợp khi mua sắm.</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>

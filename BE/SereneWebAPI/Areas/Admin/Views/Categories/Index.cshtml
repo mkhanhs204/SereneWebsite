@@ -1,0 +1,42 @@
+@model List<Category>
+@{
+    ViewData["Title"] = "Danh mục";
+}
+
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Khu vực Quản trị</p>
+        <h1>Danh mục</h1>
+    </div>
+    <a class="button primary" asp-area="Admin" asp-action="Create">Thêm mới</a>
+</section>
+
+<section class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Tên</th>
+                <th>Danh mục cha</th>
+                <th>Trạng thái</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var category in Model)
+            {
+                <tr>
+                    <td>@category.CategoryName</td>
+                    <td>@(category.ParentCategory?.CategoryName ?? "-")</td>
+                    <td>@(category.IsActive ? "Hoạt động" : "Ẩn")</td>
+                    <td class="actions">
+                        <a asp-area="Admin" asp-action="Edit" asp-route-id="@category.CategoryId">Sửa</a>
+                        <form asp-area="Admin" asp-action="Delete" method="post" class="inline-form">
+                            <input type="hidden" name="id" value="@category.CategoryId" />
+                            <button class="button small danger" type="submit">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

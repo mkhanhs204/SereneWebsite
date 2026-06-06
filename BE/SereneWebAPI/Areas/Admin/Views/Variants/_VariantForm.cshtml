@@ -1,0 +1,48 @@
+@model AdminVariantFormViewModel
+
+<form method="post" class="form-stack">
+    <input asp-for="VariantId" type="hidden" />
+    <input asp-for="ProductId" type="hidden" />
+    <input asp-for="ProductName" type="hidden" />
+    <p class="muted">@Model.ProductName</p>
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <div class="grid two">
+        <label>
+            Kích cỡ
+            <input asp-for="Size" />
+            <span asp-validation-for="Size"></span>
+        </label>
+        <label>
+            Màu sắc
+            <input asp-for="Color" />
+            <span asp-validation-for="Color"></span>
+        </label>
+    </div>
+    <div class="grid two">
+        <label>
+            Tồn kho
+            <input asp-for="StockQuantity" type="number" min="0" />
+        </label>
+        <label>
+            Giá ghi đè
+            <input asp-for="PriceOverride" type="number" step="1000" />
+        </label>
+    </div>
+    <label>
+        Mã SKU
+        <input asp-for="SKU" />
+        <span asp-validation-for="SKU"></span>
+    </label>
+    <label>
+        Đường dẫn ảnh
+        <input asp-for="ImageUrl" />
+    </label>
+    <label class="check">
+        <input asp-for="IsActive" />
+        Hoạt động
+    </label>
+    <div class="filter-bar">
+        <button class="button primary" type="submit">Lưu</button>
+        <a class="button" asp-area="Admin" asp-action="Index" asp-route-productId="@Model.ProductId">Hủy</a>
+    </div>
+</form>

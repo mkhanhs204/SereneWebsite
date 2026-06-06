@@ -1,0 +1,65 @@
+@model List<Order>
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "Lịch sử đơn hàng";
+    ViewData["ActiveMenu"] = "Shop";
+}
+
+<section class="commerce-page">
+    <div class="commerce-shell">
+        <header class="commerce-header anim-reveal">
+            <div>
+                <p class="commerce-kicker">Khu vực thành viên</p>
+                <h1 class="commerce-title"><em>Đơn hàng</em> của tôi</h1>
+                <p class="commerce-subtitle">Theo dõi hành trình đến với giấc ngủ ngon hơn.</p>
+            </div>
+            <a class="commerce-button small" asp-controller="Product" asp-action="Index" style="width:auto">Mua sắm các Bộ sưu tập</a>
+        </header>
+
+        @if (!Model.Any())
+        {
+            <section class="commerce-empty anim-reveal">
+                <span class="commerce-empty-icon material-symbols-outlined">receipt_long</span>
+                <h2>Chưa có đơn hàng nào</h2>
+                <p class="commerce-subtitle">Lịch sử mua hàng của bạn sẽ xuất hiện tại đây sau khi bạn đặt hàng.</p>
+                <a class="commerce-button primary" asp-controller="Product" asp-action="Index" style="max-width:300px; margin:2rem auto 0;">Khám phá ngay</a>
+            </section>
+        }
+        else
+        {
+            <section class="commerce-table-card anim-reveal">
+                <table class="commerce-table">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn hàng</th>
+                            <th>Ngày đặt</th>
+                            <th>Trạng thái</th>
+                            <th>Tổng cộng</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody data-pagination="client" data-page-size="10">
+                        @foreach (var order in Model.OrderByDescending(o => o.OrderDate))
+                        {
+                            <tr class="paginated-item">
+                                <td><strong style="color:var(--clr-navy)">#@order.OrderId</strong></td>
+                                <td style="font-size:0.9rem">@order.OrderDate.ToString("MMMM dd, yyyy")</td>
+                                <td>
+                                    <span class="status-pill @order.Status.ToString().ToLowerInvariant()">
+                                        @order.Status.ToVietnameseLabel()
+                                    </span>
+                                </td>
+                                <td style="font-weight:600">@order.TotalPrice.ToString("N0") VND</td>
+                                <td>
+                                    <a class="commerce-button small" asp-action="Details" asp-route-id="@order.OrderId" style="width:auto">
+                                        Xem chi tiết
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </section>
+        }
+    </div>
+</section>

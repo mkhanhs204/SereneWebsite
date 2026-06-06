@@ -1,0 +1,118 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "Quản lý kho hàng";
+    var searchTerm = ViewData["SearchTerm"] as string;
+}
+
+<div class="dashboard-card" style="margin-bottom:2rem;">
+    <form asp-area="Manager" asp-action="Index" method="get" style="display:flex; gap:1rem; align-items:center;">
+        <div style="flex:1; position:relative;">
+            <span class="material-symbols-outlined" style="position:absolute; left:1rem; top:50%; transform:translateY(-50%); color:var(--mngr-muted); font-size:20px;">search</span>
+            <input name="searchTerm" value="@searchTerm" placeholder="Tìm kiếm theo tên hoặc danh mục..." 
+                   style="width:100%; padding:0.75rem 1rem 0.75rem 3rem; border-radius:999px; border:1px solid var(--mngr-border); outline:none; font-family:inherit;" />
+        </div>
+        <select name="status" asp-items="EnumDisplayHelper.GetSelectList<ProductStatus>()" 
+                style="padding:0.75rem 1.5rem; border-radius:999px; border:1px solid var(--mngr-border); background:white; font-family:inherit;">
+            <option value="">Tất cả trạng thái</option>
+        </select>
+        <button class="button" type="submit" style="background:var(--mngr-navy); color:white; border:none; padding:0.75rem 2rem;">
+            Áp dụng bộ lọc
+        </button>
+    </form>
+</div>
+
+<div class="data-table-wrap">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Thông tin sản phẩm</th>
+                <th>Danh mục</th>
+                <th>Giá</th>
+                <th>Trạng thái</th>
+                <th>Tổng tồn kho</th>
+                <th>Dữ liệu kích cỡ</th>
+                <th>Cảnh báo</th>
+                <th style="text-align:right">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                var activeStock = product.Variants.Where(v => v.IsActive).Sum(v => v.StockQuantity);
+                var lowStock = product.Variants.Count(v => v.IsActive && v.StockQuantity <= 5);
+                var fitReadiness = FitReadinessEvaluator.EvaluateProduct(product);
+                <tr>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:1rem;">
+                            @if (!string.IsNullOrEmpty(product.ThumbnailUrl))
+                            {
+                                <img src="@product.ThumbnailUrl" style="width:40px; height:40px; border-radius:4px; object-fit:cover;" />
+                            }
+                            else
+                            {
+                                <div style="width:40px; height:40px; border-radius:4px; background:var(--mngr-bg); display:flex; align-items:center; justify-content:center; color:var(--mngr-muted);">
+                                    <span class="material-symbols-outlined" style="font-size:20px">image</span>
+                                </div>
+                            }
+                            <div style="font-weight:600; color:var(--mngr-navy)">@product.Name</div>
+                        </div>
+                    </td>
+                    <td><span style="font-size:0.85rem; color:var(--mngr-muted)">@product.Category.CategoryName</span></td>
+                    <td><strong>@product.Price.ToString("N0")</strong> <small>VND</small></td>
+                    <td>
+                        <span class="status-pill @product.Status.ToString().ToLowerInvariant()" style="background:#f1f5f9; color:var(--mngr-navy); font-size:0.65rem;">
+                            @product.Status
+                        </span>
+                    </td>
+                    <td>
+                        <span style="font-weight:600; @(activeStock <= 10 ? "color:#e67e22" : "")">
+                            @activeStock
+                        </span>
+                    </td>
+                    <td>
+                        @if (fitReadiness.IsReady)
+                        {
+                            <span class="status-pill delivered" title="@fitReadiness.Summary" style="font-size:0.65rem;">
+                                Sẵn sàng
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="status-pill pending" title="@fitReadiness.Summary" style="font-size:0.65rem;">
+                                Còn thiếu
+                            </span>
+                        }
+                    </td>
+                    <td>
+                        @if (lowStock > 0)
+                        {
+                            <span style="color:#e74c3c; font-size:0.8rem; font-weight:700; display:flex; align-items:center; gap:0.25rem;">
+                                <span class="material-symbols-outlined" style="font-size:16px">warning</span> @lowStock Sắp hết
+                            </span>
+                        }
+                        else
+                        {
+                            <span style="color:#27ae60; font-size:0.8rem;">Tốt</span>
+                        }
+                    </td>
+                    <td style="text-align:right">
+                        <div style="display:flex; gap:0.5rem; justify-content:flex-end;">
+                            <a asp-area="Manager" asp-action="Edit" asp-route-id="@product.ProductId" class="button" style="padding:0.4rem 0.8rem; font-size:0.75rem;">
+                                <span class="material-symbols-outlined" style="font-size:16px">edit</span> Sửa
+                            </a>
+                            <a asp-area="" asp-controller="Product" asp-action="Details" asp-route-id="@product.ProductId" target="_blank" class="button" style="padding:0.4rem 0.8rem; font-size:0.75rem;">
+                                <span class="material-symbols-outlined" style="font-size:16px">open_in_new</span> Cửa hàng
+                            </a>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a asp-area="Admin" asp-controller="ProductFit" asp-action="Edit" asp-route-productId="@product.ProductId" class="button" style="padding:0.4rem 0.8rem; font-size:0.75rem;">
+                                    <span class="material-symbols-outlined" style="font-size:16px">straighten</span> Kích cỡ
+                                </a>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

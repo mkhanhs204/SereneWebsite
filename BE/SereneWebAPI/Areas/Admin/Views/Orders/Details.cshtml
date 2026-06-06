@@ -1,0 +1,93 @@
+@model Order
+@{
+    ViewData["Title"] = $"Đơn hàng #{Model.OrderId}";
+}
+
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Khu vực Quản trị</p>
+        <h1>Đơn hàng #@Model.OrderId</h1>
+    </div>
+    <a class="button" asp-area="Admin" asp-action="Index">Quay lại danh sách</a>
+</section>
+
+<section class="panel">
+    <dl class="details">
+        <dt>Khách hàng</dt>
+        <dd>@Model.User.FullName (@Model.User.Email)</dd>
+        <dt>Trạng thái</dt>
+        <dd>@Model.Status.ToVietnameseLabel()</dd>
+        <dt>Người nhận</dt>
+        <dd>@Model.ReceiverName - @Model.ReceiverPhone</dd>
+        <dt>Địa chỉ</dt>
+        <dd>@Model.ShippingAddress</dd>
+        <dt>Tạm tính</dt>
+        <dd>@Model.SubTotal.ToString("N0") VND</dd>
+        <dt>Giảm giá</dt>
+        <dd>@Model.DiscountAmount.ToString("N0") VND (@(Model.Coupon?.Code ?? "Không có mã"))</dd>
+        <dt>Tổng cộng</dt>
+        <dd>@Model.TotalPrice.ToString("N0") VND</dd>
+        <dt>Thanh toán</dt>
+        <dd>@Model.PaymentMethod - @(Model.PaymentTransaction?.Status.ToString() ?? "Đang chờ")</dd>
+        <dt>Mã tham chiếu GD</dt>
+        <dd>@(Model.PaymentTransaction?.GatewayTransactionId ?? "-")</dd>
+        <dt>Ghi chú GD</dt>
+        <dd>@(Model.PaymentTransaction?.ResponseMessage ?? "-")</dd>
+    </dl>
+
+    @if (Model.Status == OrderStatus.PendingPayment && Model.PaymentMethod == PaymentMethod.Banking && Model.PaymentTransaction?.Status == PaymentStatus.Pending)
+    {
+        <form asp-area="Admin" asp-action="ConfirmPayment" method="post" class="filter-bar admin-status-form">
+            <input type="hidden" name="id" value="@Model.OrderId" />
+            <input name="note" placeholder="Đã nhận chuyển khoản" />
+            <button class="button primary" type="submit">Xác nhận thanh toán</button>
+        </form>
+    }
+
+    <form asp-area="Admin" asp-action="UpdateStatus" method="post" class="filter-bar admin-status-form">
+        <input type="hidden" name="id" value="@Model.OrderId" />
+        <select name="status" asp-items="EnumDisplayHelper.GetSelectList<OrderStatus>()"></select>
+        <input name="note" placeholder="Ghi chú trạng thái" />
+        <button class="button primary" type="submit">Cập nhật trạng thái</button>
+    </form>
+
+    <form asp-area="Admin" asp-action="Cancel" method="post" class="filter-bar admin-status-form">
+        <input type="hidden" name="id" value="@Model.OrderId" />
+        <input name="reason" value="@Model.CancelReason" placeholder="Lý do hủy" />
+        <button class="button danger" type="submit">Hủy đơn hàng</button>
+    </form>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <form asp-area="Admin" asp-action="Refund" method="post" class="admin-status-form">
+            <input type="hidden" name="id" value="@Model.OrderId" />
+            <button class="button danger" type="submit">Đánh dấu đã hoàn tiền</button>
+        </form>
+    }
+</section>
+
+<partial name="_OrderStatusTimeline" model="Model.StatusHistories" />
+
+<section class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Phân loại</th>
+                <th>Số lượng</th>
+                <th>Tổng cộng</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderDetails)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td>@item.Size / @item.Color</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.TotalPrice.ToString("N0") VND</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

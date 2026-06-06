@@ -1,0 +1,41 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Bảng điều khiển Quản trị";
+}
+
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Khu vực Quản trị</p>
+        <h1>Bảng điều khiển</h1>
+    </div>
+    <div class="filter-bar">
+        <a class="button" asp-area="Admin" asp-controller="Products" asp-action="Index">Sản phẩm</a>
+        <a class="button" asp-area="Admin" asp-controller="Orders" asp-action="Index">Đơn hàng</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="button" asp-area="Admin" asp-controller="Users" asp-action="Index">Người dùng</a>
+            <a class="button" asp-area="Admin" asp-controller="Coupons" asp-action="Index">Mã giảm giá</a>
+            <a class="button" asp-area="Admin" asp-controller="Settings" asp-action="Index">Cài đặt</a>
+            <a class="button" asp-area="Admin" asp-controller="Reports" asp-action="Index">Báo cáo</a>
+        }
+    </div>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card">
+        <span>Sản phẩm</span>
+        <strong>@Model.ProductCount</strong>
+    </article>
+    <article class="stat-card">
+        <span>Đơn hàng</span>
+        <strong>@Model.OrderCount</strong>
+    </article>
+    <article class="stat-card">
+        <span>Đang chờ xử lý</span>
+        <strong>@Model.PendingOrderCount</strong>
+    </article>
+    <article class="stat-card">
+        <span>Doanh thu</span>
+        <strong>@Model.Revenue.ToString("N0") VND</strong>
+    </article>
+</section>

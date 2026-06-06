@@ -1,0 +1,67 @@
+@model FitFeedbackFormViewModel
+
+<form asp-controller="FitFeedback" asp-action="Create" method="post" class="fit-feedback-form">
+    <input type="hidden" asp-for="ProductId" />
+    <input type="hidden" asp-for="OrderId" />
+    <input type="hidden" asp-for="VariantId" />
+    <input type="hidden" asp-for="FittingRoomSessionId" />
+    <input type="hidden" asp-for="FitRecommendationResultId" />
+    <input type="hidden" asp-for="SelectedSize" />
+    <input type="hidden" asp-for="ReturnUrl" />
+
+    <div class="fit-feedback-head">
+        <span class="material-symbols-outlined">psychology</span>
+        <div>
+            <strong>How did this size feel?</strong>
+            <p>Your answer helps improve future size recommendations.</p>
+        </div>
+    </div>
+
+    <label>
+        Overall fit
+        <select asp-for="OverallFeedback" asp-items="EnumDisplayHelper.GetSelectList<FitFeedbackValue>()"></select>
+    </label>
+
+    <div class="fit-feedback-zones">
+        <label>
+            Chest
+            <select asp-for="ChestFeedback">
+                <option value="">Not sure</option>
+                @foreach (var value in Enum.GetValues<FitFeedbackValue>())
+                {
+                    <option value="@((int)value)">@value.ToVietnameseLabel()</option>
+                }
+            </select>
+        </label>
+        <label>
+            Waist
+            <select asp-for="WaistFeedback">
+                <option value="">Not sure</option>
+                @foreach (var value in Enum.GetValues<FitFeedbackValue>())
+                {
+                    <option value="@((int)value)">@value.ToVietnameseLabel()</option>
+                }
+            </select>
+        </label>
+        <label>
+            Hip
+            <select asp-for="HipFeedback">
+                <option value="">Not sure</option>
+                @foreach (var value in Enum.GetValues<FitFeedbackValue>())
+                {
+                    <option value="@((int)value)">@value.ToVietnameseLabel()</option>
+                }
+            </select>
+        </label>
+    </div>
+
+    <label>
+        Comment
+        <textarea asp-for="Comment" rows="3" placeholder="Example: Size M was comfortable for sleep, but the waist felt slightly loose."></textarea>
+    </label>
+
+    <button class="commerce-button primary" type="submit">
+        <span class="material-symbols-outlined">send</span>
+        Submit fit feedback
+    </button>
+</form>

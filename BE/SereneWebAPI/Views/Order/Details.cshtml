@@ -1,0 +1,147 @@
+@model Order
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = $"Đơn hàng #{Model.OrderId}";
+    ViewData["ActiveMenu"] = "Shop";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/commerce.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/fit-feedback.css" asp-append-version="true" />
+}
+
+<section class="commerce-page">
+    <div class="commerce-shell">
+        <header class="commerce-header anim-reveal">
+            <div>
+                <p class="commerce-kicker">Chi tiết đơn hàng</p>
+                <h1 class="commerce-title">Đơn hàng <em>#@Model.OrderId</em></h1>
+                <p class="commerce-subtitle">Đặt lúc @Model.OrderDate.ToString("MMMM dd, yyyy HH:mm")</p>
+            </div>
+            <span class="status-pill @Model.Status.ToString().ToLowerInvariant()">@Model.Status.ToVietnameseLabel()</span>
+        </header>
+
+        <div class="commerce-grid">
+            <section class="commerce-table-card anim-reveal" style="padding:2rem;">
+                <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; margin-bottom:1.5rem;">Giao hàng & Thanh toán</h3>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+                    <div>
+                        <h4 style="font-size:0.75rem; text-transform:uppercase; color:var(--clr-pink); margin-bottom:0.5rem;">Người nhận</h4>
+                        <p style="font-weight:600; color:var(--clr-navy);">@Model.ReceiverName</p>
+                        <p style="font-size:0.9rem; color:var(--clr-muted);">@Model.ReceiverPhone</p>
+                        <p style="font-size:0.9rem; color:var(--clr-muted); margin-top:0.5rem;">@Model.ShippingAddress</p>
+                    </div>
+                    <div>
+                        <h4 style="font-size:0.75rem; text-transform:uppercase; color:var(--clr-pink); margin-bottom:0.5rem;">Phương thức thanh toán</h4>
+                        <p style="font-weight:600; color:var(--clr-navy);">@Model.PaymentMethod</p>
+                        <p style="font-size:0.9rem; color:var(--clr-muted);">Trạng thái: @(Model.PaymentTransaction?.Status.ToString() ?? "Đang chờ")</p>
+                    </div>
+                </div>
+
+                @if (Model.Status == OrderStatus.PendingPayment && Model.PaymentMethod == PaymentMethod.Banking)
+                {
+                    <div style="margin-top:2rem; padding:1.25rem; background:rgba(30,132,73,0.05); border:1px solid rgba(30,132,73,0.2); border-radius:var(--radius-sm); font-size:0.9rem; color:#1e8449;">
+                        <span class="material-symbols-outlined" style="vertical-align:middle; margin-right:0.5rem;">info</span>
+                        Vui lòng chuyển khoản chính xác <strong>@Model.TotalPrice.ToString("N0") VND</strong> với nội dung <strong>ORDER-@Model.OrderId</strong>.
+                    </div>
+                }
+
+                @if (Model.Status == OrderStatus.PendingPayment && Model.PaymentMethod == PaymentMethod.VNPay && Model.PaymentTransaction?.Status != PaymentStatus.Paid)
+                {
+                    <div style="margin-top:2rem; padding:1.25rem; background:rgba(181,87,101,0.06); border:1px solid rgba(181,87,101,0.2); border-radius:var(--radius-sm);">
+                        <p style="font-size:0.9rem; color:var(--clr-muted); margin-bottom:1rem;">Đơn hàng này đang chờ thanh toán qua VNPay.</p>
+                        <a class="commerce-button primary" asp-controller="Payment" asp-action="PayWithVnPay" asp-route-id="@Model.OrderId">
+                            Tiếp tục thanh toán VNPay
+                        </a>
+                    </div>
+                }
+            </section>
+
+            <aside class="commerce-summary anim-reveal">
+                <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; margin-bottom:1.5rem;">Tóm tắt đơn hàng</h3>
+                <div class="summary-row">
+                    <span>Tạm tính</span>
+                    <strong>@Model.SubTotal.ToString("N0") VND</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Giảm giá</span>
+                    <strong>-@Model.DiscountAmount.ToString("N0") VND</strong>
+                </div>
+                <div class="summary-row total">
+                    <span>Tổng cộng</span>
+                    <strong>@Model.TotalPrice.ToString("N0") VND</strong>
+                </div>
+                <a class="commerce-button" asp-action="MyOrders">Quay lại Danh sách Đơn hàng</a>
+            </aside>
+        </div>
+
+        <section class="commerce-table-card anim-reveal" style="margin-top:2rem;">
+            <table class="commerce-table">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Phân loại</th>
+                        <th>SL</th>
+                        <th>Giá</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OrderDetails)
+                    {
+                        <tr>
+                            <td><strong style="color:var(--clr-navy)">@item.ProductName</strong></td>
+                            <td style="font-size:0.85rem">@item.Size / @item.Color</td>
+                            <td>@item.Quantity</td>
+                            <td style="font-weight:600">@item.TotalPrice.ToString("N0") VND</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </section>
+
+        @if (Model.Status is OrderStatus.Delivered or OrderStatus.Completed)
+        {
+            var feedbacks = ViewBag.FitFeedbacks as List<FitFeedback> ?? new List<FitFeedback>();
+            <section class="commerce-table-card anim-reveal" style="margin-top:2rem; padding:2rem;">
+                <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; margin-bottom:1rem;">Phản hồi kích cỡ</h3>
+                <p style="font-size:0.9rem; color:var(--clr-muted); line-height:1.6; margin-bottom:1.5rem;">
+                    Hãy cho chúng tôi biết cảm nhận của bạn về kích cỡ sau khi mặc. Dữ liệu này giúp cải thiện độ chính xác của AI cố vấn kích cỡ.
+                </p>
+
+                <div style="display:grid; gap:1rem;">
+                    @foreach (var item in Model.OrderDetails)
+                    {
+                        var existingFeedback = feedbacks.FirstOrDefault(f => f.VariantId == item.VariantId);
+                        <div class="order-fit-feedback">
+                            <div style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:.85rem;">
+                                <div>
+                                    <strong style="color:var(--clr-navy);">@item.ProductName</strong>
+                                    <div style="font-size:.85rem; color:var(--clr-muted);">Size @item.Size / @item.Color</div>
+                                </div>
+                            </div>
+
+                            @if (existingFeedback != null)
+                            {
+                                <div class="fit-feedback-done">
+                                    <strong>Đã nhận phản hồi kích cỡ</strong>
+                                    <p>Đánh giá tổng quan: @existingFeedback.OverallFeedback</p>
+                                </div>
+                            }
+                            else
+                            {
+                                @await Html.PartialAsync("_FitFeedbackForm", new FitFeedbackFormViewModel
+                                {
+                                    ProductId = item.Variant.ProductId,
+                                    OrderId = Model.OrderId,
+                                    VariantId = item.VariantId,
+                                    SelectedSize = item.Size,
+                                    ReturnUrl = Context.Request.Path + Context.Request.QueryString
+                                })
+                            }
+                        </div>
+                    }
+                </div>
+            </section>
+        }
+    </div>
+</section>

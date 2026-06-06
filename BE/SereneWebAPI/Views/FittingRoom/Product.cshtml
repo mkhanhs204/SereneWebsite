@@ -1,0 +1,182 @@
+@model FittingRoomProductViewModel
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = $"Phòng thử đồ - {Model.Product.Name}";
+    ViewData["ActiveMenu"] = "FittingRoom";
+    var image = Model.Product.TryOnImageUrl ?? Model.Product.ThumbnailUrl ?? Model.Product.Images.OrderBy(i => i.DisplayOrder).FirstOrDefault()?.ImageUrl;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/tryon.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/fitting-room.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/fabric-feel.css" asp-append-version="true" />
+}
+
+<section class="tryon-page fitting-room-page">
+    <div class="tryon-shell">
+        <header class="tryon-hero fitting-hero">
+            <div>
+                <p class="tryon-kicker">Phòng thử đồ</p>
+                <h1 class="tryon-title">@Model.Product.Name</h1>
+                <p class="tryon-subtitle">@Model.Product.Category.CategoryName / @Model.Product.Price.ToString("N0") VND</p>
+            </div>
+            <a class="tryon-button" asp-action="Index">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Quay lại
+            </a>
+        </header>
+
+        <div class="fitting-workspace">
+            <aside class="fitting-product-panel">
+                @if (!string.IsNullOrWhiteSpace(image))
+                {
+                    <img class="fitting-product-image" src="@image" alt="@Model.Product.Name" />
+                }
+                <div class="fitting-product-meta">
+                    <p class="tryon-kicker">Trang phục đã chọn</p>
+                    <h2>@Model.Product.Name</h2>
+                    <div class="fitting-pills">
+                        <span>@(Model.Product.MaterialName ?? "Chất liệu đồ ngủ")</span>
+                        <span>@(Model.Product.Style ?? "Kiểu dáng thoải mái")</span>
+                    </div>
+                </div>
+                <div class="fitting-fabric-card">
+                    @await Html.PartialAsync("_FabricFeelCard", Model.Product.FitProfile)
+                </div>
+            </aside>
+
+            <main class="fitting-flow-panel">
+                <section class="fitting-step-card @(Model.HasRequiredBodyMeasurements ? "done" : "active")">
+                    <div class="fitting-step-icon">
+                        <span class="material-symbols-outlined">straighten</span>
+                    </div>
+                    <div class="fitting-step-body">
+                        <div class="fitting-step-title">
+                            <span>Hồ sơ số đo</span>
+                            <span class="fitting-step-state">@(Model.HasRequiredBodyMeasurements ? "Đã sẵn sàng" : "Cần cập nhật")</span>
+                        </div>
+                        @if (!Model.HasRequiredBodyMeasurements)
+                        {
+                            <p class="tryon-muted">Cần có số đo vòng ngực, vòng eo và vòng hông trước khi phân tích kích cỡ.</p>
+                            <a class="tryon-button primary" asp-controller="Account" asp-action="BodyMeasurements">Cập nhật số đo</a>
+                        }
+                        else
+                        {
+                            <p class="tryon-muted">Đã có đủ số đo cơ thể cần thiết của bạn.</p>
+                        }
+                    </div>
+                </section>
+
+                <section class="fitting-step-card @(Model.FitResult != null ? "done" : "active")">
+                    <div class="fitting-step-icon">
+                        <span class="material-symbols-outlined">analytics</span>
+                    </div>
+                    <div class="fitting-step-body">
+                        <div class="fitting-step-title">
+                            <span>Cố vấn kích cỡ</span>
+                            <span class="fitting-step-state">@(Model.FitResult == null ? "Đang chờ" : $"Kích cỡ {Model.FitResult.RecommendedSize}")</span>
+                        </div>
+
+                        @if (Model.HasRequiredBodyMeasurements)
+                        {
+                            <form asp-action="Analyze" method="post" class="fitting-inline-form">
+                                <input type="hidden" name="productId" value="@Model.Product.ProductId" />
+                                <label>
+                                    Form dáng mong muốn
+                                    <select name="preferredFit">
+                                        <option value="@((int)PreferredFit.Relaxed)">@PreferredFit.Relaxed.ToVietnameseLabel()</option>
+                                        <option value="@((int)PreferredFit.Regular)">@PreferredFit.Regular.ToVietnameseLabel()</option>
+                                        <option value="@((int)PreferredFit.Fitted)">@PreferredFit.Fitted.ToVietnameseLabel()</option>
+                                        <option value="@((int)PreferredFit.Oversized)">@PreferredFit.Oversized.ToVietnameseLabel()</option>
+                                    </select>
+                                </label>
+                                <button class="tryon-button primary" type="submit">
+                                    <span class="material-symbols-outlined">auto_awesome</span>
+                                    Phân tích kích cỡ
+                                </button>
+                            </form>
+                        }
+
+                        @if (Model.FitResult != null)
+                        {
+                            <div class="fitting-result-strip">
+                                <div>
+                                    <span>Đề xuất</span>
+                                    <strong>@Model.FitResult.RecommendedSize</strong>
+                                </div>
+                                <div>
+                                    <span>Độ thoải mái</span>
+                                    <strong>@Model.FitResult.ComfortScore%</strong>
+                                </div>
+                                <div>
+                                    <span>Độ tự tin</span>
+                                    <strong>@Model.FitResult.ConfidenceScore%</strong>
+                                </div>
+                            </div>
+
+                            <p class="tryon-muted">@Model.FitResult.Explanation</p>
+
+                            @if (!string.IsNullOrWhiteSpace(Model.FitResult.WarningMessage))
+                            {
+                                <div class="fitting-warning">@Model.FitResult.WarningMessage</div>
+                            }
+
+                            <div class="fitting-zone-grid">
+                                @foreach (var zone in Model.FitResult.Zones)
+                                {
+                                    <div class="fitting-zone-card @zone.Status.ToLowerInvariant()">
+                                        <span>@zone.Zone</span>
+                                        <strong>@zone.Status</strong>
+                                        <small>@zone.EaseCm?.ToString("N1") cm cử động</small>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </section>
+
+                <section class="fitting-step-card @(Model.FitResult != null ? "active" : "")">
+                    <div class="fitting-step-icon">
+                        <span class="material-symbols-outlined">photo_camera</span>
+                    </div>
+                    <div class="fitting-step-body">
+                        <div class="fitting-step-title">
+                            <span>Thử đồ ảo</span>
+                            <span class="fitting-step-state">@(string.IsNullOrWhiteSpace(Model.Product.TryOnImageUrl) ? "Không khả dụng" : "Sẵn sàng")</span>
+                        </div>
+
+                        @if (string.IsNullOrWhiteSpace(Model.Product.TryOnImageUrl))
+                        {
+                            <p class="tryon-muted">Sản phẩm này chưa có ảnh dùng cho thử đồ ảo.</p>
+                        }
+                        else if (Model.FitResult == null)
+                        {
+                            <p class="tryon-muted">Vui lòng chạy phân tích kích cỡ trước để kết nối kết quả thử đồ với kích cỡ đề xuất.</p>
+                        }
+                        else
+                        {
+                            <form asp-action="StartTryOn" method="post" enctype="multipart/form-data" class="fitting-upload-form">
+                                <input type="hidden" name="productId" value="@Model.Product.ProductId" />
+                                <input type="hidden" name="fitRecommendationResultId" value="@Model.FitResult.FitRecommendationResultId" />
+                                <label class="fitting-dropzone">
+                                    <span class="material-symbols-outlined">cloud_upload</span>
+                                    <strong>Tải lên ảnh toàn thân</strong>
+                                    <small>JPG hoặc PNG / tối thiểu 512px / giới hạn @Model.DailyLimit lượt/ngày</small>
+                                    <input type="file" name="userImage" accept="image/png,image/jpeg" required />
+                                </label>
+                                <label class="tryon-consent">
+                                    <input type="checkbox" name="consent" value="true" required />
+                                    <span>Tôi là chủ sở hữu bức ảnh này và đồng ý để AI xử lý.</span>
+                                </label>
+                                <button class="tryon-button primary" type="submit">
+                                    <span class="material-symbols-outlined">auto_awesome</span>
+                                    Thử đồ ảo với kích cỡ @Model.FitResult.RecommendedSize
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</section>

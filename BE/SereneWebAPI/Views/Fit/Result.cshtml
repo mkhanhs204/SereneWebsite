@@ -1,0 +1,75 @@
+@model FitAnalysisResult
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "Đề xuất Kích cỡ";
+    ViewData["ActiveMenu"] = "Shop";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/commerce.css" asp-append-version="true" />
+}
+
+<section class="commerce-page">
+    <div class="commerce-shell">
+        <header class="commerce-header anim-reveal">
+            <div>
+                <p class="commerce-kicker">Cố vấn Kích cỡ AI</p>
+                <h1 class="commerce-title">Kích cỡ đề xuất <em>@Model.RecommendedSize</em></h1>
+                <p class="commerce-subtitle">@Model.Explanation</p>
+            </div>
+            <a class="commerce-button" asp-controller="Product" asp-action="Details" asp-route-id="@Model.ProductId" asp-route-fitResultId="@Model.FitRecommendationResultId" style="width:auto;">
+                <span class="material-symbols-outlined">arrow_back</span> Quay lại Sản phẩm
+            </a>
+        </header>
+
+        <div class="commerce-grid">
+            <section class="commerce-table-card anim-reveal" style="padding:2.5rem;">
+                <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-bottom:2rem;">
+                    <div style="padding:1rem; border-radius:12px; background:#fffaf7;">
+                        <div class="commerce-kicker">Kích cỡ</div>
+                        <strong style="font-size:2rem; color:var(--clr-navy);">@Model.RecommendedSize</strong>
+                    </div>
+                    <div style="padding:1rem; border-radius:12px; background:#fffaf7;">
+                        <div class="commerce-kicker">Độ thoải mái</div>
+                        <strong style="font-size:2rem; color:var(--clr-navy);">@Model.ComfortScore%</strong>
+                    </div>
+                    <div style="padding:1rem; border-radius:12px; background:#fffaf7;">
+                        <div class="commerce-kicker">Độ tự tin</div>
+                        <strong style="font-size:2rem; color:var(--clr-navy);">@Model.ConfidenceScore%</strong>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(Model.WarningMessage))
+                {
+                    <p style="padding:1rem; border-radius:12px; background:#fff7ed; color:#9a3412;">@Model.WarningMessage</p>
+                }
+
+                <h2 style="font-family:'Cormorant Garamond',serif; color:var(--clr-navy); margin:2rem 0 1rem;">Chi tiết theo vùng</h2>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem;">
+                    @foreach (var zone in Model.Zones)
+                    {
+                        <div style="padding:1rem; border:1px solid rgba(26,42,58,0.08); border-radius:12px;">
+                            <div class="commerce-kicker">@zone.Zone</div>
+                            <strong style="color:var(--clr-navy);">@zone.Status</strong>
+                            <p style="font-size:0.85rem; color:var(--clr-muted); margin:.35rem 0 0;">@zone.Message</p>
+                        </div>
+                    }
+                </div>
+            </section>
+
+            <aside class="commerce-summary anim-reveal">
+                <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; margin-bottom:1.5rem;">So sánh kích cỡ</h3>
+                @foreach (var item in Model.SizeComparison)
+                {
+                    <div style="padding:1rem 0; border-bottom:1px solid rgba(26,42,58,0.08);">
+                        <div style="display:flex; justify-content:space-between; gap:1rem;">
+                            <strong>@item.Size @(item.IsRecommended ? "(Tốt nhất)" : "")</strong>
+                            <span>@item.ComfortScore%</span>
+                        </div>
+                        <p style="font-size:0.85rem; color:var(--clr-muted); margin:.35rem 0 0;">@item.FitType</p>
+                    </div>
+                }
+            </aside>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,89 @@
+@model AdminReportViewModel
+@{
+    ViewData["Title"] = "Báo cáo";
+}
+
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Khu vực Quản trị</p>
+        <h1>Báo cáo</h1>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card">
+        <span>Doanh thu</span>
+        <strong>@Model.Revenue.ToString("N0") VND</strong>
+    </article>
+    <article class="stat-card">
+        <span>Đơn hàng</span>
+        <strong>@Model.OrderCount</strong>
+    </article>
+    <article class="stat-card">
+        <span>Khách hàng</span>
+        <strong>@Model.CustomerCount</strong>
+    </article>
+    <article class="stat-card">
+        <span>Phân loại sắp hết hàng</span>
+        <strong>@Model.LowStockVariantCount</strong>
+    </article>
+</section>
+
+<section class="admin-grid">
+    <div class="table-wrap">
+        <h2>Sản phẩm bán chạy</h2>
+        <table>
+            <thead>
+                <tr><th>Sản phẩm</th><th>Đã bán</th><th>Doanh thu</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.TopProducts)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>@item.QuantitySold</td>
+                        <td>@item.Revenue.ToString("N0") VND</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="table-wrap">
+        <h2>Khách hàng tiềm năng</h2>
+        <table>
+            <thead>
+                <tr><th>Khách hàng</th><th>Đơn hàng</th><th>Tổng chi</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.PotentialCustomers)
+                {
+                    <tr>
+                        <td>@item.FullName</td>
+                        <td>@item.OrderCount</td>
+                        <td>@item.TotalSpent.ToString("N0") VND</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="table-wrap">
+    <h2>Sắp hết hàng</h2>
+    <table>
+        <thead>
+            <tr><th>Sản phẩm</th><th>Phân loại</th><th>Tồn kho</th><th>Mã SKU</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var variant in Model.LowStockVariants)
+            {
+                <tr>
+                    <td>@variant.Product.Name</td>
+                    <td>@variant.Size / @variant.Color</td>
+                    <td>@variant.StockQuantity</td>
+                    <td>@(variant.SKU ?? "-")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

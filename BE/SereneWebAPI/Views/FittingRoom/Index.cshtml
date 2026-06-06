@@ -1,0 +1,122 @@
+@model FittingRoomIndexViewModel
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "Phòng thử đồ";
+    ViewData["ActiveMenu"] = "FittingRoom";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/tryon.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/fitting-room.css" asp-append-version="true" />
+}
+
+<section class="tryon-page fitting-room-page">
+    <div class="tryon-shell">
+        <header class="tryon-hero fitting-hero">
+            <div>
+                <p class="tryon-kicker">Phòng thử đồ thông minh</p>
+                <h1 class="tryon-title">Phòng thử đồ của bạn</h1>
+                <p class="tryon-subtitle">Tư vấn kích cỡ, thử đồ ảo và các phiên thử đồ đã lưu tại cùng một nơi.</p>
+            </div>
+            <a class="tryon-button primary" asp-controller="Account" asp-action="BodyMeasurements">
+                <span class="material-symbols-outlined">straighten</span>
+                Hồ sơ số đo
+            </a>
+        </header>
+
+        @if (!Model.HasRequiredBodyMeasurements)
+        {
+            <section class="fitting-alert">
+                <span class="material-symbols-outlined">info</span>
+                <div>
+                    <strong>Cần cập nhật hồ sơ số đo</strong>
+                    <p>Vui lòng thêm số đo vòng ngực, vòng eo và vòng hông trước khi chạy phân tích kích cỡ.</p>
+                </div>
+                <a class="tryon-button" asp-controller="Account" asp-action="BodyMeasurements">Cập nhật ngay</a>
+            </section>
+        }
+
+        <section class="fitting-section">
+            <div class="fitting-section-head">
+                <div>
+                    <p class="tryon-kicker">Bắt đầu</p>
+                    <h2>Chọn một bộ trang phục</h2>
+                </div>
+                <a class="tryon-button" asp-controller="Product" asp-action="Index">Xem tất cả</a>
+            </div>
+
+            <div class="tryon-grid">
+                @foreach (var product in Model.Products)
+                {
+                    var image = product.TryOnImageUrl ?? product.ThumbnailUrl ?? product.Images.OrderBy(i => i.DisplayOrder).FirstOrDefault()?.ImageUrl;
+                    <a class="tryon-card fitting-product-card" asp-action="Product" asp-route-id="@product.ProductId">
+                        @if (!string.IsNullOrWhiteSpace(image))
+                        {
+                            <img src="@image" alt="@product.Name" />
+                        }
+                        else
+                        {
+                            <div class="tryon-image-placeholder">Không có ảnh</div>
+                        }
+                        <div class="tryon-card-body">
+                            <span class="tryon-kicker">@product.Category.CategoryName</span>
+                            <strong>@product.Name</strong>
+                            <span class="tryon-muted">@product.Price.ToString("N0") VND</span>
+                            <span class="fitting-card-action">
+                                Vào phòng thử
+                                <span class="material-symbols-outlined">arrow_forward</span>
+                            </span>
+                        </div>
+                    </a>
+                }
+            </div>
+        </section>
+
+        <section class="tryon-history fitting-section">
+            <div class="fitting-section-head">
+                <div>
+                    <p class="tryon-kicker">Lịch sử</p>
+                    <h2>Các phiên thử đồ gần đây</h2>
+                </div>
+            </div>
+
+            @if (!Model.Sessions.Any())
+            {
+                <div class="tryon-result-panel">
+                    <p class="tryon-muted">Chưa có phiên thử đồ nào.</p>
+                </div>
+            }
+            else
+            {
+                <div class="tryon-history-list">
+                    @foreach (var session in Model.Sessions)
+                    {
+                        var preview = session.TryOnResult?.ResultImageUrl
+                            ?? session.TryOnResult?.UserImageUrl
+                            ?? session.Product.TryOnImageUrl
+                            ?? session.Product.ThumbnailUrl;
+                        <a class="tryon-history-item fitting-session-item" asp-action="Session" asp-route-id="@session.FittingRoomSessionId">
+                            @if (!string.IsNullOrWhiteSpace(preview))
+                            {
+                                <img src="@preview" alt="@session.Product.Name" />
+                            }
+                            else
+                            {
+                                <div class="fitting-thumb-placeholder"></div>
+                            }
+                            <div>
+                                <strong>@session.Product.Name</strong>
+                                <div class="tryon-muted">@session.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</div>
+                                @if (!string.IsNullOrWhiteSpace(session.SelectedSize))
+                                {
+                                    <span class="fitting-mini-note">Kích cỡ @session.SelectedSize</span>
+                                }
+                            </div>
+                            <span class="tryon-status @session.Status.ToString().ToLowerInvariant()">@session.Status</span>
+                        </a>
+                    }
+                </div>
+            }
+        </section>
+    </div>
+</section>

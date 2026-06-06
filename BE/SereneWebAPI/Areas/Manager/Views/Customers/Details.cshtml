@@ -1,0 +1,73 @@
+@model User
+@{
+    ViewData["Title"] = Model.FullName;
+}
+
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Khu vực Quản lý</p>
+        <h1>@Model.FullName</h1>
+        <p>@Model.Email</p>
+    </div>
+    <a class="button" asp-area="Manager" asp-action="Index">Quay lại danh sách khách hàng</a>
+</section>
+
+<section class="admin-grid">
+    <div class="panel">
+        <h1>Hồ sơ</h1>
+        <dl class="details">
+            <dt>Số điện thoại</dt>
+            <dd>@(Model.Phone ?? "-")</dd>
+            <dt>Giới tính</dt>
+            <dd>@(Model.Gender?.ToString() ?? "-")</dd>
+            <dt>Ngày tham gia</dt>
+            <dd>@Model.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy")</dd>
+            <dt>Trạng thái</dt>
+            <dd>@(Model.IsActive ? "Hoạt động" : "Khóa")</dd>
+            <dt>Đã xác minh email</dt>
+            <dd>@(Model.IsEmailVerified ? "Có" : "Không")</dd>
+        </dl>
+    </div>
+    <div class="panel">
+        <h1>Sổ địa chỉ</h1>
+        @if (Model.Addresses.Any())
+        {
+            @foreach (var address in Model.Addresses)
+            {
+                <p>@address.ReceiverName - @address.Phone<br />@address.DetailAddress, @address.Ward, @address.District, @address.Province</p>
+            }
+        }
+        else
+        {
+            <p class="muted">Chưa có địa chỉ nào được lưu.</p>
+        }
+    </div>
+</section>
+
+<section class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Đơn hàng</th>
+                <th>Ngày đặt</th>
+                <th>Trạng thái</th>
+                <th>Số lượng SP</th>
+                <th>Tổng cộng</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model.Orders.OrderByDescending(o => o.OrderDate))
+            {
+                <tr>
+                    <td>#@order.OrderId</td>
+                    <td>@order.OrderDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@order.Status.ToVietnameseLabel()</td>
+                    <td>@order.OrderDetails.Sum(d => d.Quantity)</td>
+                    <td>@order.TotalPrice.ToString("N0") VND</td>
+                    <td><a asp-area="Manager" asp-controller="Orders" asp-action="Details" asp-route-id="@order.OrderId">Xử lý</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

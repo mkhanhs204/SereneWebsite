@@ -1,0 +1,70 @@
+@using BusinessObjects.Enums
+@model Services.Models.AiAdvisorConversationView?
+
+@{
+    var conversation = Model?.Conversation;
+    var messages = Model?.Messages ?? new List<BusinessObjects.Models.AiAdvisorMessage>();
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+
+<section class="ai-advisor-card">
+    <div class="ai-advisor-header">
+        <div>
+            <p class="tryon-kicker">AI shopping assistant</p>
+            <h2>Ask about fit, size, and comfort</h2>
+        </div>
+        <span class="ai-advisor-chip">Beta</span>
+    </div>
+
+    <div class="ai-advisor-messages">
+        @if (!messages.Any())
+        {
+            <div class="ai-advisor-empty">
+                <strong>Need a second opinion?</strong>
+                <p>Ask me why this size is recommended, whether it feels relaxed enough for sleeping, or if another size would be safer.</p>
+            </div>
+        }
+        else
+        {
+            @foreach (var message in messages)
+            {
+                var isAssistant = message.Role == AiAdvisorMessageRole.Assistant;
+                <article class="ai-advisor-message @(isAssistant ? "assistant" : "user")">
+                    <span>@(isAssistant ? "Advisor" : "You")</span>
+                    <p>@message.Content</p>
+                </article>
+            }
+        }
+    </div>
+
+    <form asp-controller="AiAdvisor" asp-action="Ask" method="post" class="ai-advisor-form">
+        <input type="hidden" name="ConversationId" value="@conversation?.AiAdvisorConversationId" />
+        <input type="hidden" name="ProductId" value="@conversation?.ProductId" />
+        <input type="hidden" name="FittingRoomSessionId" value="@conversation?.FittingRoomSessionId" />
+        <input type="hidden" name="OrderId" value="@conversation?.OrderId" />
+        <input type="hidden" name="ReturnUrl" value="@returnUrl" />
+        <textarea name="Message" rows="3" maxlength="1000" placeholder="Ví dụ: Size M có đủ rộng để ngủ thoải mái không?" required></textarea>
+        <div class="ai-advisor-quick">
+            <button type="button" data-prompt="Giải thích vì sao hệ thống gợi ý size này cho tôi.">Explain size</button>
+            <button type="button" data-prompt="Tôi thích mặc rộng khi ngủ, size được gợi ý có ổn không?">Prefer loose</button>
+            <button type="button" data-prompt="Chất liệu và form này phù hợp mặc mùa nào?">Fabric feel</button>
+        </div>
+        <button class="tryon-button primary" type="submit">
+            <span class="material-symbols-outlined">forum</span>
+            Ask advisor
+        </button>
+    </form>
+</section>
+
+<script>
+    document.querySelectorAll('.ai-advisor-quick [data-prompt]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const form = button.closest('.ai-advisor-form');
+            const input = form?.querySelector('textarea[name="Message"]');
+            if (input) {
+                input.value = button.dataset.prompt || '';
+                input.focus();
+            }
+        });
+    });
+</script>

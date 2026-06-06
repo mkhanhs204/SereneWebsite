@@ -1,0 +1,87 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "Dữ liệu Fit & 3D";
+    var searchTerm = ViewData["SearchTerm"] as string;
+}
+
+<section class="section-head">
+    <div>
+        <p class="eyebrow">AI Fitting Room</p>
+        <h1>Dữ liệu Fit & 3D</h1>
+        <p>Quản lý bảng size, cảm giác vải và model 3D cho từng sản phẩm.</p>
+    </div>
+    <form asp-area="Admin" asp-controller="ProductFit" asp-action="Index" method="get" class="filter-bar">
+        <input name="searchTerm" value="@searchTerm" placeholder="Tìm sản phẩm" />
+        <button class="button" type="submit">Tìm kiếm</button>
+        <a class="button" asp-area="Admin" asp-controller="Products" asp-action="Index">Danh sách sản phẩm</a>
+    </form>
+</section>
+
+<section class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Danh mục</th>
+                <th>Fit data</th>
+                <th>Size chart</th>
+                <th>3D asset</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                var fitReadiness = FitReadinessEvaluator.EvaluateProduct(product);
+                var latest3D = product.Product3DAssets.OrderByDescending(a => a.CreatedAt).FirstOrDefault();
+                <tr>
+                    <td>
+                        <strong>@product.Name</strong>
+                        <div class="muted">@product.Brand</div>
+                    </td>
+                    <td>@product.Category.CategoryName</td>
+                    <td>
+                        @if (product.FitProfile != null)
+                        {
+                            <span class="status-pill completed">Đã có</span>
+                            <div class="muted">@product.FitProfile.FitType / @product.FitProfile.GarmentType</div>
+                        }
+                        else
+                        {
+                            <span class="status-pill pending">Thiếu</span>
+                        }
+                    </td>
+                    <td>
+                        @if (fitReadiness.IsReady)
+                        {
+                            <span class="status-pill completed" title="@fitReadiness.Summary">Sẵn sàng</span>
+                        }
+                        else
+                        {
+                            <span class="status-pill pending" title="@fitReadiness.Summary">Còn thiếu</span>
+                        }
+                        <div class="muted">@product.SizeMeasurements.Count size</div>
+                    </td>
+                    <td>
+                        @if (latest3D != null)
+                        {
+                            <span class="status-pill @latest3D.Status.ToString().ToLowerInvariant()">@latest3D.Status</span>
+                            @if (!string.IsNullOrWhiteSpace(latest3D.ModelUrl))
+                            {
+                                <div><a href="@latest3D.ModelUrl" target="_blank">ModelUrl</a></div>
+                            }
+                        }
+                        else
+                        {
+                            <span class="status-pill pending">Chưa có</span>
+                        }
+                    </td>
+                    <td class="actions">
+                        <a asp-area="Admin" asp-controller="ProductFit" asp-action="Edit" asp-route-productId="@product.ProductId">Quản lý Fit/3D</a>
+                        <a asp-area="" asp-controller="Product" asp-action="Details" asp-route-id="@product.ProductId" target="_blank">Xem cửa hàng</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

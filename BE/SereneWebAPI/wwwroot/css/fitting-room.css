@@ -1,0 +1,527 @@
+.fitting-room-page {
+    background: #f7f3ee;
+}
+
+.fitting-hero {
+    align-items: center;
+}
+
+.fitting-alert {
+    align-items: center;
+    background: #fff9ed;
+    border: 1px solid rgba(189, 132, 65, .2);
+    border-radius: 8px;
+    color: #624118;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+}
+
+.fitting-alert .material-symbols-outlined {
+    color: #bd8441;
+}
+
+.fitting-alert p {
+    margin: .25rem 0 0;
+}
+
+.fitting-section {
+    margin-top: 2rem;
+}
+
+.fitting-section-head {
+    align-items: end;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.fitting-section-head h2 {
+    color: #1d2c2b;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1;
+    margin: 0;
+}
+
+.fitting-product-card {
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.fitting-product-card:hover {
+    box-shadow: 0 22px 52px rgba(31, 42, 41, .12);
+    transform: translateY(-3px);
+}
+
+.fitting-card-action {
+    align-items: center;
+    color: #1a8de0;
+    display: inline-flex;
+    font-size: .82rem;
+    font-weight: 800;
+    gap: .25rem;
+    margin-top: .25rem;
+}
+
+.fitting-card-action .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.fitting-session-item {
+    color: inherit;
+    text-decoration: none;
+}
+
+.fitting-mini-note {
+    color: #1a8de0;
+    display: inline-flex;
+    font-size: .78rem;
+    font-weight: 800;
+    margin-top: .2rem;
+}
+
+.fitting-thumb-placeholder {
+    aspect-ratio: 1;
+    background: #f2eee8;
+    border-radius: 7px;
+    width: 72px;
+}
+
+.fitting-workspace {
+    align-items: start;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: 360px minmax(0, 1fr);
+}
+
+.fitting-product-panel,
+.fitting-flow-panel,
+.fitting-step-card {
+    background: #fff;
+    border: 1px solid rgba(28, 44, 42, .1);
+    border-radius: 8px;
+    box-shadow: 0 18px 44px rgba(31, 42, 41, .08);
+}
+
+.fitting-product-panel {
+    overflow: hidden;
+    position: sticky;
+    top: 1rem;
+}
+
+.fitting-product-image {
+    aspect-ratio: 4 / 5;
+    background: #f2eee8;
+    display: block;
+    object-fit: cover;
+    width: 100%;
+}
+
+.fitting-product-meta {
+    padding: 1.2rem;
+}
+
+.fitting-fabric-card {
+    border-top: 1px solid rgba(28, 44, 42, .1);
+    padding: 1rem;
+}
+
+.fitting-fabric-card .fabric-feel-card,
+.fitting-session-side .fabric-feel-card {
+    box-shadow: none;
+}
+
+.fitting-product-meta h2 {
+    color: #1d2c2b;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2rem;
+    line-height: 1.05;
+    margin: 0;
+}
+
+.fitting-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+
+.fitting-pills span {
+    background: rgba(26, 141, 224, .07);
+    border-radius: 999px;
+    color: #1a8de0;
+    font-size: .78rem;
+    font-weight: 800;
+    padding: .4rem .7rem;
+}
+
+.fitting-flow-panel {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.fitting-step-card {
+    box-shadow: none;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 1rem;
+}
+
+.fitting-step-card.active {
+    border-color: rgba(26, 141, 224, .32);
+}
+
+.fitting-step-card.done .fitting-step-icon {
+    background: rgba(26, 141, 224, .1);
+    color: #1a8de0;
+}
+
+.fitting-step-icon {
+    align-items: center;
+    background: #f2eee8;
+    border-radius: 8px;
+    color: #687672;
+    display: inline-flex;
+    height: 44px;
+    justify-content: center;
+    width: 44px;
+}
+
+.fitting-step-body {
+    display: grid;
+    gap: .8rem;
+}
+
+.fitting-step-title {
+    align-items: center;
+    display: flex;
+    gap: .75rem;
+    justify-content: space-between;
+}
+
+.fitting-step-title span:first-child {
+    color: #1d2c2b;
+    font-size: 1.05rem;
+    font-weight: 850;
+}
+
+.fitting-step-state {
+    background: #f2eee8;
+    border-radius: 999px;
+    color: #687672;
+    font-size: .75rem;
+    font-weight: 850;
+    padding: .3rem .65rem;
+}
+
+.fitting-inline-form,
+.fitting-upload-form {
+    display: grid;
+    gap: .9rem;
+}
+
+.fitting-inline-form {
+    align-items: end;
+    grid-template-columns: minmax(180px, 1fr) auto;
+}
+
+.fitting-inline-form label {
+    color: #687672;
+    display: grid;
+    font-size: .82rem;
+    font-weight: 800;
+    gap: .35rem;
+}
+
+.fitting-inline-form select {
+    background: #fbfaf7;
+    border: 1px solid rgba(28, 44, 42, .12);
+    border-radius: 8px;
+    color: #1d2c2b;
+    min-height: 44px;
+    padding: .65rem .8rem;
+}
+
+.fitting-result-strip {
+    display: grid;
+    gap: .7rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fitting-result-strip > div {
+    background: rgba(26, 141, 224, .06);
+    border: 1px solid rgba(26, 141, 224, .12);
+    border-radius: 8px;
+    padding: .9rem;
+}
+
+.fitting-result-strip span {
+    color: #687672;
+    display: block;
+    font-size: .75rem;
+    font-weight: 850;
+}
+
+.fitting-result-strip strong {
+    color: #1a8de0;
+    display: block;
+    font-size: 1.35rem;
+    margin-top: .2rem;
+}
+
+.fitting-result-strip.compact {
+    grid-template-columns: 1fr;
+}
+
+.fitting-zone-grid {
+    display: grid;
+    gap: .65rem;
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+}
+
+.fitting-zone-grid.compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fitting-zone-card {
+    background: #fbfaf7;
+    border: 1px solid rgba(28, 44, 42, .1);
+    border-radius: 8px;
+    padding: .75rem;
+}
+
+.fitting-zone-card span,
+.fitting-zone-card small {
+    color: #687672;
+    display: block;
+    font-size: .75rem;
+    font-weight: 750;
+}
+
+.fitting-zone-card strong {
+    color: #1d2c2b;
+    display: block;
+    margin: .15rem 0;
+}
+
+.fitting-zone-card.perfect,
+.fitting-zone-card.relaxed {
+    background: rgba(39, 174, 96, .08);
+    border-color: rgba(39, 174, 96, .18);
+}
+
+.fitting-zone-card.loose,
+.fitting-zone-card.tooloose {
+    background: rgba(189, 132, 65, .08);
+    border-color: rgba(189, 132, 65, .18);
+}
+
+.fitting-zone-card.tight,
+.fitting-zone-card.slightlytight {
+    background: rgba(231, 76, 60, .07);
+    border-color: rgba(231, 76, 60, .16);
+}
+
+.fitting-warning {
+    background: #fff8ed;
+    border: 1px solid rgba(189, 132, 65, .2);
+    border-radius: 8px;
+    color: #8a5b22;
+    font-size: .86rem;
+    padding: .75rem .9rem;
+}
+
+.fitting-dropzone {
+    align-items: center;
+    background: #fbfaf7;
+    border: 1px dashed rgba(26, 141, 224, .35);
+    border-radius: 8px;
+    color: #1d2c2b;
+    cursor: pointer;
+    display: grid;
+    gap: .35rem;
+    justify-items: center;
+    min-height: 156px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.fitting-dropzone .material-symbols-outlined {
+    color: #1a8de0;
+    font-size: 36px;
+}
+
+.fitting-dropzone small {
+    color: #687672;
+}
+
+.fitting-dropzone input {
+    max-width: 260px;
+}
+
+.fitting-session-grid {
+    align-items: start;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1fr) 390px;
+}
+
+.fitting-preview-panel {
+    min-height: 420px;
+    place-items: center;
+}
+
+.fitting-session-preview {
+    max-height: 720px;
+    object-fit: contain;
+}
+
+.fitting-session-side h2 {
+    color: #1d2c2b;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2rem;
+    line-height: 1.05;
+    margin: 0;
+}
+
+.fitting-size-compare {
+    border-top: 1px solid rgba(28, 44, 42, .1);
+    padding-top: .5rem;
+}
+
+.fitting-size-compare summary {
+    color: #1d2c2b;
+    cursor: pointer;
+    font-weight: 850;
+    margin-bottom: .5rem;
+}
+
+.fitting-size-row {
+    align-items: center;
+    border-radius: 8px;
+    display: grid;
+    gap: .5rem;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    padding: .55rem .65rem;
+}
+
+.fitting-size-row.recommended {
+    background: rgba(26, 141, 224, .07);
+    color: #1a8de0;
+}
+
+.fitting-actions {
+    display: grid;
+    gap: .65rem;
+}
+
+.fitting-actions form,
+.fitting-actions .tryon-button {
+    width: 100%;
+}
+
+.fitting-actions .tryon-button {
+    white-space: normal;
+}
+
+.tryon-status.needbodymeasurement {
+    background: #fff0f0;
+    color: #b94d4d;
+}
+
+.tryon-status.fitanalyzed {
+    background: rgba(26, 141, 224, .08);
+    color: #1a8de0;
+}
+
+.tryon-status.tryonprocessing,
+.tryon-status.started {
+    background: #fff6e8;
+    color: #9b6424;
+}
+
+.tryon-status.abandoned {
+    background: #f2eee8;
+    color: #687672;
+}
+
+@media (max-width: 920px) {
+    .fitting-workspace,
+    .fitting-session-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fitting-product-panel {
+        position: static;
+    }
+
+    .fitting-inline-form,
+    .fitting-alert {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 620px) {
+    .fitting-result-strip,
+    .fitting-zone-grid.compact,
+    .fitting-size-row {
+        grid-template-columns: 1fr;
+    }
+
+    .fitting-step-card {
+        grid-template-columns: 1fr;
+    }
+}
+.fitting-room-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.fitting-room-tab {
+    border: 1px solid rgba(17, 24, 39, 0.12);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--clr-navy);
+    cursor: pointer;
+    font-weight: 700;
+    padding: 0.7rem 0.95rem;
+}
+
+.fitting-room-tab.is-active {
+    background: var(--clr-navy);
+    border-color: var(--clr-navy);
+    color: #fff;
+}
+
+.fitting-room-panel {
+    display: none;
+}
+
+.fitting-room-panel.is-active {
+    display: block;
+}
+
+.fitting-3d-block {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.fitting-3d-block h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+}
+
+.fitting-3d-block .three-viewer {
+    min-height: 360px;
+}
+
+.fitting-3d-block .three-viewer__canvas {
+    min-height: 360px;
+}

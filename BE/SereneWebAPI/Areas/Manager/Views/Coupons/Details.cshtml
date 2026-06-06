@@ -1,0 +1,58 @@
+@model Coupon
+@{
+    ViewData["Title"] = Model.Code;
+}
+
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Khu vực Quản lý</p>
+        <h1>@Model.Code</h1>
+        <p>@(Model.Description ?? "Sử dụng mã giảm giá")</p>
+    </div>
+    <a class="button" asp-area="Manager" asp-action="Index">Quay lại mã giảm giá</a>
+</section>
+
+<section class="panel">
+    <dl class="details">
+        <dt>Loại</dt>
+        <dd>@Model.Type</dd>
+        <dt>Giá trị</dt>
+        <dd>@Model.DiscountValue.ToString("N0")</dd>
+        <dt>Đã dùng</dt>
+        <dd>@Model.CurrentUsageCount / @(Model.MaxUsageCount?.ToString() ?? "Không giới hạn")</dd>
+        <dt>Mỗi người dùng</dt>
+        <dd>@Model.MaxUsagePerUser</dd>
+        <dt>Trạng thái</dt>
+        <dd>@(Model.IsActive ? "Hoạt động" : "Vô hiệu hóa")</dd>
+        <dt>Thời hạn</dt>
+        <dd>@Model.StartDate.ToString("dd/MM/yyyy") - @Model.EndDate.ToString("dd/MM/yyyy")</dd>
+    </dl>
+</section>
+
+<section class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Đơn hàng</th>
+                <th>Khách hàng</th>
+                <th>Ngày đặt</th>
+                <th>Trạng thái</th>
+                <th>Giảm giá</th>
+                <th>Tổng cộng</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model.Orders.OrderByDescending(o => o.OrderDate))
+            {
+                <tr>
+                    <td>#@order.OrderId</td>
+                    <td>@order.User.FullName</td>
+                    <td>@order.OrderDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@order.Status.ToVietnameseLabel()</td>
+                    <td>@order.DiscountAmount.ToString("N0") VND</td>
+                    <td>@order.TotalPrice.ToString("N0") VND</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

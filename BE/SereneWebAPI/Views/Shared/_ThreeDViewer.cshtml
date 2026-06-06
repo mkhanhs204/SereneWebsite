@@ -1,0 +1,9 @@
+@model string
+
+<link rel="stylesheet" href="~/css/three-viewer.css" asp-append-version="true" />
+<div class="three-viewer" data-three-viewer data-model-url="@Model">
+    <div class="three-viewer__canvas"></div>
+    <div class="three-viewer__state" data-three-state>Dang tai model 3D...</div>
+    <button class="three-viewer__reset" type="button" data-three-reset>Reset</button>
+</div>
+<script type="module" src="~/js/three-viewer.js" asp-append-version="true"></script>

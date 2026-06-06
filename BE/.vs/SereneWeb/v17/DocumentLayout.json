@@ -1,0 +1,322 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{49EB8CDC-DA4E-45F7-A5AF-DCBE18BC2E50}|SereneWebAPI\\SereneWebAPI.csproj|d:\\exe101\\website\\src_code\\serenewebsite\\be\\serenewebapi\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{49EB8CDC-DA4E-45F7-A5AF-DCBE18BC2E50}|SereneWebAPI\\SereneWebAPI.csproj|solutionrelative:serenewebapi\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{49EB8CDC-DA4E-45F7-A5AF-DCBE18BC2E50}|SereneWebAPI\\SereneWebAPI.csproj|d:\\exe101\\website\\src_code\\serenewebsite\\be\\serenewebapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{49EB8CDC-DA4E-45F7-A5AF-DCBE18BC2E50}|SereneWebAPI\\SereneWebAPI.csproj|solutionrelative:serenewebapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{49EB8CDC-DA4E-45F7-A5AF-DCBE18BC2E50}|SereneWebAPI\\SereneWebAPI.csproj|d:\\exe101\\website\\src_code\\serenewebsite\\be\\serenewebapi\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{49EB8CDC-DA4E-45F7-A5AF-DCBE18BC2E50}|SereneWebAPI\\SereneWebAPI.csproj|solutionrelative:serenewebapi\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2889F8E7-D742-41CB-9A28-F0ABE4665747}|BusinessObjects\\BusinessObjects.csproj|d:\\exe101\\website\\src_code\\serenewebsite\\be\\businessobjects\\models\\orderdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2889F8E7-D742-41CB-9A28-F0ABE4665747}|BusinessObjects\\BusinessObjects.csproj|solutionrelative:businessobjects\\models\\orderdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2889F8E7-D742-41CB-9A28-F0ABE4665747}|BusinessObjects\\BusinessObjects.csproj|d:\\exe101\\website\\src_code\\serenewebsite\\be\\businessobjects\\models\\refreshtoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2889F8E7-D742-41CB-9A28-F0ABE4665747}|BusinessObjects\\BusinessObjects.csproj|solutionrelative:businessobjects\\models\\refreshtoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2889F8E7-D742-41CB-9A28-F0ABE4665747}|BusinessObjects\\BusinessObjects.csproj|d:\\exe101\\website\\src_code\\serenewebsite\\be\\businessobjects\\models\\productsizemeasurement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2889F8E7-D742-41CB-9A28-F0ABE4665747}|BusinessObjects\\BusinessObjects.csproj|solutionrelative:businessobjects\\models\\productsizemeasurement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A461C521-69E4-43B2-B955-3E2F699BAF86}|DataAccessObjects\\DataAccessObjects.csproj|d:\\exe101\\website\\src_code\\serenewebsite\\be\\dataaccessobjects\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A461C521-69E4-43B2-B955-3E2F699BAF86}|DataAccessObjects\\DataAccessObjects.csproj|solutionrelative:dataaccessobjects\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2889F8E7-D742-41CB-9A28-F0ABE4665747}|BusinessObjects\\BusinessObjects.csproj|d:\\exe101\\website\\src_code\\serenewebsite\\be\\businessobjects\\models\\aiadvisorconversation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2889F8E7-D742-41CB-9A28-F0ABE4665747}|BusinessObjects\\BusinessObjects.csproj|solutionrelative:businessobjects\\models\\aiadvisorconversation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\EXE101\\Website\\Src_Code\\Web-Economic\\Web-Economic\\BE\\DataAccessObjects\\Migrations\\20260519045410_InitialCreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{49EB8CDC-DA4E-45F7-A5AF-DCBE18BC2E50}|SereneWebAPI\\SereneWebAPI.csproj|d:\\exe101\\website\\src_code\\serenewebsite\\be\\serenewebapi\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{49EB8CDC-DA4E-45F7-A5AF-DCBE18BC2E50}|SereneWebAPI\\SereneWebAPI.csproj|solutionrelative:serenewebapi\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2889F8E7-D742-41CB-9A28-F0ABE4665747}|BusinessObjects\\BusinessObjects.csproj|d:\\exe101\\website\\src_code\\serenewebsite\\be\\businessobjects\\models\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2889F8E7-D742-41CB-9A28-F0ABE4665747}|BusinessObjects\\BusinessObjects.csproj|solutionrelative:businessobjects\\models\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A461C521-69E4-43B2-B955-3E2F699BAF86}|DataAccessObjects\\DataAccessObjects.csproj|d:\\exe101\\website\\src_code\\serenewebsite\\be\\dataaccessobjects\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A461C521-69E4-43B2-B955-3E2F699BAF86}|DataAccessObjects\\DataAccessObjects.csproj|solutionrelative:dataaccessobjects\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{49EB8CDC-DA4E-45F7-A5AF-DCBE18BC2E50}|SereneWebAPI\\SereneWebAPI.csproj|d:\\exe101\\website\\src_code\\serenewebsite\\be\\serenewebapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{49EB8CDC-DA4E-45F7-A5AF-DCBE18BC2E50}|SereneWebAPI\\SereneWebAPI.csproj|solutionrelative:serenewebapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{49EB8CDC-DA4E-45F7-A5AF-DCBE18BC2E50}|SereneWebAPI\\SereneWebAPI.csproj|d:\\exe101\\website\\src_code\\serenewebsite\\be\\serenewebapi\\areas\\manager\\views\\coupons\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{49EB8CDC-DA4E-45F7-A5AF-DCBE18BC2E50}|SereneWebAPI\\SereneWebAPI.csproj|solutionrelative:serenewebapi\\areas\\manager\\views\\coupons\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2889F8E7-D742-41CB-9A28-F0ABE4665747}|BusinessObjects\\BusinessObjects.csproj|d:\\exe101\\website\\src_code\\serenewebsite\\be\\businessobjects\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2889F8E7-D742-41CB-9A28-F0ABE4665747}|BusinessObjects\\BusinessObjects.csproj|solutionrelative:businessobjects\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\EXE101\\Website\\Src_Code\\Web-Economic\\Web-Economic\\BE\\DataAccessObjects\\Migrations\\20260515012631_InitialCreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A461C521-69E4-43B2-B955-3E2F699BAF86}|DataAccessObjects\\DataAccessObjects.csproj|d:\\exe101\\website\\src_code\\serenewebsite\\be\\dataaccessobjects\\migrations\\20260526035515_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A461C521-69E4-43B2-B955-3E2F699BAF86}|DataAccessObjects\\DataAccessObjects.csproj|solutionrelative:dataaccessobjects\\migrations\\20260526035515_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Profile.cshtml",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\SereneWebAPI\\Views\\Account\\Profile.cshtml",
+              "RelativeDocumentMoniker": "SereneWebAPI\\Views\\Account\\Profile.cshtml",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\SereneWebAPI\\Views\\Account\\Profile.cshtml",
+              "RelativeToolTip": "SereneWebAPI\\Views\\Account\\Profile.cshtml",
+              "ViewState": "AgIAACIAAAAAAAAAAIAwwDgAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-15T20:09:20.842Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:5:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\SereneWebAPI\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "SereneWebAPI\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\SereneWebAPI\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "SereneWebAPI\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-27T00:32:01.009Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\SereneWebAPI\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "SereneWebAPI\\appsettings.Development.json",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\SereneWebAPI\\appsettings.Development.json",
+              "RelativeToolTip": "SereneWebAPI\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-26T05:04:50.054Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "20260526035515_InitialCreate.cs",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\DataAccessObjects\\Migrations\\20260526035515_InitialCreate.cs",
+              "RelativeDocumentMoniker": "DataAccessObjects\\Migrations\\20260526035515_InitialCreate.cs",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\DataAccessObjects\\Migrations\\20260526035515_InitialCreate.cs",
+              "RelativeToolTip": "DataAccessObjects\\Migrations\\20260526035515_InitialCreate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-26T03:55:15.697Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "OrderDetail.cs",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\BusinessObjects\\Models\\OrderDetail.cs",
+              "RelativeDocumentMoniker": "BusinessObjects\\Models\\OrderDetail.cs",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\BusinessObjects\\Models\\OrderDetail.cs",
+              "RelativeToolTip": "BusinessObjects\\Models\\OrderDetail.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAAwBAAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T10:10:03.621Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AiAdvisorConversation.cs",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\BusinessObjects\\Models\\AiAdvisorConversation.cs",
+              "RelativeDocumentMoniker": "BusinessObjects\\Models\\AiAdvisorConversation.cs",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\BusinessObjects\\Models\\AiAdvisorConversation.cs",
+              "RelativeToolTip": "BusinessObjects\\Models\\AiAdvisorConversation.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T14:24:24.576Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\SereneWebAPI\\appsettings.json",
+              "RelativeDocumentMoniker": "SereneWebAPI\\appsettings.json",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\SereneWebAPI\\appsettings.json",
+              "RelativeToolTip": "SereneWebAPI\\appsettings.json",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAB8AAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-15T01:55:32.246Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ProductSizeMeasurement.cs",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\BusinessObjects\\Models\\ProductSizeMeasurement.cs",
+              "RelativeDocumentMoniker": "BusinessObjects\\Models\\ProductSizeMeasurement.cs",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\BusinessObjects\\Models\\ProductSizeMeasurement.cs",
+              "RelativeToolTip": "BusinessObjects\\Models\\ProductSizeMeasurement.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T10:09:26.991Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Category.cs",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\BusinessObjects\\Models\\Category.cs",
+              "RelativeDocumentMoniker": "BusinessObjects\\Models\\Category.cs",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\BusinessObjects\\Models\\Category.cs",
+              "RelativeToolTip": "BusinessObjects\\Models\\Category.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T04:25:23.863Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "RefreshToken.cs",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\BusinessObjects\\Models\\RefreshToken.cs",
+              "RelativeDocumentMoniker": "BusinessObjects\\Models\\RefreshToken.cs",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\BusinessObjects\\Models\\RefreshToken.cs",
+              "RelativeToolTip": "BusinessObjects\\Models\\RefreshToken.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T10:09:28.528Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\DataAccessObjects\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "DataAccessObjects\\AppDbContext.cs",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\DataAccessObjects\\AppDbContext.cs",
+              "RelativeToolTip": "DataAccessObjects\\AppDbContext.cs",
+              "ViewState": "AgIAANcAAAAAAAAAAAAswAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T01:55:23.709Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "DbInitializer.cs",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\DataAccessObjects\\DbInitializer.cs",
+              "RelativeDocumentMoniker": "DataAccessObjects\\DbInitializer.cs",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\DataAccessObjects\\DbInitializer.cs",
+              "RelativeToolTip": "DataAccessObjects\\DbInitializer.cs",
+              "ViewState": "AgIAAJIAAAAAAAAAAAAQwBkAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T00:58:57.633Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "20260519045410_InitialCreate.cs",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\Web-Economic\\Web-Economic\\BE\\DataAccessObjects\\Migrations\\20260519045410_InitialCreate.cs",
+              "RelativeDocumentMoniker": "..\\..\\Web-Economic\\Web-Economic\\BE\\DataAccessObjects\\Migrations\\20260519045410_InitialCreate.cs",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\Web-Economic\\Web-Economic\\BE\\DataAccessObjects\\Migrations\\20260519045410_InitialCreate.cs",
+              "RelativeToolTip": "..\\..\\Web-Economic\\Web-Economic\\BE\\DataAccessObjects\\Migrations\\20260519045410_InitialCreate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T04:54:11.041Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "User.cs",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\BusinessObjects\\Models\\User.cs",
+              "RelativeDocumentMoniker": "BusinessObjects\\Models\\User.cs",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\BusinessObjects\\Models\\User.cs",
+              "RelativeToolTip": "BusinessObjects\\Models\\User.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAAkwGQAAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T01:32:30.139Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\SereneWebAPI\\Program.cs",
+              "RelativeDocumentMoniker": "SereneWebAPI\\Program.cs",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\SereneWebAPI\\Program.cs",
+              "RelativeToolTip": "SereneWebAPI\\Program.cs",
+              "ViewState": "AgIAACQBAAAAAAAAAAAkwD0BAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T18:18:15.068Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\SereneWebAPI\\Areas\\Manager\\Views\\Coupons\\Index.cshtml",
+              "RelativeDocumentMoniker": "SereneWebAPI\\Areas\\Manager\\Views\\Coupons\\Index.cshtml",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\SereneWebsite\\BE\\SereneWebAPI\\Areas\\Manager\\Views\\Coupons\\Index.cshtml",
+              "RelativeToolTip": "SereneWebAPI\\Areas\\Manager\\Views\\Coupons\\Index.cshtml",
+              "ViewState": "AgIAACMAAAAAAAAAAAAnwCgAAABcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-15T21:00:33.287Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "20260515012631_InitialCreate.cs",
+              "DocumentMoniker": "D:\\EXE101\\Website\\Src_Code\\Web-Economic\\Web-Economic\\BE\\DataAccessObjects\\Migrations\\20260515012631_InitialCreate.cs",
+              "RelativeDocumentMoniker": "..\\..\\Web-Economic\\Web-Economic\\BE\\DataAccessObjects\\Migrations\\20260515012631_InitialCreate.cs",
+              "ToolTip": "D:\\EXE101\\Website\\Src_Code\\Web-Economic\\Web-Economic\\BE\\DataAccessObjects\\Migrations\\20260515012631_InitialCreate.cs",
+              "RelativeToolTip": "..\\..\\Web-Economic\\Web-Economic\\BE\\DataAccessObjects\\Migrations\\20260515012631_InitialCreate.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T01:26:31.697Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 113,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

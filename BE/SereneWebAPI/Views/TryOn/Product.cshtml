@@ -1,0 +1,279 @@
+@model TryOnProductViewModel
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = $"Try On {Model.Product.Name}";
+    ViewData["ActiveMenu"] = "Shop";
+    var image = Model.Product.TryOnImageUrl ?? Model.Product.ThumbnailUrl ?? Model.Product.Images.OrderBy(i => i.DisplayOrder).FirstOrDefault()?.ImageUrl;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/tryon.css" asp-append-version="true" />
+    <style>
+        .tryon-studio-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+        }
+
+        .tryon-asset-view {
+            background: #f8f7f4;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .tryon-asset-preview {
+            width: 100%;
+            max-width: 320px;
+            aspect-ratio: 3/4;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1));
+            transition: transform 0.4s ease;
+        }
+
+        .tryon-asset-preview:hover {
+            transform: scale(1.02);
+        }
+
+        .tryon-upload-view {
+            padding: 3.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .studio-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .step-num {
+            width: 32px;
+            height: 32px;
+            background: #1a8de0;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .studio-dropzone {
+            border: 2px dashed #e2e8f0;
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            background: #fbfbfb;
+        }
+
+        .studio-dropzone:hover {
+            border-color: #1a8de0;
+            background: #f0f6fa;
+        }
+
+        .studio-dropzone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .dropzone-icon {
+            font-size: 3rem;
+            color: #1a8de0;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .btn-tryon-start {
+            margin-top: 2.5rem;
+            width: 100%;
+            padding: 1.2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            background: #1a8de0;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(26, 141, 224, 0.2);
+        }
+
+        .btn-tryon-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(26, 141, 224, 0.3);
+            background: #1579c2;
+        }
+
+        .btn-tryon-start:active {
+            transform: translateY(0);
+        }
+
+        .limit-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(189, 132, 65, 0.1);
+            color: #bd8441;
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        @@media (max-width: 900px) {
+            .tryon-studio-card {
+                grid-template-columns: 1fr;
+            }
+            .tryon-asset-view {
+                border-right: none;
+                border-bottom: 1px solid rgba(0,0,0,0.05);
+            }
+        }
+    </style>
+}
+
+<section class="tryon-page">
+    <div class="tryon-shell">
+        <header class="tryon-hero" style="background:transparent; border:none; box-shadow:none; padding:0; margin-bottom:3rem;">
+            <div>
+                <p class="tryon-kicker">AI Visual Studio</p>
+                <h1 class="tryon-title" style="font-size: clamp(2.5rem, 5vw, 4.5rem);">Virtual <em>Fitting</em></h1>
+            </div>
+            <a class="tryon-button" asp-controller="Product" asp-action="Details" asp-route-id="@Model.Product.ProductId">
+                <span class="material-symbols-outlined" style="font-size:18px">arrow_back</span>
+                Exit Studio
+            </a>
+        </header>
+
+        <div class="tryon-studio-card anim-reveal">
+            <div class="tryon-asset-view">
+                <div class="limit-pill">
+                    <span class="material-symbols-outlined" style="font-size:16px">bolt</span>
+                    Ready for AI processing
+                </div>
+                
+                @if (!string.IsNullOrWhiteSpace(image))
+                {
+                    <img class="tryon-asset-preview" src="@image" alt="@Model.Product.Name" />
+                }
+                
+                <div style="text-align:center; margin-top:2rem;">
+                    <span class="tryon-kicker" style="font-size:0.65rem">Current Selection</span>
+                    <h3 style="margin:0.25rem 0; font-family:'Cormorant Garamond'; font-size:1.5rem;">@Model.Product.Name</h3>
+                    <p class="tryon-muted" style="font-size:0.8rem">Optimized for @Model.Product.TryOnSegmentationType Try-On</p>
+                    @if (Model.FitResult != null)
+                    {
+                        <div style="margin-top:1rem; padding:1rem; border-radius:14px; background:#fff; border:1px solid rgba(26,141,224,0.12);">
+                            <span class="tryon-kicker" style="font-size:0.6rem">Recommended Size</span>
+                            <strong style="display:block; color:#1a8de0; font-size:1.5rem;">@Model.FitResult.RecommendedSize</strong>
+                            <p class="tryon-muted" style="font-size:0.75rem; margin:.25rem 0 0;">Comfort @Model.FitResult.ComfortScore% · Confidence @Model.FitResult.ConfidenceScore%</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="tryon-upload-view">
+                <div class="studio-step">
+                    <div class="step-num">1</div>
+                    <div>
+                        <h4 style="margin:0; font-size:1.1rem; color:#1d2c2b;">Upload your photo</h4>
+                        <p class="tryon-muted" style="margin:0.25rem 0 0; font-size:0.85rem;">Clear full-body photo works best.</p>
+                    </div>
+                </div>
+
+                <form asp-action="Start" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="productId" value="@Model.Product.ProductId" />
+                    <input type="hidden" name="fitRecommendationResultId" value="@Model.FitRecommendationResultId" />
+                    
+                    <div class="studio-dropzone" id="dropzone">
+                        <span class="material-symbols-outlined dropzone-icon">cloud_upload</span>
+                        <h5 style="margin:0; font-size:1rem; color:#1d2c2b;">Choose a file or drag it here</h5>
+                        <p style="margin:0.5rem 0 0; font-size:0.75rem; color:#687672;">JPG, PNG up to 5MB</p>
+                        <input type="file" name="userImage" id="fileInput" accept="image/png,image/jpeg" required />
+                    </div>
+
+                    <div id="fileInfo" style="display:none; margin-top:1rem; padding:1.25rem; background:rgba(26, 141, 224, 0.05); border-radius:16px; align-items:center; gap:1.25rem; border:1px solid rgba(26, 141, 224, 0.1);">
+                        <div style="width:64px; height:64px; border-radius:8px; overflow:hidden; background:#fff; border:1px solid rgba(0,0,0,0.05); flex-shrink:0;">
+                            <img id="imagePreview" style="width:100%; height:100%; object-fit:cover;" />
+                        </div>
+                        <div style="flex:1; min-width:0;">
+                            <span id="fileName" style="font-size:0.9rem; font-weight:700; color:#1a8de0; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></span>
+                            <span style="font-size:0.75rem; color:#687672;">Ready to process</span>
+                        </div>
+                        <button type="button" onclick="resetFile()" style="background:none; border:none; color:#1a8de0; cursor:pointer; padding:0.5rem; display:flex;">
+                            <span class="material-symbols-outlined" style="font-size:22px;">delete</span>
+                        </button>
+                    </div>
+
+                    <div style="margin-top:2rem;">
+                        <label class="tryon-consent" style="cursor:pointer; user-select:none;">
+                            <input type="checkbox" name="consent" value="true" required style="width:18px; height:18px; accent-color:#1a8de0;" />
+                            <span style="font-size:0.8rem; line-height:1.4; color:#687672;">
+                                I confirm this is my photo and I consent to <strong>AI processing</strong>. 
+                                <br/><small>Limit: @Model.DailyLimit try-ons per day.</small>
+                            </span>
+                        </label>
+                    </div>
+
+                    <button class="btn-tryon-start" type="submit">
+                        <span class="material-symbols-outlined">auto_awesome</span>
+                        @(Model.FitResult == null ? "Generate AI Preview" : $"Generate AI Preview for Size {Model.FitResult.RecommendedSize}")
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+        const dropzone = document.getElementById('dropzone');
+        const imagePreview = document.getElementById('imagePreview');
+
+        fileInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                const file = this.files[0];
+                fileName.textContent = file.name;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    fileInfo.style.display = 'flex';
+                    dropzone.style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function resetFile() {
+            fileInput.value = '';
+            fileInfo.style.display = 'none';
+            dropzone.style.display = 'block';
+            imagePreview.src = '';
+        }
+    </script>
+}

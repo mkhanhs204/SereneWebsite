@@ -1,0 +1,52 @@
+@model List<Coupon>
+@{
+    ViewData["Title"] = "Mã giảm giá";
+}
+
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Khu vực Quản trị</p>
+        <h1>Mã giảm giá</h1>
+    </div>
+    <a class="button primary" asp-area="Admin" asp-action="Create">Thêm mới</a>
+</section>
+
+<section class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Loại</th>
+                <th>Giá trị</th>
+                <th>Đã dùng</th>
+                <th>Thời hạn</th>
+                <th>Trạng thái</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var coupon in Model)
+            {
+                <tr>
+                    <td>@coupon.Code</td>
+                    <td>@coupon.Type</td>
+                    <td>@coupon.DiscountValue.ToString("N0")</td>
+                    <td>@coupon.CurrentUsageCount / @(coupon.MaxUsageCount?.ToString() ?? "Không giới hạn")</td>
+                    <td>@coupon.StartDate.ToString("dd/MM/yyyy") - @coupon.EndDate.ToString("dd/MM/yyyy")</td>
+                    <td>@(coupon.IsActive ? "Hoạt động" : "Vô hiệu hóa")</td>
+                    <td class="actions">
+                        <a asp-area="Admin" asp-action="Edit" asp-route-id="@coupon.CouponId">Sửa</a>
+                        <form asp-area="Admin" asp-action="Toggle" method="post" class="inline-form">
+                            <input type="hidden" name="id" value="@coupon.CouponId" />
+                            <button class="button small" type="submit">@(coupon.IsActive ? "Vô hiệu hóa" : "Kích hoạt")</button>
+                        </form>
+                        <form asp-area="Admin" asp-action="Delete" method="post" class="inline-form">
+                            <input type="hidden" name="id" value="@coupon.CouponId" />
+                            <button class="button small danger" type="submit">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

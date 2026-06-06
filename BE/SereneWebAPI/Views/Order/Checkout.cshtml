@@ -1,0 +1,135 @@
+@model CheckoutViewModel
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "Thanh toán";
+    ViewData["ActiveMenu"] = "Shop";
+    var cartSubTotal = ViewData["CartSubTotal"] as decimal? ?? 0m;
+    var cartItemCount = ViewData["CartItemCount"] as int? ?? 0;
+    var paymentMethods = new List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>
+    {
+        new()
+        {
+            Text = "COD - Thanh toán khi nhận hàng",
+            Value = ((int)PaymentMethod.COD).ToString()
+        },
+        new()
+        {
+            Text = "VNPay - ATM / Mã QR / Internet Banking",
+            Value = ((int)PaymentMethod.VNPay).ToString()
+        },
+        new()
+        {
+            Text = "Momo - Ví điện tử",
+            Value = ((int)PaymentMethod.Momo).ToString()
+        }
+    };
+
+    if (Configuration.GetValue<bool>("Payments:Banking"))
+    {
+        paymentMethods.Add(new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
+        {
+            Text = "Chuyển khoản ngân hàng",
+            Value = ((int)PaymentMethod.Banking).ToString()
+        });
+    }
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/commerce.css" asp-append-version="true" />
+}
+
+<section class="commerce-page">
+    <div class="commerce-shell">
+        <header class="commerce-header">
+            <div>
+                <p class="commerce-kicker">Thanh toán an toàn</p>
+                <h1 class="commerce-title">Hoàn tất đơn hàng</h1>
+                <p class="commerce-subtitle">Xác nhận thông tin giao hàng và phương thức thanh toán của bạn.</p>
+            </div>
+        </header>
+
+        <div class="checkout-layout">
+            <section class="commerce-card anim-reveal">
+                <form asp-action="Checkout" method="post" class="checkout-form">
+                    <div asp-validation-summary="ModelOnly" class="validation"></div>
+                    
+                    <div class="checkout-pair">
+                        <label>
+                            Tên người nhận
+                            <input asp-for="ReceiverName" placeholder="VD: Nguyễn Văn A" />
+                            <span asp-validation-for="ReceiverName" class="field-validation-error"></span>
+                        </label>
+                        <label>
+                            Số điện thoại
+                            <input asp-for="ReceiverPhone" placeholder="VD: 0912345678" />
+                            <span asp-validation-for="ReceiverPhone" class="field-validation-error"></span>
+                        </label>
+                    </div>
+
+                    <label>
+                        Địa chỉ giao hàng
+                        <input asp-for="ShippingAddress" placeholder="Địa chỉ chi tiết (số nhà, đường, phường/xã, quận/huyện, tỉnh/thành)" />
+                        <span asp-validation-for="ShippingAddress" class="field-validation-error"></span>
+                    </label>
+
+                    <div class="checkout-pair">
+                        <label>
+                            Phương thức thanh toán
+                            <select asp-for="PaymentMethod" asp-items="paymentMethods"></select>
+                        </label>
+                        <label>
+                            Mã giảm giá
+                            <input asp-for="CouponCode" placeholder="WELCOME10" />
+                            <span asp-validation-for="CouponCode" class="field-validation-error"></span>
+                        </label>
+                    </div>
+
+                    <label>
+                        Ghi chú (Không bắt buộc)
+                        <textarea asp-for="Note" rows="3" placeholder="Hướng dẫn đặc biệt khi giao hàng..."></textarea>
+                        <span asp-validation-for="Note" class="field-validation-error"></span>
+                    </label>
+
+                    <div style="margin-top:1rem;">
+                        <button class="commerce-button primary" type="submit">
+                            Xác nhận và Đặt hàng
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <aside class="commerce-summary anim-reveal">
+                <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; margin-bottom:1.5rem; color:var(--clr-navy)">Tóm tắt đơn hàng</h3>
+                <div class="summary-row">
+                    <span>Số sản phẩm</span>
+                    <strong>@cartItemCount</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Tạm tính</span>
+                    <strong>@cartSubTotal.ToString("N0") VND</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Phí vận chuyển</span>
+                    <span style="color:#27ae60; font-weight:600">Miễn phí vận chuyển</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Tổng cộng</span>
+                    <strong>@cartSubTotal.ToString("N0") VND</strong>
+                </div>
+                
+                <div style="margin-top:2rem; padding:1.5rem; background:var(--clr-cream); border-radius:var(--radius-sm);">
+                    <div style="display:flex; gap:0.75rem; align-items:center; color:var(--clr-navy); font-size:0.85rem; font-weight:600; margin-bottom:0.5rem;">
+                        <span class="material-symbols-outlined" style="font-size:18px">verified_user</span>
+                        Thanh toán an toàn
+                    </div>
+                    <p style="font-size:0.75rem; color:var(--clr-muted); line-height:1.5;">Giao dịch của bạn được bảo mật với công nghệ mã hóa theo tiêu chuẩn.</p>
+                </div>
+
+                <a class="commerce-button" asp-controller="Cart" asp-action="Index" style="border:none; color:var(--clr-muted); text-transform:none; font-weight:500;">
+                    ← Chỉnh sửa giỏ hàng
+                </a>
+            </aside>
+        </div>
+    </div>
+</section>

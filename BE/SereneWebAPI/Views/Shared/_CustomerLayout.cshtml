@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@(ViewData["Title"] ?? "KÉN INTIMATES | Soft Sleep, Soft Life")</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1">
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/commerce.css" asp-append-version="true">
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <div class="marquee">
+        <div class="marquee-track">
+            <div class="marquee-item">100% Pure Silk <span class="mq-dot">*</span></div>
+            <div class="marquee-item">Free shipping from 500k <span class="mq-dot">*</span></div>
+            <div class="marquee-item">AI Virtual Try-On <span class="mq-dot">*</span></div>
+            <div class="marquee-item">Handcrafted in Vietnam <span class="mq-dot">*</span></div>
+            <div class="marquee-item">Sustainable Luxury <span class="mq-dot">*</span></div>
+            <div class="marquee-item">New Arrivals Every Season <span class="mq-dot">*</span></div>
+            <div class="marquee-item">100% Pure Silk <span class="mq-dot">*</span></div>
+            <div class="marquee-item">Free shipping from 500k <span class="mq-dot">*</span></div>
+            <div class="marquee-item">AI Virtual Try-On <span class="mq-dot">*</span></div>
+            <div class="marquee-item">Handcrafted in Vietnam <span class="mq-dot">*</span></div>
+            <div class="marquee-item">Sustainable Luxury <span class="mq-dot">*</span></div>
+            <div class="marquee-item">New Arrivals Every Season <span class="mq-dot">*</span></div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; line-height: 1.2;">
+                <svg width="48" height="48" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 2px;">
+                    <!-- Elegant continuous line butterfly matching the uploaded image style -->
+                    <path d="M40 70 C 45 75, 48 72, 45 68 C 55 60, 75 40, 85 45 C 90 47, 85 70, 75 75 C 65 80, 50 72, 45 68 C 65 85, 80 95, 70 100 C 60 105, 45 85, 40 75 C 30 70, 20 60, 25 50 C 30 40, 45 55, 45 60 C 45 60, 40 50, 35 40 M 35 40 C 30 30, 45 25, 45 35" 
+                          stroke="#c9a96e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span style="font-size: 1.2rem; letter-spacing: 0.1em; color: var(--clr-navy);">KÉN INTIMATES<span style="color:var(--clr-gold)">.</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/" class="@(ViewData["ActiveMenu"] as string == "Home" ? "active" : "")">Home</a></li>
+                <li><a href="/Product" class="@(ViewData["ActiveMenu"] as string == "Shop" ? "active" : "")">Shop</a></li>
+                <li><a href="#">Collections</a></li>
+                <li><a asp-controller="FittingRoom" asp-action="Index" class="@(ViewData["ActiveMenu"] as string == "FittingRoom" ? "active" : "")">Fitting Room</a></li>
+                <li><a href="#">Journal</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="nav-btn" type="button" aria-label="Search">
+                    <span class="material-symbols-outlined">search</span>
+                </button>
+                <a href="/Account/Profile" class="nav-btn" aria-label="Account">
+                    <span class="material-symbols-outlined">person</span>
+                </a>
+                <a href="/Cart" class="nav-btn" aria-label="Cart">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer" style="background: var(--clr-navy); color: var(--clr-cream); padding: 4rem 1rem; margin-top: 4rem;">
+        <div class="container" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2rem;">
+            <div class="footer-brand" style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--clr-gold);">
+                KÉN INTIMATES
+            </div>
+            <div class="footer-links" style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center;">
+                <a href="#" style="color: var(--clr-cream); text-decoration: none;">About Us</a>
+                <a href="#" style="color: var(--clr-cream); text-decoration: none;">Contact</a>
+                <a href="#" style="color: var(--clr-cream); text-decoration: none;">Shipping & Returns</a>
+                <a href="#" style="color: var(--clr-cream); text-decoration: none;">FAQ</a>
+            </div>
+            <div class="footer-copy" style="opacity: 0.6; font-size: 0.9rem;">
+                &copy; @DateTime.Now.Year KÉN INTIMATES. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+    
+    <script>
+        // Simple script for animations
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.anim').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

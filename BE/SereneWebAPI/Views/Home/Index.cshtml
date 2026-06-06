@@ -1,0 +1,483 @@
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "Lumiere Sleep | Soft Sleep, Soft Life";
+    ViewData["ActiveMenu"] = "Home";
+}
+
+<!-- Hero Slider -->
+<section class="hero-slider">
+    <div class="hero-slides">
+        <div class="hero-slide">
+            <img src="https://i.pinimg.com/1200x/20/ff/57/20ff57da48bb6cd9a2251f3f00a44864.jpg"
+                alt="Silk Luxury">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-tag anim"><span class="material-symbols-outlined"
+                        style="font-size:14px">auto_awesome</span> New Collection 2024</span>
+                <h1 class="hero-title anim">Soft Sleep,<br><em>Soft Life.</em></h1>
+                <p class="hero-subtitle anim">Handcrafted pure silk sleepwear — designed for your most intentional
+                    rest.</p>
+                <div style="display:flex;gap:1rem;flex-wrap:wrap" class="anim">
+                    <a href="/Product" class="hero-cta">Shop Collection</a>
+                    <a asp-controller="TryOn" asp-action="Index" class="hero-cta-outline">Virtual Try-On</a>
+                </div>
+            </div>
+            <!-- Floating social proof -->
+            <div class="hero-proof anim">
+                <div class="hero-proof-avatars">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=60"
+                        alt="">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=60"
+                        alt="">
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&q=80&w=60"
+                        alt="">
+                </div>
+                <div>
+                    <div class="hero-proof-stars">★★★★★</div>
+                    <div class="hero-proof-text">10,000+ happy customers</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?auto=format&fit=crop&q=80&w=2070"
+                alt="Linen">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-tag">Handcrafted Quality</span>
+                <h1 class="hero-title">Pure Linen<br><em>Rituals.</em></h1>
+                <p class="hero-subtitle">Breathable, sustainable, and timeless. Pieces that feel like a second skin.
+                </p>
+                <a href="/Product" class="hero-cta">Explore Linen</a>
+            </div>
+        </div>
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&q=80&w=2070"
+                alt="Relax">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-tag">Limited Edition</span>
+                <h1 class="hero-title">The Art of<br><em>Relaxation.</em></h1>
+                <p class="hero-subtitle">Minimalist design meets premium textures — a new standard for home living.
+                </p>
+                <a href="/Product" class="hero-cta">Shop New Arrivals</a>
+            </div>
+        </div>
+    </div>
+    <button class="slider-arrow slider-prev"><span class="material-symbols-outlined">chevron_left</span></button>
+    <button class="slider-arrow slider-next"><span class="material-symbols-outlined">chevron_right</span></button>
+    <div class="slider-dots">
+        <button class="slider-dot active"></button>
+        <button class="slider-dot"></button>
+        <button class="slider-dot"></button>
+    </div>
+    <div class="hero-scroll-hint">
+        <span class="material-symbols-outlined">keyboard_arrow_down</span>
+    </div>
+</section>
+
+<!-- Trust Strip -->
+<div class="trust-strip">
+    <div class="container trust-grid">
+        <div class="trust-item anim">
+            <div class="trust-icon"><span class="material-symbols-outlined">local_shipping</span></div>
+            <div>
+                <div class="trust-title">Free Shipping</div>
+                <div class="trust-desc">On orders over 500k</div>
+            </div>
+        </div>
+        <div class="trust-item anim">
+            <div class="trust-icon"><span class="material-symbols-outlined">eco</span></div>
+            <div>
+                <div class="trust-title">Sustainable</div>
+                <div class="trust-desc">100% organic materials</div>
+            </div>
+        </div>
+        <div class="trust-item anim">
+            <div class="trust-icon"><span class="material-symbols-outlined">verified_user</span></div>
+            <div>
+                <div class="trust-title">Handcrafted</div>
+                <div class="trust-desc">Made in Vietnam</div>
+            </div>
+        </div>
+        <div class="trust-item anim">
+            <div class="trust-icon"><span class="material-symbols-outlined">sync</span></div>
+            <div>
+                <div class="trust-title">Easy Returns</div>
+                <div class="trust-desc">30-day exchange policy</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI Try-On -->
+<section class="tryon-section">
+    <div class="tryon-inner container">
+        <div class="tryon-visual anim">
+            <div class="tryon-img-wrap">
+                <img src="https://img.videoweb.ai/online/2025/7/31/3d40025e-43fc-49f5-84fc-52343735397a_233443817.png"
+                    alt="AI Virtual Try-On">
+                <div class="tryon-img-overlay"></div>
+            </div>
+            <!-- Floating elements moved outside wrap to avoid clipping -->
+            <div class="tryon-float-card">
+                <div class="tryon-float-dot"></div>
+                <span>AI Analyzing your style...</span>
+            </div>
+            <div class="tryon-new-badge">
+                <span class="material-symbols-outlined">auto_awesome</span> NEW FEATURE
+            </div>
+            <div class="tryon-blob tryon-blob-1"></div>
+            <div class="tryon-blob tryon-blob-2"></div>
+        </div>
+        <div class="tryon-content anim">
+            <div class="tryon-eyebrow"><span class="material-symbols-outlined">smart_toy</span> AI-Powered
+                Technology</div>
+            <h2 class="tryon-title">Virtual <em>Try-On</em><br>Before You Buy</h2>
+            <p class="tryon-desc">Upload your photo and instantly see how our silk and linen pieces look on
+                <em>your</em> body — no guessing, no returns.
+            </p>
+            <div class="tryon-steps">
+                <div class="tryon-step">
+                    <div class="tryon-step-num">01</div>
+                    <div>
+                        <div class="tryon-step-title">Upload Your Photo</div>
+                        <div class="tryon-step-desc">Any clear full-body photo works perfectly</div>
+                    </div>
+                </div>
+                <div class="tryon-step">
+                    <div class="tryon-step-num">02</div>
+                    <div>
+                        <div class="tryon-step-title">Pick Your Outfit</div>
+                        <div class="tryon-step-desc">Browse our full collection of silk &amp; linen</div>
+                    </div>
+                </div>
+                <div class="tryon-step">
+                    <div class="tryon-step-num">03</div>
+                    <div>
+                        <div class="tryon-step-title">See Your Look</div>
+                        <div class="tryon-step-desc">Instantly preview the outfit on your silhouette</div>
+                    </div>
+                </div>
+            </div>
+            <div class="tryon-actions">
+                <a asp-controller="TryOn" asp-action="Index" class="tryon-btn-primary"><span class="material-symbols-outlined">photo_camera</span>
+                    Launch AI Studio</a>
+                <a href="#" class="tryon-btn-ghost">Learn more →</a>
+            </div>
+            <div class="tryon-trust"><span class="material-symbols-outlined">lock</span> Your photos are never
+                stored or shared</div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories (Asymmetric Grid) -->
+<section class="section">
+    <div class="container">
+        <div class="section-header center anim">
+            <span class="section-label center">Collections</span>
+            <h2 class="section-title center">Shop by <em>Category</em></h2>
+        </div>
+        <div class="cat-grid-v2">
+            <div class="cat-card cat-card-hero anim">
+                <img src="https://i.pinimg.com/736x/02/0a/04/020a04697ddc400dc688f8a765ddfabb.jpg" alt="Pajamas">
+                <div class="cat-overlay"></div>
+                <div class="cat-info">
+                    <div class="cat-name">Pajamas</div>
+                    <div class="cat-link">Explore Sets <span class="material-symbols-outlined">arrow_forward</span>
+                    </div>
+                </div>
+            </div>
+            <div class="cat-card anim">
+                <img src="https://i.pinimg.com/1200x/d6/0b/7f/d60b7fecf72c4980898ab2bd7d359e76.jpg" alt="Robes">
+                <div class="cat-overlay"></div>
+                <div class="cat-info">
+                    <div class="cat-name">Silk Robes</div>
+                    <div class="cat-link">View Styles <span class="material-symbols-outlined">arrow_forward</span>
+                    </div>
+                </div>
+            </div>
+            <div class="cat-card anim">
+                <img src="https://i.pinimg.com/736x/c1/f9/c4/c1f9c45f293b2fafc6f96a59b656ad80.jpg" alt="Homewear">
+                <div class="cat-overlay"></div>
+                <div class="cat-info">
+                    <div class="cat-name">Homewear</div>
+                    <div class="cat-link">Shop Essentials <span
+                            class="material-symbols-outlined">arrow_forward</span></div>
+                </div>
+            </div>
+            <div class="cat-card anim">
+                <img src="https://i.pinimg.com/1200x/a9/09/2a/a9092a6be998a88dfa1d946e35d1f2f2.jpg"
+                    alt="Accessories">
+                <div class="cat-overlay"></div>
+                <div class="cat-info">
+                    <div class="cat-name">Accessories</div>
+                    <div class="cat-link">Eye Masks &amp; More <span
+                            class="material-symbols-outlined">arrow_forward</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="section" style="background:#f0f7fc;">
+    <div class="container">
+        <div class="section-header-row anim">
+            <div><span class="section-label">Selected For You</span>
+                <h2 class="section-title">Curated <em>Favorites</em></h2>
+            </div>
+            <a href="/Product" class="view-all">View All Products</a>
+        </div>
+        <div class="products-grid">
+            <div class="product-card anim">
+                <div class="product-img-wrap">
+                    <img src="https://i.pinimg.com/1200x/18/db/58/18db582864730541c266a82f58467aa4.jpg"
+                        alt="Silk Set">
+                    <span class="product-badge">New</span>
+                    <button class="product-wishlist"><span
+                            class="material-symbols-outlined">favorite</span></button>
+                    <button class="product-quick-add">Add to Cart</button>
+                </div>
+                <div class="product-info">
+                    <div class="product-stars"><span class="material-symbols-outlined">star</span><span
+                            class="material-symbols-outlined">star</span><span
+                            class="material-symbols-outlined">star</span><span
+                            class="material-symbols-outlined">star</span><span
+                            class="material-symbols-outlined">star</span></div>
+                    <h3 class="product-name">Signature Silk Pajama Set</h3>
+                    <p class="product-price">$180.00</p>
+                </div>
+            </div>
+            <div class="product-card anim">
+                <div class="product-img-wrap">
+                    <img src="https://i.pinimg.com/1200x/48/a0/f8/48a0f872d48345063ed3fb207a49a441.jpg"
+                        alt="Robe">
+                    <span class="product-badge sale">Sale</span>
+                    <button class="product-wishlist"><span
+                            class="material-symbols-outlined">favorite</span></button>
+                    <button class="product-quick-add">Add to Cart</button>
+                </div>
+                <div class="product-info">
+                    <div class="product-stars"><span class="material-symbols-outlined">star</span><span
+                            class="material-symbols-outlined">star</span><span
+                            class="material-symbols-outlined">star</span><span
+                            class="material-symbols-outlined">star</span><span
+                            class="material-symbols-outlined">star</span></div>
+                    <h3 class="product-name">Modal Ribbed Robe</h3>
+                    <p class="product-price"><span class="old">$110.00</span> $85.00</p>
+                </div>
+            </div>
+            <div class="product-card anim">
+                <div class="product-img-wrap">
+                    <img src="https://i.pinimg.com/736x/d3/1c/e9/d31ce9bd464b6aec6a050433831ab873.jpg"
+                        alt="Linen">
+                    <button class="product-wishlist"><span
+                            class="material-symbols-outlined">favorite</span></button>
+                    <button class="product-quick-add">Add to Cart</button>
+                </div>
+                <div class="product-info">
+                    <div class="product-stars"><span class="material-symbols-outlined">star</span><span
+                            class="material-symbols-outlined">star</span><span
+                            class="material-symbols-outlined">star</span><span
+                            class="material-symbols-outlined">star</span><span
+                            class="material-symbols-outlined">star_half</span></div>
+                    <h3 class="product-name">Heritage Linen Lounge Set</h3>
+                    <p class="product-price">$165.00</p>
+                </div>
+            </div>
+            <div class="product-card anim">
+                <div class="product-img-wrap">
+                    <img src="https://i.pinimg.com/736x/e7/5c/32/e75c323c53f32673a43c902f64fcd285.jpg"
+                        alt="Satin Slip">
+                    <button class="product-wishlist"><span
+                            class="material-symbols-outlined">favorite</span></button>
+                    <button class="product-quick-add">Add to Cart</button>
+                </div>
+                <div class="product-info">
+                    <div class="product-stars"><span class="material-symbols-outlined">star</span><span
+                            class="material-symbols-outlined">star</span><span
+                            class="material-symbols-outlined">star</span><span
+                            class="material-symbols-outlined">star</span><span
+                            class="material-symbols-outlined">star</span></div>
+                    <h3 class="product-name">Midnight Satin Slip</h3>
+                    <p class="product-price">$145.00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Philosophy Band -->
+<section class="philosophy-band">
+    <div class="philosophy-inner container">
+        <div class="philosophy-text anim">
+            <span class="section-label">Our Philosophy</span>
+            <h2 class="philosophy-title">"Rest is not<br>a luxury —<br>it's a <em>ritual.</em>"</h2>
+            <p class="philosophy-sub">We believe the way you end your day shapes how you begin the next. Every
+                stitch, every fabric, every detail is designed with your rest in mind.</p>
+            <a href="#" class="view-all" style="margin-top:1.5rem;display:inline-flex">Discover Our Story →</a>
+        </div>
+        <div class="philosophy-visual anim">
+            <div class="philosophy-img-main">
+                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=800"
+                    alt="Lifestyle">
+            </div>
+            <div class="philosophy-img-accent">
+                <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&q=80&w=400"
+                    alt="Detail">
+                <div class="philosophy-accent-badge">
+                    <span class="material-symbols-outlined">verified</span>
+                    Since 2020
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Best Sellers -->
+<section class="section" style="background:white;">
+    <div class="container">
+        <div class="section-header-row anim">
+            <div><span class="section-label">Most Loved</span>
+                <h2 class="section-title">This Week's <em>Best Sellers</em></h2>
+            </div>
+            <a href="/Product" class="view-all">See All →</a>
+        </div>
+        <div class="bestsellers-track no-scrollbar">
+            <div class="bestseller-card anim">
+                <div class="bestseller-img-wrap"><img src="https://i.pinimg.com/736x/cc/dd/cb/ccddcb55f6d10a4f1f86e6aa30f720f4.jpg"
+                        alt=""><span class="bs-badge">Top 1</span></div>
+                <h4 class="bestseller-name">Pure Silk Eye Mask</h4>
+                <p class="bestseller-price">$45.00</p>
+            </div>
+            <div class="bestseller-card anim">
+                <div class="bestseller-img-wrap"><img src="https://i.pinimg.com/736x/55/d7/16/55d716c55c172a5b19a16af5c9402f92.jpg"
+                        alt=""><span class="bs-badge">Top 2</span></div>
+                <h4 class="bestseller-name">Linen Bed Sheet Set</h4>
+                <p class="bestseller-price">$210.00</p>
+            </div>
+            <div class="bestseller-card anim">
+                <div class="bestseller-img-wrap"><img src="https://i.pinimg.com/1200x/52/98/55/5298552d34f36027b28589eb741e6db8.jpg"
+                        alt=""><span class="bs-badge">Top 3</span></div>
+                <h4 class="bestseller-name">Soft Knit Cardigan</h4>
+                <p class="bestseller-price">$95.00</p>
+            </div>
+            <div class="bestseller-card anim">
+                <div class="bestseller-img-wrap"><img src="https://i.pinimg.com/1200x/8c/28/38/8c2838d146b6dbda5385c6fd0b808d80.jpg"
+                        alt=""></div>
+                <h4 class="bestseller-name">Silk Scrunchie Set</h4>
+                <p class="bestseller-price">$25.00</p>
+            </div>
+            <div class="bestseller-card anim">
+                <div class="bestseller-img-wrap"><img src="https://i.pinimg.com/736x/bc/08/80/bc0880e6ea4cf881abef782207d346be.jpg"
+                        alt=""></div>
+                <h4 class="bestseller-name">Cloud Cotton Nightie</h4>
+                <p class="bestseller-price">$75.00</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reviews -->
+<section class="section" style="background:#f0f7fc;">
+    <div class="container">
+        <div class="section-header center anim">
+            <span class="section-label center">Testimonials</span>
+            <h2 class="section-title center">What Our <em>Community</em> Says</h2>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card anim">
+                <div class="review-stars"><span class="material-symbols-outlined">star</span><span
+                        class="material-symbols-outlined">star</span><span
+                        class="material-symbols-outlined">star</span><span
+                        class="material-symbols-outlined">star</span><span
+                        class="material-symbols-outlined">star</span></div>
+                <p class="review-text">"The quality of the silk is unmatched. I've never slept better. It's truly a
+                    'soft life' experience."</p>
+                <div class="review-author">
+                    <div class="review-avatar"><img
+                            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
+                            alt=""></div>
+                    <div>
+                        <div class="review-name">Sophia Williams</div>
+                        <div class="review-tag">Verified Buyer</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card anim">
+                <div class="review-stars"><span class="material-symbols-outlined">star</span><span
+                        class="material-symbols-outlined">star</span><span
+                        class="material-symbols-outlined">star</span><span
+                        class="material-symbols-outlined">star</span><span
+                        class="material-symbols-outlined">star</span></div>
+                <p class="review-text">"Beautifully packaged and even more beautiful to wear. The attention to
+                    detail is remarkable."</p>
+                <div class="review-author">
+                    <div class="review-avatar"><img
+                            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100"
+                            alt=""></div>
+                    <div>
+                        <div class="review-name">Emma Brown</div>
+                        <div class="review-tag">Verified Buyer</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card anim">
+                <div class="review-stars"><span class="material-symbols-outlined">star</span><span
+                        class="material-symbols-outlined">star</span><span
+                        class="material-symbols-outlined">star</span><span
+                        class="material-symbols-outlined">star</span><span
+                        class="material-symbols-outlined">star</span></div>
+                <p class="review-text">"I love how breathable the linen feels. Perfect for summer nights. Customer
+                    service was excellent too!"</p>
+                <div class="review-author">
+                    <div class="review-avatar"><img
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
+                            alt=""></div>
+                    <div>
+                        <div class="review-name">James Miller</div>
+                        <div class="review-tag">Verified Buyer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Stats Band -->
+
+    <div class="container stats-grid">
+        <div class="stat-item anim">
+            <span class="stat-num" data-target="10000">0</span><span class="stat-unit">+</span>
+            <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item anim">
+            <span class="stat-num" data-target="100">0</span><span class="stat-unit">%</span>
+            <div class="stat-label">Pure Silk</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item anim">
+            <span class="stat-num" data-target="50">0</span><span class="stat-unit">+</span>
+            <div class="stat-label">Collections</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item anim">
+            <span class="stat-num" data-target="4">0</span><span class="stat-unit">.9★</span>
+            <div class="stat-label">Average Rating</div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- Newsletter -->
+<section class="newsletter">
+    <div class="newsletter-inner anim">
+        <h2 class="newsletter-title">Join Our Community</h2>
+        <p class="newsletter-sub">Subscribe for rest tips, early access to collections, and exclusive member offers.
+        </p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Your email address" class="newsletter-input">
+            <button type="submit" class="newsletter-btn">Get 10% Off</button>
+        </form>
+    </div>
+</section>

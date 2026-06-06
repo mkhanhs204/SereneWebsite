@@ -1,0 +1,147 @@
+@model ManagerProductOperationViewModel
+@{
+    ViewData["Title"] = Model.Name;
+    var inventoryLogs = Model.Variants
+        .SelectMany(v => v.InventoryLogs.Select(log => new { Variant = v, Log = log }))
+        .OrderByDescending(item => item.Log.CreatedAt)
+        .Take(50)
+        .ToList();
+}
+
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Khu vực Quản lý</p>
+        <h1>@Model.Name</h1>
+        <p>@Model.CategoryName - @Model.TotalStock sản phẩm trong kho</p>
+    </div>
+    <a class="button" asp-area="Manager" asp-action="Index">Quay lại kho hàng</a>
+</section>
+
+<section class="panel">
+    <h1>Thao tác bán hàng</h1>
+    <form asp-area="Manager" asp-action="UpdateProduct" method="post" class="form-stack">
+        <input type="hidden" name="id" value="@Model.ProductId" />
+        <div class="grid two">
+            <label>
+                Giá cơ bản
+                <input name="price" type="number" min="0" step="1000" value="@Model.Price" />
+            </label>
+            <label>
+                Trạng thái
+                <select name="status">
+                    @foreach (var status in Enum.GetValues<ProductStatus>().Where(s => s != ProductStatus.Deleted))
+                    {
+                        if (status == Model.Status)
+                        {
+                            <option value="@status" selected>@status.ToVietnameseLabel()</option>
+                        }
+                        else
+                        {
+                            <option value="@status">@status.ToVietnameseLabel()</option>
+                        }
+                    }
+                </select>
+            </label>
+        </div>
+        <button class="button primary" type="submit">Lưu thông tin</button>
+    </form>
+
+    <div class="actions admin-status-form">
+        <form asp-area="Manager" asp-action="SetVisibility" method="post" class="inline-form">
+            <input type="hidden" name="id" value="@Model.ProductId" />
+            <input type="hidden" name="status" value="@ProductStatus.Active" />
+            <button class="button small" type="submit">Hiện</button>
+        </form>
+        <form asp-area="Manager" asp-action="SetVisibility" method="post" class="inline-form">
+            <input type="hidden" name="id" value="@Model.ProductId" />
+            <input type="hidden" name="status" value="@ProductStatus.Hidden" />
+            <button class="button small" type="submit">Ẩn</button>
+        </form>
+        <form asp-area="Manager" asp-action="SetVisibility" method="post" class="inline-form">
+            <input type="hidden" name="id" value="@Model.ProductId" />
+            <input type="hidden" name="status" value="@ProductStatus.OutOfStock" />
+            <button class="button small" type="submit">Đánh dấu hết hàng</button>
+        </form>
+    </div>
+</section>
+
+<section class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Mã SKU</th>
+                <th>Phân loại</th>
+                <th>Tồn kho</th>
+                <th>Giá ghi đè</th>
+                <th>Hoạt động</th>
+                <th>Lý do</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var variant in Model.Variants)
+            {
+                var formId = $"variant-{variant.VariantId}";
+                <tr>
+                    <td>@(variant.SKU ?? "-")</td>
+                    <td>@variant.Size / @variant.Color</td>
+                    <td><input form="@formId" name="StockQuantity" type="number" min="0" value="@variant.StockQuantity" /></td>
+                    <td><input form="@formId" name="PriceOverride" type="number" min="0" step="1000" value="@variant.PriceOverride" /></td>
+                    <td>
+                        <input form="@formId" type="hidden" name="IsActive" value="false" />
+                        <input form="@formId" name="IsActive" type="checkbox" value="true" @(variant.IsActive ? "checked" : "") />
+                    </td>
+                    <td><input form="@formId" name="Reason" placeholder="Lý do điều chỉnh" /></td>
+                    <td>
+                        <form id="@formId" asp-area="Manager" asp-action="UpdateVariant" method="post" class="inline-form">
+                            <input type="hidden" name="VariantId" value="@variant.VariantId" />
+                            <button class="button small primary" type="submit">Lưu</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>
+
+<section class="table-wrap">
+    <h1>Lịch sử kho hàng</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Thời gian</th>
+                <th>Phân loại</th>
+                <th>Thao tác</th>
+                <th>Thay đổi</th>
+                <th>Trước</th>
+                <th>Sau</th>
+                <th>Bởi</th>
+                <th>Lý do</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!inventoryLogs.Any())
+            {
+                <tr>
+                    <td colspan="8">Chưa có lịch sử kho hàng nào được ghi nhận.</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var item in inventoryLogs)
+                {
+                    <tr>
+                        <td>@item.Log.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@item.Variant.Size / @item.Variant.Color</td>
+                        <td>@item.Log.Action</td>
+                        <td>@(item.Log.QuantityChange > 0 ? "+" : "")@item.Log.QuantityChange</td>
+                        <td>@item.Log.BeforeQuantity</td>
+                        <td>@item.Log.AfterQuantity</td>
+                        <td>@(item.Log.CreatedByName ?? "Hệ thống")</td>
+                        <td>@(item.Log.Reason ?? "-")</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</section>

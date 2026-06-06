@@ -1,0 +1,105 @@
+@model AdminProductFormViewModel
+
+<form method="post" class="form-stack">
+    <input asp-for="ProductId" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <div class="grid two">
+        <label>
+            Tên sản phẩm
+            <input asp-for="Name" />
+            <span asp-validation-for="Name"></span>
+        </label>
+        <label>
+            Danh mục
+            <select asp-for="CategoryId" asp-items="ViewBag.Categories">
+                <option value="">Chọn danh mục</option>
+            </select>
+            <span asp-validation-for="CategoryId"></span>
+        </label>
+    </div>
+    <div class="grid two">
+        <label>
+            Giá
+            <input asp-for="Price" type="number" step="1000" />
+            <span asp-validation-for="Price"></span>
+        </label>
+        <label>
+            Trạng thái
+            <select asp-for="Status" asp-items="EnumDisplayHelper.GetSelectList<ProductStatus>()"></select>
+        </label>
+    </div>
+    <label>
+        Mô tả
+        <textarea asp-for="Description" rows="4"></textarea>
+    </label>
+    <div class="grid two">
+        <label>
+            Thương hiệu
+            <input asp-for="Brand" />
+        </label>
+        <label>
+            Đường dẫn (Slug)
+            <input asp-for="Slug" />
+        </label>
+    </div>
+    <div class="grid two">
+        <label>
+            Đường dẫn ảnh đại diện
+            <input asp-for="ThumbnailUrl" />
+        </label>
+        <label>
+            Đường dẫn ảnh thử đồ
+            <input asp-for="TryOnImageUrl" />
+            <span asp-validation-for="TryOnImageUrl"></span>
+        </label>
+    </div>
+    <div class="grid two">
+        <label>
+            Phân loại thử đồ
+            <select asp-for="TryOnSegmentationType" asp-items="EnumDisplayHelper.GetSelectList<TryOnSegmentationType>()"></select>
+            <span class="muted">Loại trang phục nội bộ. TryOnCloud không yêu cầu trường này, nhưng nó giúp chuẩn bị dữ liệu sản phẩm cho các nhà cung cấp khác.</span>
+        </label>
+        <label>
+            Trạng thái sẵn sàng thử đồ ảo
+            <input value="Điền đường dẫn ảnh thử đồ để cho phép khách hàng thử sản phẩm này." disabled />
+        </label>
+    </div>
+    <div class="grid two">
+        <label>
+            Chất liệu
+            <input asp-for="MaterialName" />
+        </label>
+        <label>
+            Kiểu dáng
+            <input asp-for="Style" />
+        </label>
+    </div>
+    <div class="grid two">
+        <label>
+            Họa tiết
+            <input asp-for="Pattern" />
+        </label>
+        <label>
+            Mùa
+            <select asp-for="Season" asp-items="EnumDisplayHelper.GetSelectList<Season>()">
+                <option value="">Chưa thiết lập</option>
+            </select>
+        </label>
+    </div>
+    <label>
+        Độ dày
+        <input asp-for="Thickness" type="number" min="1" max="5" />
+    </label>
+    <label>
+        Hướng dẫn bảo quản
+        <textarea asp-for="CareInstructions" rows="3"></textarea>
+    </label>
+    <label class="check">
+        <input asp-for="IsFeatured" />
+        Sản phẩm nổi bật
+    </label>
+    <div class="filter-bar">
+        <button class="button primary" type="submit">Lưu</button>
+        <a class="button" asp-area="Admin" asp-action="Index">Hủy</a>
+    </div>
+</form>

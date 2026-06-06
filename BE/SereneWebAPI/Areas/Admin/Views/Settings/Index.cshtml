@@ -1,0 +1,35 @@
+@model AdminSettingsViewModel
+@{
+    ViewData["Title"] = "Cài đặt";
+}
+
+<section class="form-page">
+    <h1>Cài đặt hệ thống</h1>
+    <form asp-area="Admin" asp-action="Index" method="post" class="form-stack">
+        <div asp-validation-summary="ModelOnly" class="validation"></div>
+        <label>
+            Phí giao hàng mặc định
+            <input asp-for="DefaultShippingFee" type="number" step="1000" />
+        </label>
+        <fieldset class="field-group">
+            <legend>Phương thức thanh toán</legend>
+            <label class="check"><input asp-for="EnableCod" /> COD</label>
+            <label class="check"><input asp-for="EnableVnPay" /> VNPay</label>
+            <label class="check"><input asp-for="EnableMomo" /> Momo</label>
+            <label class="check"><input asp-for="EnableBanking" /> Chuyển khoản ngân hàng (Banking)</label>
+        </fieldset>
+        <label>
+            LightX API base URL
+            <input asp-for="LightXApiBaseUrl" />
+        </label>
+        <label>
+            Địa chỉ email gửi đi
+            <input asp-for="EmailSenderAddress" />
+        </label>
+        <label>
+            Tên người gửi email
+            <input asp-for="EmailSenderName" />
+        </label>
+        <button class="button primary" type="submit">Lưu cài đặt</button>
+    </form>
+</section>

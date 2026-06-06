@@ -1,0 +1,143 @@
+@model Order
+@{
+    ViewData["Title"] = $"Xử lý đơn hàng #{Model.OrderId}";
+    var nextStatuses = ViewBag.NextStatuses as List<OrderStatus> ?? new();
+}
+
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2.5rem;">
+    <div>
+        <h1 style="margin:0; font-size:1.75rem; color:var(--mngr-navy);">Đơn hàng #@Model.OrderId</h1>
+        <div style="display:flex; gap:0.5rem; align-items:center; margin-top:0.5rem;">
+            <span class="status-pill @Model.Status.ToString().ToLowerInvariant()">@Model.Status</span>
+            <span style="color:var(--mngr-muted); font-size:0.85rem;">Đặt lúc @Model.OrderDate.ToLocalTime().ToString("MMM dd, yyyy HH:mm")</span>
+        </div>
+    </div>
+    <a class="button" asp-area="Manager" asp-action="Index">
+        <span class="material-symbols-outlined">arrow_back</span> Quay lại danh sách
+    </a>
+</div>
+
+<div class="stat-grid" style="grid-template-columns: 1fr 1fr;">
+    <div class="dashboard-card">
+        <h3 style="display:flex; align-items:center; gap:0.5rem; font-size:1.1rem; margin-top:0; border-bottom:1px solid var(--mngr-border); padding-bottom:1rem;">
+            <span class="material-symbols-outlined" style="color:var(--mngr-blue)">person</span> Thông tin khách hàng
+        </h3>
+        <div style="display:grid; grid-template-columns:120px 1fr; gap:1rem; font-size:0.9rem;">
+            <span style="color:var(--mngr-muted); font-weight:600;">Tài khoản</span>
+            <span style="color:var(--mngr-navy); font-weight:600;">@Model.User.FullName (@Model.User.Email)</span>
+            
+            <span style="color:var(--mngr-muted); font-weight:600;">Người nhận</span>
+            <span>@Model.ReceiverName</span>
+            
+            <span style="color:var(--mngr-muted); font-weight:600;">Số điện thoại</span>
+            <span>@Model.ReceiverPhone</span>
+            
+            <span style="color:var(--mngr-muted); font-weight:600;">Địa chỉ</span>
+            <span>@Model.ShippingAddress</span>
+            
+            <span style="color:var(--mngr-muted); font-weight:600;">Ghi chú</span>
+            <span style="font-style:italic; color:var(--mngr-blue)">@(Model.Note ?? "Không có ghi chú giao hàng.")</span>
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <h3 style="display:flex; align-items:center; gap:0.5rem; font-size:1.1rem; margin-top:0; border-bottom:1px solid var(--mngr-border); padding-bottom:1rem;">
+            <span class="material-symbols-outlined" style="color:var(--mngr-blue)">order_approve</span> Thao tác xử lý
+        </h3>
+        
+        <div style="background:var(--mngr-bg); padding:1.25rem; border-radius:var(--radius-sm); margin-bottom:1.5rem;">
+            <div style="display:flex; justify-content:space-between; font-size:0.95rem; margin-bottom:0.5rem;">
+                <span>Trạng thái hiện tại:</span>
+                <strong style="color:var(--mngr-navy)">@Model.Status</strong>
+            </div>
+            
+            @if (nextStatuses.Any())
+            {
+                <form asp-area="Manager" asp-action="UpdateStatus" method="post" style="display:flex; flex-direction:column; gap:0.75rem; margin-top:1rem;">
+                    <input type="hidden" name="id" value="@Model.OrderId" />
+                    <select name="status" style="padding:0.75rem; border-radius:var(--radius-sm); border:1px solid var(--mngr-border); font-family:inherit;">
+                        @foreach (var item in nextStatuses)
+                        {
+                            <option value="@item">Chuyển sang: @item.ToVietnameseLabel()</option>
+                        }
+                    </select>
+                    <input name="note" placeholder="Ghi chú trạng thái (tùy chọn)..." style="padding:0.75rem; border-radius:var(--radius-sm); border:1px solid var(--mngr-border); font-family:inherit;" />
+                    <button class="button" type="submit" style="background:var(--mngr-navy); color:white; border:none; justify-content:center;">
+                        Chuyển sang bước tiếp theo
+                    </button>
+                </form>
+            }
+            else if (Model.Status == OrderStatus.Completed)
+            {
+                <div style="color:#27ae60; display:flex; align-items:center; gap:0.5rem; font-weight:600; font-size:0.9rem;">
+                    <span class="material-symbols-outlined">task_alt</span> Đơn hàng đã hoàn thành
+                </div>
+            }
+        </div>
+
+        @if (Model.Status != OrderStatus.Cancelled && Model.Status != OrderStatus.Completed)
+        {
+            <form asp-area="Manager" asp-action="Cancel" method="post" style="border-top:1px dashed var(--mngr-border); padding-top:1rem;">
+                <input type="hidden" name="id" value="@Model.OrderId" />
+                <div style="display:flex; gap:0.5rem;">
+                    <input name="reason" placeholder="Lý do hủy đơn..." style="flex:1; padding:0.5rem; font-size:0.8rem; border-radius:4px; border:1px solid var(--mngr-border);" />
+                    <button class="button" type="submit" style="border-color:#e74c3c; color:#e74c3c; font-size:0.75rem; padding:0.5rem 1rem;">
+                        Hủy đơn hàng
+                    </button>
+                </div>
+            </form>
+        }
+    </div>
+</div>
+
+<div class="dashboard-card" style="margin-top:2rem;">
+    <h3 style="margin-top:0; margin-bottom:1.5rem; color:var(--mngr-navy); font-size:1.1rem;">Sản phẩm trong đơn</h3>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Chi tiết sản phẩm</th>
+                <th>Phân loại</th>
+                <th style="text-align:center">SL</th>
+                <th style="text-align:right">Đơn giá</th>
+                <th style="text-align:right">Tổng cộng</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderDetails)
+            {
+                <tr>
+                    <td><span style="font-weight:600; color:var(--mngr-navy)">@item.ProductName</span></td>
+                    <td><span style="font-size:0.85rem; color:var(--mngr-muted)">@item.Size / @item.Color</span></td>
+                    <td style="text-align:center">@item.Quantity</td>
+                    <td style="text-align:right">@item.UnitPrice.ToString("N0")</td>
+                    <td style="text-align:right; font-weight:600">@item.TotalPrice.ToString("N0")</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3"></td>
+                <td style="text-align:right; padding:1.5rem 1rem; color:var(--mngr-muted)">Tạm tính</td>
+                <td style="text-align:right; padding:1.5rem 1.5rem; font-weight:600">@Model.SubTotal.ToString("N0") VND</td>
+            </tr>
+            @if (Model.DiscountAmount > 0)
+            {
+                <tr>
+                    <td colspan="3"></td>
+                    <td style="text-align:right; padding:0.5rem 1rem; color:#e74c3c">Giảm giá (@(Model.Coupon?.Code ?? "Mã giảm giá"))</td>
+                    <td style="text-align:right; padding:0.5rem 1.5rem; color:#e74c3c; font-weight:600">-@Model.DiscountAmount.ToString("N0") VND</td>
+                </tr>
+            }
+            <tr style="background:var(--mngr-bg)">
+                <td colspan="3"></td>
+                <td style="text-align:right; padding:1.5rem 1rem; font-weight:700; color:var(--mngr-navy)">Thành tiền</td>
+                <td style="text-align:right; padding:1.5rem 1.5rem; font-size:1.25rem; font-weight:700; color:var(--mngr-navy)">@Model.TotalPrice.ToString("N0") VND</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<div class="dashboard-card" style="margin-top:2rem;">
+    <h3 style="margin-top:0; margin-bottom:1.5rem; color:var(--mngr-navy); font-size:1.1rem;">Tiến trình trạng thái</h3>
+    <partial name="_OrderStatusTimeline" model="Model.StatusHistories" />
+</div>

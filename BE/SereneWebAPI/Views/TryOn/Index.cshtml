@@ -1,0 +1,78 @@
+@model TryOnIndexViewModel
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "Virtual Try-On";
+    ViewData["ActiveMenu"] = "Shop";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/tryon.css" asp-append-version="true" />
+}
+
+<section class="tryon-page">
+    <div class="tryon-shell">
+        <header class="tryon-hero">
+            <div>
+                <p class="tryon-kicker">AI studio</p>
+                <h1 class="tryon-title">Virtual Try-On</h1>
+                <p class="tryon-subtitle">Upload a clear full-body photo and preview selected sleepwear on your silhouette.</p>
+            </div>
+            <a class="tryon-button" asp-controller="Product" asp-action="Index">Browse shop</a>
+        </header>
+
+        <div class="tryon-grid">
+            @foreach (var product in Model.Products)
+            {
+                var image = product.TryOnImageUrl ?? product.ThumbnailUrl ?? product.Images.OrderBy(i => i.DisplayOrder).FirstOrDefault()?.ImageUrl;
+                <a class="tryon-card" asp-action="Product" asp-route-id="@product.ProductId">
+                    @if (!string.IsNullOrWhiteSpace(image))
+                    {
+                        <img src="@image" alt="@product.Name" />
+                    }
+                    else
+                    {
+                        <div class="tryon-image-placeholder">No image</div>
+                    }
+                    <div class="tryon-card-body">
+                        <span class="tryon-kicker">@product.Category.CategoryName</span>
+                        <strong>@product.Name</strong>
+                        <span class="tryon-muted">@product.Price.ToString("N0") VND</span>
+                    </div>
+                </a>
+            }
+        </div>
+
+        <section class="tryon-history">
+            <div class="tryon-hero">
+                <div>
+                    <p class="tryon-kicker">Your studio</p>
+                    <h2 style="margin:0">Recent try-ons</h2>
+                </div>
+            </div>
+
+            @if (!Model.History.Any())
+            {
+                <div class="tryon-result-panel">
+                    <p class="tryon-muted">No try-on history yet.</p>
+                </div>
+            }
+            else
+            {
+                <div class="tryon-history-list">
+                    @foreach (var item in Model.History)
+                    {
+                        var preview = item.ResultImageUrl ?? item.UserImageUrl;
+                        <a class="tryon-history-item" asp-action="Result" asp-route-id="@item.TryOnResultId">
+                            <img src="@preview" alt="@item.Product.Name" />
+                            <div>
+                                <strong>@item.Product.Name</strong>
+                                <div class="tryon-muted">@item.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</div>
+                            </div>
+                            <span class="tryon-status @item.Status.ToString().ToLowerInvariant()">@item.Status</span>
+                        </a>
+                    }
+                </div>
+            }
+        </section>
+    </div>
+</section>

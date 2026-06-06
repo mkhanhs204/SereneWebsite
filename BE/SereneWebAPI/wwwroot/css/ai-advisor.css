@@ -1,0 +1,96 @@
+.ai-advisor-card {
+    display: grid;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid rgba(40, 40, 40, 0.1);
+    border-radius: 8px;
+    background: #fff;
+}
+
+.ai-advisor-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.ai-advisor-header h2 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.ai-advisor-chip {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #f4f0e8;
+    color: #6f5438;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.ai-advisor-messages {
+    display: grid;
+    gap: 10px;
+    max-height: 360px;
+    overflow: auto;
+}
+
+.ai-advisor-empty,
+.ai-advisor-message {
+    padding: 12px;
+    border-radius: 8px;
+    background: #f7f7f5;
+}
+
+.ai-advisor-empty p,
+.ai-advisor-message p {
+    margin: 4px 0 0;
+    color: #5d5a55;
+    line-height: 1.5;
+}
+
+.ai-advisor-message span {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #8a7765;
+}
+
+.ai-advisor-message.user {
+    background: #efe9df;
+}
+
+.ai-advisor-message.assistant {
+    background: #f7f7f5;
+}
+
+.ai-advisor-form {
+    display: grid;
+    gap: 10px;
+}
+
+.ai-advisor-form textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 82px;
+    border: 1px solid rgba(40, 40, 40, 0.14);
+    border-radius: 8px;
+    padding: 11px 12px;
+    font: inherit;
+}
+
+.ai-advisor-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ai-advisor-quick button {
+    border: 1px solid rgba(40, 40, 40, 0.12);
+    background: #fff;
+    border-radius: 999px;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+    cursor: pointer;
+}

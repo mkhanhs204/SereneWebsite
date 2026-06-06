@@ -1,0 +1,14 @@
+@model AdminProductFormViewModel
+@{
+    ViewData["Title"] = "Thêm sản phẩm";
+}
+
+<section class="form-page wide">
+    <div class="filter-bar" style="justify-content:space-between;">
+        <div>
+            <h1>Thêm sản phẩm</h1>
+            <p class="muted">Sau khi lưu, bạn sẽ được chuyển đến trang Dữ liệu kích cỡ để nhập bảng size.</p>
+        </div>
+    </div>
+    <partial name="_ProductForm" model="Model" />
+</section>

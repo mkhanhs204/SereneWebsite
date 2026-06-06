@@ -1,0 +1,46 @@
+@model VnPayPaymentResult
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "VNPay Payment";
+    ViewData["ActiveMenu"] = "Shop";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/commerce.css" asp-append-version="true" />
+}
+
+<section class="commerce-page">
+    <div class="commerce-shell">
+        <header class="commerce-header anim-reveal">
+            <div>
+                <p class="commerce-kicker">Payment result</p>
+                <h1 class="commerce-title">VNPay <em>@(Model.Success ? "Completed" : "Not Completed")</em></h1>
+                <p class="commerce-subtitle">@Model.Message</p>
+            </div>
+            <span class="status-pill @(Model.Success ? "confirmed" : "cancelled")">Code @Model.Code</span>
+        </header>
+
+        <section class="commerce-card anim-reveal" style="padding:2rem; max-width:720px;">
+            @if (Model.OrderId.HasValue)
+            {
+                <p style="color:var(--clr-muted); margin-bottom:1.25rem;">
+                    Order reference: <strong style="color:var(--clr-navy)">#@Model.OrderId</strong>
+                </p>
+            }
+            else
+            {
+                <p style="color:var(--clr-muted); margin-bottom:1.25rem;">
+                    We could not identify the related order from the VNPay response.
+                </p>
+            }
+
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                @if (Model.OrderId.HasValue && User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="commerce-button primary" asp-controller="Order" asp-action="Details" asp-route-id="@Model.OrderId.Value">View order</a>
+                }
+                <a class="commerce-button" asp-controller="Product" asp-action="Index">Continue shopping</a>
+            </div>
+        </section>
+    </div>
+</section>

@@ -1,0 +1,245 @@
+@model Product
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = Model.Name;
+    ViewData["ActiveMenu"] = "Shop";
+    var image = Model.ThumbnailUrl ?? Model.Images.OrderBy(i => i.DisplayOrder).FirstOrDefault()?.ImageUrl;
+    var activeVariants = Model.Variants.Where(v => v.IsActive && !v.IsDeleted && v.StockQuantity > 0).ToList();
+    var canReview = ViewBag.CanReview as bool? == true;
+    var fitResult = ViewBag.FitResult as FitAnalysisResult;
+    var completed3DAsset = Model.Product3DAssets
+        .Where(a => a.Status == ThreeDAssetStatus.Completed && !string.IsNullOrWhiteSpace(a.ModelUrl))
+        .OrderByDescending(a => a.CreatedAt)
+        .FirstOrDefault();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/product.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/fabric-feel.css" asp-append-version="true" />
+}
+
+<div class="product-detail-wrapper">
+    <div class="product-gallery anim-reveal">
+        <div class="product-gallery-main">
+            @if (!string.IsNullOrWhiteSpace(image))
+            {
+                <img src="@image" alt="@Model.Name" id="main-product-img" />
+            }
+            else
+            {
+                <div class="product-gallery-placeholder">No image available</div>
+            }
+        </div>
+    </div>
+    
+    <div class="product-info-wrap anim-reveal">
+        <div class="product-meta-cat">@Model.Category.CategoryName</div>
+        <h1 class="product-detail-title">@Model.Name</h1>
+        <div class="product-detail-price">@Model.Price.ToString("N0") VND</div>
+        
+        <p class="product-detail-desc">@Model.Description</p>
+        
+        <div class="product-spec-list">
+            <div class="product-spec-item">
+                <div class="product-spec-label">Material</div>
+                <div class="product-spec-val">@(Model.MaterialName ?? "Premium Silk")</div>
+            </div>
+            <div class="product-spec-item">
+                <div class="product-spec-label">Style</div>
+                <div class="product-spec-val">@(Model.Style ?? "Classic")</div>
+            </div>
+        </div>
+
+        @await Html.PartialAsync("_FabricFeelCard", Model.FitProfile)
+
+        @if (completed3DAsset != null)
+        {
+            <div class="product-3d-card">
+                <div class="product-3d-card__header">
+                    <div>
+                        <strong>Xem sản phẩm 3D</strong>
+                        <p>Xoay 360 độ để xem phom dáng và chi tiết sản phẩm.</p>
+                    </div>
+                    <span class="material-symbols-outlined">view_in_ar</span>
+                </div>
+                @await Html.PartialAsync("_ThreeDViewer", Url.Action("ProductModel", "ThreeDAsset", new { assetId = completed3DAsset.Product3DAssetId }))
+            </div>
+        }
+
+        <div style="margin:1.5rem 0; padding:1.25rem; border:1px solid rgba(17,24,39,0.1); border-radius:12px; background:#fffaf7;">
+            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.75rem; color:var(--clr-navy); font-weight:700;">
+                <span class="material-symbols-outlined">straighten</span>
+                AI Size Advisor
+            </div>
+            @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Customer"))
+            {
+                <form asp-controller="Fit" asp-action="Analyze" method="post" style="display:flex; gap:0.75rem; align-items:end; flex-wrap:wrap;">
+                    <input type="hidden" name="productId" value="@Model.ProductId" />
+                    <label style="flex:1; min-width:180px; font-size:0.85rem; color:var(--clr-muted);">
+                        Preferred fit
+                        <select name="preferredFit" class="product-option-select" style="margin-top:0.35rem;">
+                            <option value="@((int)PreferredFit.Relaxed)">@PreferredFit.Relaxed.ToVietnameseLabel()</option>
+                            <option value="@((int)PreferredFit.Regular)">@PreferredFit.Regular.ToVietnameseLabel()</option>
+                            <option value="@((int)PreferredFit.Fitted)">@PreferredFit.Fitted.ToVietnameseLabel()</option>
+                            <option value="@((int)PreferredFit.Oversized)">@PreferredFit.Oversized.ToVietnameseLabel()</option>
+                        </select>
+                    </label>
+                    <button class="product-add-btn" type="submit" style="min-height:44px;">
+                        <span class="material-symbols-outlined">auto_awesome</span>
+                        Find My Best Size
+                    </button>
+                </form>
+            }
+            else
+            {
+                <p style="font-size:0.9rem; color:var(--clr-muted); margin:0;">
+                    Log in as a customer to get a personalized size recommendation.
+                </p>
+            }
+
+            @if (fitResult != null)
+            {
+                <div style="margin-top:1rem; padding-top:1rem; border-top:1px solid rgba(17,24,39,0.08);">
+                    <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+                        <strong style="color:var(--clr-navy);">Recommended: @fitResult.RecommendedSize</strong>
+                        <span>Comfort: @fitResult.ComfortScore%</span>
+                        <span>Confidence: @fitResult.ConfidenceScore%</span>
+                    </div>
+                    <p style="font-size:0.9rem; color:var(--clr-muted); line-height:1.6;">@fitResult.Explanation</p>
+                    @if (!string.IsNullOrWhiteSpace(fitResult.WarningMessage))
+                    {
+                        <p style="font-size:0.85rem; color:#b45309; margin-top:0.5rem;">@fitResult.WarningMessage</p>
+                    }
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:0.75rem; margin-top:1rem;">
+                        @foreach (var zone in fitResult.Zones)
+                        {
+                            <div style="padding:0.75rem; border-radius:10px; background:white; border:1px solid rgba(17,24,39,0.08);">
+                                <div style="font-size:0.75rem; text-transform:uppercase; color:var(--clr-muted);">@zone.Zone</div>
+                                <strong style="color:var(--clr-navy);">@zone.Status</strong>
+                                <div style="font-size:0.75rem; color:var(--clr-muted); margin-top:0.25rem;">@zone.EaseCm?.ToString("N1") cm ease</div>
+                            </div>
+                        }
+                    </div>
+                    <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+                        <a class="product-tryon-link" asp-controller="Fit" asp-action="Result" asp-route-id="@fitResult.FitRecommendationResultId">
+                            <span class="material-symbols-outlined">analytics</span>
+                            View Fit Details
+                        </a>
+                        <a class="product-tryon-link" asp-controller="FittingRoom" asp-action="Product" asp-route-id="@Model.ProductId" asp-route-fitRecommendationResultId="@fitResult.FitRecommendationResultId">
+                            <span class="material-symbols-outlined">auto_awesome</span>
+                            Open Fitting Room
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (activeVariants.Any())
+        {
+            <form asp-controller="Cart" asp-action="Add" method="post" class="product-add-form ajax-add-to-cart">
+                <input type="hidden" name="productId" value="@Model.ProductId" />
+                
+                <div class="product-options-row">
+                    <div class="product-option-group">
+                        <label class="product-option-label">Size</label>
+                        <select name="size" class="product-option-select">
+                            @foreach (var size in activeVariants.Select(v => v.Size).Distinct())
+                            {
+                                <option value="@size">@size</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="product-option-group">
+                        <label class="product-option-label">Color</label>
+                        <select name="color" class="product-option-select">
+                            @foreach (var color in activeVariants.Select(v => v.Color).Distinct())
+                            {
+                                <option value="@color">@color</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="product-add-row">
+                    <input type="number" name="quantity" value="1" min="1" max="10" class="product-qty-input" />
+                    <button class="product-add-btn" type="submit">
+                        <span class="material-symbols-outlined">shopping_bag</span>
+                        Add to bag
+                    </button>
+                </div>
+            </form>
+            <a class="product-tryon-link" asp-controller="FittingRoom" asp-action="Product" asp-route-id="@Model.ProductId">
+                <span class="material-symbols-outlined">auto_awesome</span>
+                Open Fitting Room
+            </a>
+        }
+        else
+        {
+            <div class="product-alert">
+                Currently out of stock. Check back soon for the next drop.
+            </div>
+        }
+    </div>
+</div>
+
+<section class="reviews-section">
+    <div class="reviews-wrapper container">
+        <div class="reviews-header anim-reveal">
+            <h2 class="reviews-title">Customer <em>Reviews</em></h2>
+        </div>
+
+        <div class="reviews-list">
+            @if (Model.Reviews.Any())
+            {
+                @foreach (var review in Model.Reviews.OrderByDescending(r => r.CreatedAt))
+                {
+                    <div class="review-item anim-reveal">
+                        <div class="review-item-header">
+                            <div>
+                                <div class="review-item-author">@review.User.FullName</div>
+                                <div class="review-item-date">@review.CreatedAt.ToString("MMM dd, yyyy")</div>
+                            </div>
+                            <div class="review-stars-wrap">
+                                @for(int i = 0; i < review.Rating; i++) {
+                                    <span class="material-symbols-outlined">star</span>
+                                }
+                            </div>
+                        </div>
+                        <p class="review-item-text">"@review.Comment"</p>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="commerce-empty" style="padding: 2rem;">
+                    <p>Be the first to share your experience.</p>
+                </div>
+            }
+        </div>
+
+        @if (canReview)
+        {
+            <div class="write-review-panel anim-reveal">
+                <h3 class="write-review-title">Write a <em>Review</em></h3>
+                <form asp-controller="Review" asp-action="Create" method="post" class="review-form">
+                    <input type="hidden" name="ProductId" value="@Model.ProductId" />
+                    <div class="review-form-group">
+                        <label>Rating</label>
+                        <select name="Rating">
+                            <option value="5">★★★★★ Excellent</option>
+                            <option value="4">★★★★☆ Good</option>
+                            <option value="3">★★★☆☆ Normal</option>
+                            <option value="2">★★☆☆☆ Poor</option>
+                            <option value="1">★☆☆☆☆ Bad</option>
+                        </select>
+                    </div>
+                    <div class="review-form-group">
+                        <label>Comment</label>
+                        <textarea name="Comment" rows="4" placeholder="Your experience..."></textarea>
+                    </div>
+                    <button class="submit-review-btn" type="submit">Post Review</button>
+                </form>
+            </div>
+        }
+    </div>
+</section>

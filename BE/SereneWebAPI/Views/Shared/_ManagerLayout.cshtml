@@ -1,0 +1,86 @@
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Serene Manager</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="~/css/manager-refined.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="manager-surface">
+    <div class="ops-shell">
+        <aside class="ops-sidebar">
+            <a class="ops-brand" asp-area="Manager" asp-controller="Dashboard" asp-action="Index">Serene <em>Nhân viên</em></a>
+            <nav class="ops-nav">
+                <a asp-area="Manager" asp-controller="Dashboard" asp-action="Index" class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")">
+                    <span class="material-symbols-outlined">dashboard</span> Bảng điều khiển
+                </a>
+                <a asp-area="Manager" asp-controller="Orders" asp-action="Index" class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Orders" ? "active" : "")">
+                    <span class="material-symbols-outlined">receipt_long</span> Đơn hàng
+                </a>
+                <a asp-area="Manager" asp-controller="Products" asp-action="Index" class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Products" ? "active" : "")">
+                    <span class="material-symbols-outlined">inventory_2</span> Kho hàng
+                </a>
+                <a asp-area="Manager" asp-controller="Customers" asp-action="Index" class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Customers" ? "active" : "")">
+                    <span class="material-symbols-outlined">group</span> Khách hàng
+                </a>
+                <a asp-area="Manager" asp-controller="Coupons" asp-action="Index" class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Coupons" ? "active" : "")">
+                    <span class="material-symbols-outlined">sell</span> Mã giảm giá
+                </a>
+                <a asp-area="Manager" asp-controller="Reviews" asp-action="Index" class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Reviews" ? "active" : "")">
+                    <span class="material-symbols-outlined">rate_review</span> Đánh giá
+                </a>
+            </nav>
+
+            <div style="margin-top: auto; padding: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05);">
+                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit" class="ops-nav-logout" style="background:transparent; border:none; color:rgba(255,255,255,0.5); display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-size:0.85rem; font-weight:600; padding:0.5rem;">
+                        <span class="material-symbols-outlined">logout</span> Đăng xuất
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <div class="ops-main">
+            <header class="ops-topbar">
+                <div>
+                    <p class="eyebrow">Không gian Quản lý</p>
+                    <strong>@ViewData["Title"]</strong>
+                </div>
+                <div class="ops-actions">
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a class="button" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                            <span class="material-symbols-outlined">admin_panel_settings</span> Bảng điều khiển Admin
+                        </a>
+                    }
+                    <a class="button" asp-area="" asp-controller="Product" asp-action="Index">
+                        <span class="material-symbols-outlined">visibility</span> Xem cửa hàng
+                    </a>
+                </div>
+            </header>
+
+            <main class="ops-content">
+                @if (TempData["SuccessMessage"] is string success)
+                {
+                    <div class="alert success">
+                        <span class="material-symbols-outlined" style="font-size:18px; vertical-align:middle">check_circle</span> @success
+                    </div>
+                }
+                @if (TempData["ErrorMessage"] is string error)
+                {
+                    <div class="alert error">
+                        <span class="material-symbols-outlined" style="font-size:18px; vertical-align:middle">error</span> @error
+                    </div>
+                }
+
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,26 @@
+@model ForgotPasswordViewModel
+@{
+    Layout = "~/Views/Shared/_AccountLayout.cshtml";
+    ViewData["Title"] = "Resend verification";
+}
+
+<div class="acct-header">
+    <h1>Verify <em>Email</em></h1>
+    <p>Enter your email address and we'll send a new verification link if your account still needs it.</p>
+</div>
+
+<form asp-action="ResendVerification" method="post" class="acct-form">
+    <div asp-validation-summary="ModelOnly" class="acct-validation-summary"></div>
+
+    <div class="acct-field">
+        <label class="acct-field-label" asp-for="Email">Email</label>
+        <input asp-for="Email" autocomplete="email" placeholder="you@example.com" />
+        <span asp-validation-for="Email"></span>
+    </div>
+
+    <button class="acct-submit" type="submit">Send verification link</button>
+</form>
+
+<div class="acct-footer-links">
+    <a asp-action="Login">Back to login</a>
+</div>

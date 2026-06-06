@@ -1,0 +1,78 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+    var searchTerm = ViewData["SearchTerm"] as string;
+}
+
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Khu vực Quản trị</p>
+        <h1>Sản phẩm</h1>
+        <p>@Model.Count sản phẩm</p>
+    </div>
+    <form asp-area="Admin" asp-action="Index" method="get" class="filter-bar">
+        <input name="searchTerm" value="@searchTerm" placeholder="Tìm kiếm sản phẩm" />
+        <button class="button" type="submit">Tìm kiếm</button>
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="button primary" asp-area="Admin" asp-action="Create">Thêm mới</a>
+            <a class="button" asp-area="Admin" asp-controller="Categories" asp-action="Index">Danh mục</a>
+        }
+    </form>
+</section>
+
+<section class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Tên sản phẩm</th>
+                <th>Danh mục</th>
+                <th>Giá</th>
+                <th>Trạng thái</th>
+                <th>Tồn kho</th>
+                <th>Dữ liệu kích cỡ</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                var fitReadiness = FitReadinessEvaluator.EvaluateProduct(product);
+                <tr>
+                    <td>@product.Name</td>
+                    <td>@product.Category.CategoryName</td>
+                    <td>@product.Price.ToString("N0") VND</td>
+                    <td>@product.Status</td>
+                    <td>@product.Variants.Sum(v => v.StockQuantity)</td>
+                    <td>
+                        @if (fitReadiness.IsReady)
+                        {
+                            <span class="status-pill completed" title="@fitReadiness.Summary">Sẵn sàng</span>
+                            @if (fitReadiness.Warnings.Any())
+                            {
+                                <small class="muted" title="@string.Join("; ", fitReadiness.Warnings)">Cảnh báo</small>
+                            }
+                        }
+                        else
+                        {
+                            <span class="status-pill pending" title="@fitReadiness.Summary">Còn thiếu</span>
+                        }
+                    </td>
+                    <td class="actions">
+                        <a asp-area="" asp-controller="Product" asp-action="Details" asp-route-id="@product.ProductId" target="_blank">Xem trên cửa hàng</a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-area="Admin" asp-action="Edit" asp-route-id="@product.ProductId">Sửa</a>
+                            <a asp-area="Admin" asp-controller="Variants" asp-action="Index" asp-route-productId="@product.ProductId">Phân loại</a>
+                            <a asp-area="Admin" asp-controller="ProductFit" asp-action="Edit" asp-route-productId="@product.ProductId">Dữ liệu kích cỡ</a>
+                            <form asp-area="Admin" asp-action="Delete" method="post" class="inline-form">
+                                <input type="hidden" name="id" value="@product.ProductId" />
+                                <button class="button small danger" type="submit">Xóa</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

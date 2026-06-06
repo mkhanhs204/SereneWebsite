@@ -1,0 +1,62 @@
+@model List<User>
+@{
+    ViewData["Title"] = "Người dùng";
+    var role = ViewData["Role"] as UserRole?;
+}
+
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Khu vực Quản trị</p>
+        <h1>Người dùng</h1>
+        <p>@Model.Count tài khoản</p>
+    </div>
+    <form asp-area="Admin" asp-action="Index" method="get" class="filter-bar">
+        <select name="role" asp-items="EnumDisplayHelper.GetSelectList<UserRole>()">
+            <option value="">Tất cả vai trò</option>
+        </select>
+        <button class="button" type="submit">Lọc</button>
+        <a class="button primary" asp-area="Admin" asp-action="Create" asp-route-role="@UserRole.Staff">Thêm nhân viên</a>
+    </form>
+</section>
+
+<section class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>Số ĐT</th>
+                <th>Vai trò</th>
+                <th>Trạng thái</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.FullName</td>
+                    <td>@user.Email</td>
+                    <td>@(user.Phone ?? "-")</td>
+                    <td>@user.Role</td>
+                    <td>@(user.IsActive ? "Hoạt động" : "Đã khóa")</td>
+                    <td class="actions">
+                        <a asp-area="Admin" asp-action="Edit" asp-route-id="@user.UserId">Sửa</a>
+                        <a asp-area="Admin" asp-action="ResetPassword" asp-route-id="@user.UserId">Đặt lại mật khẩu</a>
+                        <form asp-area="Admin" asp-action="ToggleActive" method="post" class="inline-form">
+                            <input type="hidden" name="id" value="@user.UserId" />
+                            <button class="button small" type="submit">@(user.IsActive ? "Khóa" : "Mở khóa")</button>
+                        </form>
+                        @if (user.Role == UserRole.Staff)
+                        {
+                            <form asp-area="Admin" asp-action="RevokeStaff" method="post" class="inline-form">
+                                <input type="hidden" name="id" value="@user.UserId" />
+                                <button class="button small danger" type="submit">Hủy quyền nhân viên</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

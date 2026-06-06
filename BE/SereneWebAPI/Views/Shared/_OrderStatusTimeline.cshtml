@@ -1,0 +1,41 @@
+@model IEnumerable<OrderStatusHistory>
+
+@{
+    var histories = Model.OrderByDescending(h => h.CreatedAt).ToList();
+}
+
+<section class="timeline-panel">
+    <h2>Tiến trình trạng thái</h2>
+    @if (!histories.Any())
+    {
+        <p class="commerce-subtitle">Không có lịch sử trạng thái nào được ghi nhận.</p>
+    }
+    else
+    {
+        <div class="timeline-list">
+            @foreach (var item in histories)
+            {
+                <div class="timeline-item">
+                    <strong>
+                        @if (item.OldStatus.HasValue)
+                        {
+                            @($"{item.OldStatus.Value.ToVietnameseLabel()} sang {item.NewStatus.ToVietnameseLabel()}")
+                        }
+                        else
+                        {
+                            @item.NewStatus.ToVietnameseLabel()
+                        }
+                    </strong>
+                    <div class="timeline-meta">
+                        <span>@item.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</span>
+                        <span>@(item.ChangedByUser?.FullName ?? "Hệ thống")</span>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(item.Note))
+                    {
+                        <p class="timeline-note">@item.Note</p>
+                    }
+                </div>
+            }
+        </div>
+    }
+</section>

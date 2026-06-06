@@ -1,0 +1,132 @@
+.fabric-feel-card {
+    background: #fff;
+    border: 1px solid rgba(28, 44, 42, .1);
+    border-radius: 8px;
+    box-shadow: 0 18px 44px rgba(31, 42, 41, .08);
+    display: grid;
+    gap: 1rem;
+    padding: 1.2rem;
+}
+
+.fabric-feel-head {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.fabric-feel-head h3 {
+    color: #1d2c2b;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.65rem;
+    line-height: 1.05;
+    margin: 0;
+}
+
+.fabric-feel-head .material-symbols-outlined {
+    align-items: center;
+    background: rgba(189, 132, 65, .1);
+    border-radius: 8px;
+    color: #bd8441;
+    display: inline-flex;
+    height: 42px;
+    justify-content: center;
+    width: 42px;
+}
+
+.fabric-feel-kicker {
+    color: #bd8441;
+    font-size: .72rem;
+    font-weight: 850;
+    letter-spacing: .12em;
+    margin: 0 0 .25rem;
+    text-transform: uppercase;
+}
+
+.fabric-score-grid {
+    display: grid;
+    gap: .7rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fabric-score-item {
+    background: #fbfaf7;
+    border: 1px solid rgba(28, 44, 42, .08);
+    border-radius: 8px;
+    display: grid;
+    gap: .4rem;
+    padding: .8rem;
+}
+
+.fabric-score-item span {
+    color: #687672;
+    font-size: .76rem;
+    font-weight: 800;
+}
+
+.fabric-score-item strong {
+    color: #1d2c2b;
+    font-size: 1.05rem;
+}
+
+.fabric-meter {
+    background: rgba(28, 44, 42, .08);
+    border-radius: 999px;
+    height: 6px;
+    overflow: hidden;
+}
+
+.fabric-meter i {
+    background: #bd8441;
+    border-radius: inherit;
+    display: block;
+    height: 100%;
+}
+
+.fabric-traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.fabric-traits span {
+    background: rgba(26, 141, 224, .07);
+    border-radius: 999px;
+    color: #1a8de0;
+    font-size: .76rem;
+    font-weight: 850;
+    padding: .4rem .7rem;
+}
+
+.fabric-best-for {
+    background: #fff9ed;
+    border: 1px solid rgba(189, 132, 65, .16);
+    border-radius: 8px;
+    padding: .85rem;
+}
+
+.fabric-best-for span {
+    color: #9b6424;
+    display: block;
+    font-size: .72rem;
+    font-weight: 850;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.fabric-best-for p,
+.fabric-note {
+    color: #687672;
+    line-height: 1.55;
+    margin: .25rem 0 0;
+}
+
+.fabric-note {
+    font-size: .88rem;
+}
+
+@media (max-width: 620px) {
+    .fabric-score-grid {
+        grid-template-columns: 1fr;
+    }
+}

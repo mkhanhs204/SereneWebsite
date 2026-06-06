@@ -1,0 +1,73 @@
+@model PagedResult<Order>
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+    var searchTerm = ViewData["SearchTerm"] as string;
+    var status = ViewData["Status"] as OrderStatus?;
+    var dateFrom = ViewData["DateFrom"] as string;
+    var dateTo = ViewData["DateTo"] as string;
+}
+
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Khu vực Quản trị</p>
+        <h1>Đơn hàng</h1>
+        <p>@Model.TotalCount đơn hàng</p>
+    </div>
+    <form asp-area="Admin" asp-action="Index" method="get" class="filter-bar">
+        <input name="searchTerm" value="@searchTerm" placeholder="Mã ĐH, khách hàng, số ĐT" />
+        <input name="dateFrom" type="date" value="@dateFrom" />
+        <input name="dateTo" type="date" value="@dateTo" />
+        <select name="status">
+            <option value="">Tất cả trạng thái</option>
+            @foreach (var item in Enum.GetValues<OrderStatus>())
+            {
+                <option value="@item" selected="@(status == item)">@item.ToVietnameseLabel()</option>
+            }
+        </select>
+        <button class="button" type="submit">Lọc</button>
+        <a class="button" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Bảng điều khiển</a>
+    </form>
+</section>
+
+<section class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Đơn hàng</th>
+                <th>Khách hàng</th>
+                <th>Ngày đặt</th>
+                <th>Trạng thái</th>
+                <th>Tổng cộng</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model.Items)
+            {
+                <tr>
+                    <td>#@order.OrderId</td>
+                    <td>@order.User.FullName</td>
+                    <td>@order.OrderDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@order.Status.ToVietnameseLabel()</td>
+                    <td>@order.TotalPrice.ToString("N0") VND</td>
+                    <td><a asp-area="Admin" asp-action="Details" asp-route-id="@order.OrderId">Chi tiết</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>
+
+@if (Model.TotalPages > 1)
+{
+    <section class="pagination">
+        @if (Model.HasPreviousPage)
+        {
+            <a class="button" asp-area="Admin" asp-action="Index" asp-route-searchTerm="@searchTerm" asp-route-status="@status" asp-route-dateFrom="@dateFrom" asp-route-dateTo="@dateTo" asp-route-page="@(Model.PageNumber - 1)">Trang trước</a>
+        }
+        <span>Trang @Model.PageNumber / @Model.TotalPages</span>
+        @if (Model.HasNextPage)
+        {
+            <a class="button" asp-area="Admin" asp-action="Index" asp-route-searchTerm="@searchTerm" asp-route-status="@status" asp-route-dateFrom="@dateFrom" asp-route-dateTo="@dateTo" asp-route-page="@(Model.PageNumber + 1)">Trang sau</a>
+        }
+    </section>
+}

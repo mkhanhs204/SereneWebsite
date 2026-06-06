@@ -1,0 +1,64 @@
+@model AdminCouponFormViewModel
+
+<form method="post" class="form-stack">
+    <input asp-for="CouponId" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <label>
+        Mã giảm giá
+        <input asp-for="Code" />
+        <span asp-validation-for="Code"></span>
+    </label>
+    <label>
+        Mô tả
+        <input asp-for="Description" />
+    </label>
+    <div class="grid two">
+        <label>
+            Loại
+            <select asp-for="Type" asp-items="EnumDisplayHelper.GetSelectList<CouponType>()"></select>
+        </label>
+        <label>
+            Giá trị giảm
+            <input asp-for="DiscountValue" type="number" step="1000" />
+        </label>
+    </div>
+    <div class="grid two">
+        <label>
+            Số tiền giảm tối đa
+            <input asp-for="MaxDiscountAmount" type="number" step="1000" />
+        </label>
+        <label>
+            Giá trị đơn hàng tối thiểu
+            <input asp-for="MinOrderValue" type="number" step="1000" />
+        </label>
+    </div>
+    <div class="grid two">
+        <label>
+            Số lượng sử dụng tối đa
+            <input asp-for="MaxUsageCount" type="number" min="0" />
+        </label>
+        <label>
+            Số lần dùng tối đa mỗi người
+            <input asp-for="MaxUsagePerUser" type="number" min="1" />
+        </label>
+    </div>
+    <div class="grid two">
+        <label>
+            Ngày bắt đầu
+            <input asp-for="StartDate" type="datetime-local" />
+        </label>
+        <label>
+            Ngày kết thúc
+            <input asp-for="EndDate" type="datetime-local" />
+            <span asp-validation-for="EndDate"></span>
+        </label>
+    </div>
+    <label class="check">
+        <input asp-for="IsActive" />
+        Hoạt động
+    </label>
+    <div class="filter-bar">
+        <button class="button primary" type="submit">Lưu</button>
+        <a class="button" asp-area="Admin" asp-action="Index">Hủy</a>
+    </div>
+</form>

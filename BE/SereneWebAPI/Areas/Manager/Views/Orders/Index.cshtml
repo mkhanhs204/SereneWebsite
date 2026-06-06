@@ -1,0 +1,106 @@
+@model PagedResult<Order>
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+    var searchTerm = ViewData["SearchTerm"] as string;
+    var status = ViewData["Status"] as OrderStatus?;
+    var dateFrom = ViewData["DateFrom"] as string;
+    var dateTo = ViewData["DateTo"] as string;
+}
+
+<div class="dashboard-card" style="margin-bottom:2rem;">
+    <form asp-area="Manager" asp-action="Index" method="get" style="display:grid; grid-template-columns: 1fr auto auto auto auto; gap:1rem; align-items:end;">
+        <div style="display:flex; flex-direction:column; gap:0.4rem;">
+            <label style="font-size:0.7rem; font-weight:700; text-transform:uppercase; color:var(--mngr-muted);">Tìm kiếm</label>
+            <input name="searchTerm" value="@searchTerm" placeholder="Mã đơn, Khách hàng..." 
+                   style="padding:0.75rem 1rem; border-radius:var(--radius-sm); border:1px solid var(--mngr-border); outline:none; font-family:inherit;" />
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.4rem;">
+            <label style="font-size:0.7rem; font-weight:700; text-transform:uppercase; color:var(--mngr-muted);">Từ ngày</label>
+            <input name="dateFrom" type="date" value="@dateFrom" style="padding:0.75rem; border-radius:var(--radius-sm); border:1px solid var(--mngr-border); font-family:inherit;" />
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.4rem;">
+            <label style="font-size:0.7rem; font-weight:700; text-transform:uppercase; color:var(--mngr-muted);">Đến ngày</label>
+            <input name="dateTo" type="date" value="@dateTo" style="padding:0.75rem; border-radius:var(--radius-sm); border:1px solid var(--mngr-border); font-family:inherit;" />
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.4rem;">
+            <label style="font-size:0.7rem; font-weight:700; text-transform:uppercase; color:var(--mngr-muted);">Trạng thái</label>
+            <select name="status" style="padding:0.75rem; border-radius:var(--radius-sm); border:1px solid var(--mngr-border); background:white; font-family:inherit;">
+                <option value="">Tất cả trạng thái</option>
+                @foreach (var item in Enum.GetValues<OrderStatus>())
+                {
+                    <option value="@item" selected="@(status == item)">@item.ToVietnameseLabel()</option>
+                }
+            </select>
+        </div>
+        <button class="button" type="submit" style="background:var(--mngr-navy); color:white; border:none; height:45px; padding:0 1.5rem;">
+            <span class="material-symbols-outlined">filter_list</span>
+        </button>
+    </form>
+</div>
+
+<div class="data-table-wrap">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Mã đơn</th>
+                <th>Khách hàng</th>
+                <th>Thông tin người nhận</th>
+                <th>Ngày đặt</th>
+                <th>Trạng thái</th>
+                <th>Tổng giá trị</th>
+                <th style="text-align:right">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model.Items)
+            {
+                <tr>
+                    <td><strong style="color:var(--mngr-navy)">#@order.OrderId</strong></td>
+                    <td>
+                        <div style="font-weight:600">@order.User.FullName</div>
+                        <div style="font-size:0.75rem; color:var(--mngr-muted)">@order.User.Email</div>
+                    </td>
+                    <td>
+                        <div style="font-size:0.9rem">@order.ReceiverName</div>
+                        <div style="font-size:0.75rem; color:var(--mngr-muted)">@order.ReceiverPhone</div>
+                    </td>
+                    <td style="font-size:0.85rem">@order.OrderDate.ToLocalTime().ToString("MMM dd, yyyy HH:mm")</td>
+                    <td>
+                        <span class="status-pill @order.Status.ToString().ToLowerInvariant()">
+                            @order.Status.ToVietnameseLabel()
+                        </span>
+                    </td>
+                    <td><strong style="color:var(--mngr-navy)">@order.TotalPrice.ToString("N0")</strong> <small>VND</small></td>
+                    <td style="text-align:right">
+                        <a asp-area="Manager" asp-action="Details" asp-route-id="@order.OrderId" class="button small" style="display:inline-flex; border-color:var(--mngr-blue); color:var(--mngr-blue); font-size:0.75rem;">
+                            Xử lý đơn
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (Model.TotalPages > 1)
+{
+    <div class="pagination-container" style="margin-top:2rem;">
+        @if (Model.HasPreviousPage)
+        {
+            <a class="pagination-btn" asp-area="Manager" asp-action="Index" asp-route-searchTerm="@searchTerm" asp-route-status="@status" asp-route-dateFrom="@dateFrom" asp-route-dateTo="@dateTo" asp-route-page="@(Model.PageNumber - 1)">
+                <span class="material-symbols-outlined">chevron_left</span>
+            </a>
+        }
+        
+        <div style="display:flex; align-items:center; padding:0 1rem; font-size:0.85rem; color:var(--mngr-muted); font-weight:600;">
+            Trang @Model.PageNumber / @Model.TotalPages
+        </div>
+
+        @if (Model.HasNextPage)
+        {
+            <a class="pagination-btn" asp-area="Manager" asp-area="Manager" asp-action="Index" asp-route-searchTerm="@searchTerm" asp-route-status="@status" asp-route-dateFrom="@dateFrom" asp-route-dateTo="@dateTo" asp-route-page="@(Model.PageNumber + 1)">
+                <span class="material-symbols-outlined">chevron_right</span>
+            </a>
+        }
+    </div>
+}

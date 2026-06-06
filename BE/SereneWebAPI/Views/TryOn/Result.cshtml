@@ -1,0 +1,93 @@
+@model TryOnResult
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "Try-On Result";
+    ViewData["ActiveMenu"] = "Shop";
+    var fitRecommendation = Model.FitRecommendationResults.OrderByDescending(r => r.CreatedAt).FirstOrDefault();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/tryon.css" asp-append-version="true" />
+}
+
+<section class="tryon-page">
+    <div class="tryon-shell">
+        <header class="tryon-hero">
+            <div>
+                <p class="tryon-kicker">AI studio</p>
+                <h1 class="tryon-title">Try-On Result</h1>
+                <p class="tryon-subtitle">@Model.Product.Name</p>
+            </div>
+            <span id="tryon-status" class="tryon-status @Model.Status.ToString().ToLowerInvariant()">@Model.Status</span>
+        </header>
+
+        <div class="tryon-result-grid">
+            <section class="tryon-result-panel">
+                @if (Model.Status == TryOnStatus.Completed && !string.IsNullOrWhiteSpace(Model.ResultImageUrl))
+                {
+                    <img id="tryon-result-image" class="tryon-preview" src="@Model.ResultImageUrl" alt="Virtual try-on result" />
+                }
+                else if (Model.Status == TryOnStatus.Failed)
+                {
+                    <p class="tryon-muted">@(Model.ErrorMessage ?? "The try-on could not be completed.")</p>
+                }
+                else
+                {
+                    <div class="tryon-loader" aria-label="Processing"></div>
+                    <p class="tryon-muted">TryOnCloud is processing your image. This page will update automatically.</p>
+                }
+            </section>
+
+            <aside class="tryon-upload">
+                <div>
+                    <p class="tryon-kicker">Product</p>
+                    <h2 style="margin:.25rem 0">@Model.Product.Name</h2>
+                    <p class="tryon-muted">@Model.Product.Price.ToString("N0") VND</p>
+                </div>
+                @if (fitRecommendation != null)
+                {
+                    <div style="padding:1rem; border-radius:14px; background:rgba(26,141,224,0.06); border:1px solid rgba(26,141,224,0.12);">
+                        <p class="tryon-kicker" style="margin-bottom:.35rem;">Fit Recommendation</p>
+                        <h3 style="margin:0; color:#1a8de0;">Size @fitRecommendation.RecommendedSize</h3>
+                        <p class="tryon-muted" style="margin:.35rem 0 0;">Comfort @fitRecommendation.ComfortScore% · Confidence @fitRecommendation.ConfidenceScore%</p>
+                    </div>
+                }
+                <a class="tryon-button primary" asp-controller="Product" asp-action="Details" asp-route-id="@Model.ProductId">View product</a>
+                <a class="tryon-button" asp-action="Index">Back to AI studio</a>
+            </aside>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @if (Model.Status == TryOnStatus.Processing)
+    {
+        <script>
+            const statusUrl = '@Url.Action("Status", "TryOn", new { id = Model.TryOnResultId })';
+            const statusLabel = document.getElementById('tryon-status');
+
+            async function pollTryOn() {
+                const response = await fetch(statusUrl, { headers: { 'Accept': 'application/json' } });
+                const data = await response.json();
+
+                if (!data.success) {
+                    statusLabel.textContent = 'Failed';
+                    statusLabel.className = 'tryon-status failed';
+                    return;
+                }
+
+                statusLabel.textContent = data.status;
+                statusLabel.className = `tryon-status ${data.status.toLowerCase()}`;
+
+                if (data.status === 'Completed' || data.status === 'Failed') {
+                    window.location.href = data.redirectUrl;
+                    return;
+                }
+
+                window.setTimeout(pollTryOn, 3000);
+            }
+
+            window.setTimeout(pollTryOn, 3000);
+        </script>
+    }
+}

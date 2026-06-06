@@ -1,0 +1,224 @@
+@using BusinessObjects.Enums
+@model ProfileViewModel
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "Tài khoản của tôi";
+    ViewData["ActiveMenu"] = "Account";
+    var user = Model.User;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/commerce.css" asp-append-version="true" />
+}
+
+<section class="commerce-page">
+    <div class="commerce-shell">
+        <header class="commerce-header anim-reveal">
+            <div>
+                <p class="commerce-kicker">Cài đặt thành viên</p>
+                <h1 class="commerce-title">Xin chào, <em>@user.FullName.Split(' ').First()</em></h1>
+                <p class="commerce-subtitle">Quản lý thông tin cá nhân và đơn hàng của bạn.</p>
+            </div>
+            <form asp-controller="Account" asp-action="Logout" method="post" style="margin-top:auto">
+                <button type="submit" class="commerce-button danger small" style="width:auto">
+                    <span class="material-symbols-outlined">logout</span> Đăng xuất
+                </button>
+            </form>
+        </header>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="commerce-alert success">@TempData["SuccessMessage"]</div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="commerce-alert danger">@TempData["ErrorMessage"]</div>
+        }
+
+        <div class="commerce-grid">
+            <div style="display:flex; flex-direction:column; gap:2rem;">
+                <section class="commerce-table-card anim-reveal" style="padding:2.5rem;">
+                    <div style="display:flex; align-items:center; gap:2rem; margin-bottom:3rem; border-bottom:1px solid rgba(26,42,58,0.05); padding-bottom:2rem;">
+                        <div style="width:100px; height:100px; border-radius:50%; background:var(--clr-cream); display:flex; align-items:center; justify-content:center; color:var(--clr-pink); border:2px solid var(--clr-pink);">
+                            <span class="material-symbols-outlined" style="font-size:3rem">person</span>
+                        </div>
+                        <div>
+                            <h2 style="font-family:'Cormorant Garamond',serif; font-size:2.2rem; color:var(--clr-navy);">@user.FullName</h2>
+                            <div style="display:flex; gap:0.5rem; align-items:center; margin-top:0.5rem;">
+                                <span class="status-pill @(user.IsActive ? "completed" : "cancelled")" style="font-size:0.6rem">
+                                    @(user.IsActive ? "Tài khoản đã xác thực" : "Tài khoản bị khóa")
+                                </span>
+                                <span style="font-size:0.75rem; color:var(--clr-muted); font-weight:600; text-transform:uppercase; letter-spacing:0.05em">@user.Role</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem;">
+                        <div class="review-form-group">
+                            <label style="font-size:0.7rem; color:var(--clr-pink); text-transform:uppercase; letter-spacing:0.1em; font-weight:700;">Địa chỉ Email</label>
+                            <p style="font-size:1.1rem; color:var(--clr-navy); font-weight:500; margin-top:0.25rem;">@user.Email</p>
+                        </div>
+                        <div class="review-form-group">
+                            <label style="font-size:0.7rem; color:var(--clr-pink); text-transform:uppercase; letter-spacing:0.1em; font-weight:700;">Số điện thoại</label>
+                            <p style="font-size:1.1rem; color:var(--clr-navy); font-weight:500; margin-top:0.25rem;">@(user.Phone ?? "Chưa cung cấp")</p>
+                        </div>
+                        <div class="review-form-group">
+                            <label style="font-size:0.7rem; color:var(--clr-pink); text-transform:uppercase; letter-spacing:0.1em; font-weight:700;">Địa chỉ giao hàng mặc định</label>
+                            <p style="font-size:0.95rem; color:var(--clr-muted); line-height:1.5; margin-top:0.25rem;">
+                                @{
+                                    var defaultAddr = user.Addresses.FirstOrDefault(a => a.IsDefault) ?? user.Addresses.FirstOrDefault();
+                                    if (defaultAddr != null)
+                                    {
+                                        @($"{defaultAddr.DetailAddress}, {defaultAddr.Ward}, {defaultAddr.District}, {defaultAddr.Province}")
+                                    }
+                                    else
+                                    {
+                                        @("Chưa lưu địa chỉ nào")
+                                    }
+                                }
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:3rem; padding-top:2rem; border-top:1px solid rgba(26,42,58,0.05);">
+                        <a href="#" class="commerce-button" style="width:auto; border:none; padding:0; color:var(--clr-pink); text-transform:none; font-weight:600;">
+                            Chỉnh sửa thông tin cá nhân →
+                        </a>
+                    </div>
+                </section>
+
+                <section class="commerce-table-card anim-reveal" style="padding:2.5rem; background: linear-gradient(135deg, #ffffff 0%, #fefcf9 100%); position: relative; overflow: hidden; border: 1px solid rgba(26,42,58,0.04);">
+                    <div style="position:absolute; top:-50px; right:-50px; width:150px; height:150px; border-radius:50%; background:rgba(26,141,224,0.03); pointer-events:none;"></div>
+                    
+                    <div style="display:flex; justify-content:space-between; gap:1.5rem; align-items:flex-start; margin-bottom:2rem; position:relative; z-index:1;">
+                        <div>
+                            <p class="commerce-kicker">Hồ sơ số đo thông minh</p>
+                            <h2 style="font-family:'Cormorant Garamond',serif; font-size:2rem; color:var(--clr-navy); margin:0;">Hồ sơ kích cỡ AI</h2>
+                            <p style="font-size:0.95rem; color:var(--clr-muted); line-height:1.6; margin-top:0.5rem;">
+                                Số đo cơ thể và sở thích cá nhân, giúp gợi ý size chính xác nhất.
+                            </p>
+                        </div>
+                        <span class="material-symbols-outlined" style="color:var(--clr-pink); font-size:2.2rem; background:rgba(26,141,224,0.08); padding:0.75rem; border-radius:50%;">straighten</span>
+                    </div>
+
+                @{
+                    var hasMeasurements = Model.BodyMeasurement.Height.HasValue || Model.BodyMeasurement.Weight.HasValue || Model.BodyMeasurement.Chest.HasValue || Model.BodyMeasurement.Waist.HasValue || Model.BodyMeasurement.Hip.HasValue;
+                }
+
+                @if (hasMeasurements)
+                {
+                    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-bottom:2rem; position:relative; z-index:1;">
+                        @if (Model.BodyMeasurement.Height.HasValue)
+                        {
+                            <div style="background:rgba(26,42,58,0.02); padding:1rem; border-radius:12px; border:1px solid rgba(26,42,58,0.04);">
+                                <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--clr-muted); font-weight:600; display:block; margin-bottom:0.25rem;">Chiều cao</span>
+                                <span style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; color:var(--clr-navy); font-weight:700;">@Model.BodyMeasurement.Height <small style="font-size:0.8rem; font-weight:500;">cm</small></span>
+                            </div>
+                        }
+                        @if (Model.BodyMeasurement.Weight.HasValue)
+                        {
+                            <div style="background:rgba(26,42,58,0.02); padding:1rem; border-radius:12px; border:1px solid rgba(26,42,58,0.04);">
+                                <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--clr-muted); font-weight:600; display:block; margin-bottom:0.25rem;">Cân nặng</span>
+                                <span style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; color:var(--clr-navy); font-weight:700;">@Model.BodyMeasurement.Weight <small style="font-size:0.8rem; font-weight:500;">kg</small></span>
+                            </div>
+                        }
+                        @if (Model.BodyMeasurement.Gender.HasValue)
+                        {
+                            <div style="background:rgba(26,42,58,0.02); padding:1rem; border-radius:12px; border:1px solid rgba(26,42,58,0.04);">
+                                <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--clr-muted); font-weight:600; display:block; margin-bottom:0.25rem;">Giới tính</span>
+                                <span style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:var(--clr-navy); font-weight:700;">@Model.BodyMeasurement.Gender.Value.ToVietnameseLabel()</span>
+                            </div>
+                        }
+                        @if (Model.BodyMeasurement.Chest.HasValue)
+                        {
+                            <div style="background:rgba(26,42,58,0.02); padding:1rem; border-radius:12px; border:1px solid rgba(26,42,58,0.04);">
+                                <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--clr-muted); font-weight:600; display:block; margin-bottom:0.25rem;">Vòng ngực</span>
+                                <span style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; color:var(--clr-navy); font-weight:700;">@Model.BodyMeasurement.Chest <small style="font-size:0.8rem; font-weight:500;">cm</small></span>
+                            </div>
+                        }
+                        @if (Model.BodyMeasurement.Waist.HasValue)
+                        {
+                            <div style="background:rgba(26,42,58,0.02); padding:1rem; border-radius:12px; border:1px solid rgba(26,42,58,0.04);">
+                                <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--clr-muted); font-weight:600; display:block; margin-bottom:0.25rem;">Vòng eo</span>
+                                <span style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; color:var(--clr-navy); font-weight:700;">@Model.BodyMeasurement.Waist <small style="font-size:0.8rem; font-weight:500;">cm</small></span>
+                            </div>
+                        }
+                        @if (Model.BodyMeasurement.Hip.HasValue)
+                        {
+                            <div style="background:rgba(26,42,58,0.02); padding:1rem; border-radius:12px; border:1px solid rgba(26,42,58,0.04);">
+                                <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--clr-muted); font-weight:600; display:block; margin-bottom:0.25rem;">Vòng hông</span>
+                                <span style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; color:var(--clr-navy); font-weight:700;">@Model.BodyMeasurement.Hip <small style="font-size:0.8rem; font-weight:500;">cm</small></span>
+                            </div>
+                        }
+                    </div>
+
+                    <div style="border-top:1px solid rgba(26,42,58,0.05); padding-top:1.5rem; margin-bottom:2rem;">
+                        <h4 style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:var(--clr-navy); margin-bottom:1rem;">Kiểu dáng & Sở thích</h4>
+                        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                            <span style="background:rgba(26,141,224,0.05); color:var(--clr-pink); font-size:0.8rem; font-weight:600; padding:0.4rem 0.8rem; border-radius:30px;">Form: @Model.BodyMeasurement.PreferredFit.ToVietnameseLabel()</span>
+                            @if (Model.BodyMeasurement.LikesOversize)
+                            {
+                                <span style="background:rgba(26,141,224,0.05); color:var(--clr-pink); font-size:0.8rem; font-weight:600; padding:0.4rem 0.8rem; border-radius:30px;">Thích mặc form rộng (Oversize)</span>
+                            }
+                            @if (Model.BodyMeasurement.SensitiveSkin)
+                            {
+                                <span style="background:rgba(26,141,224,0.05); color:var(--clr-pink); font-size:0.8rem; font-weight:600; padding:0.4rem 0.8rem; border-radius:30px;">Da nhạy cảm</span>
+                            }
+                            @if (Model.BodyMeasurement.AvoidTightChest)
+                            {
+                                <span style="background:rgba(26,141,224,0.05); color:var(--clr-pink); font-size:0.8rem; font-weight:600; padding:0.4rem 0.8rem; border-radius:30px;">Tránh chật ngực</span>
+                            }
+                            @if (Model.BodyMeasurement.AvoidTightWaist)
+                            {
+                                <span style="background:rgba(26,141,224,0.05); color:var(--clr-pink); font-size:0.8rem; font-weight:600; padding:0.4rem 0.8rem; border-radius:30px;">Tránh chật eo</span>
+                            }
+                            @if (Model.BodyMeasurement.AvoidTightHip)
+                            {
+                                <span style="background:rgba(26,141,224,0.05); color:var(--clr-pink); font-size:0.8rem; font-weight:600; padding:0.4rem 0.8rem; border-radius:30px;">Tránh chật hông</span>
+                            }
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div style="text-align:center; padding:3rem 1.5rem; background:rgba(26,141,224,0.02); border-radius:16px; border:1.5px dashed rgba(26,141,224,0.15); margin-bottom:2rem; position:relative; z-index:1;">
+                        <span class="material-symbols-outlined" style="font-size:3rem; color:var(--clr-pink); opacity:0.6; display:block; margin-bottom:1rem;">straighten</span>
+                        <h4 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:var(--clr-navy); margin:0;">Chưa có thông số đo</h4>
+                        <p style="font-size:0.9rem; color:var(--clr-muted); line-height:1.5; margin:0.5rem auto 1.5rem; max-width:320px;">
+                            Hoàn thành hồ sơ Số đo để nhận tư vấn chính xác từ Cố vấn Kích cỡ AI.
+                        </p>
+                    </div>
+                }
+
+                    <div style="position:relative; z-index:1;">
+                        <a asp-controller="Account" asp-action="BodyMeasurements" class="commerce-button primary" style="width:auto; display:inline-flex;">
+                            <span class="material-symbols-outlined">edit</span> Cập nhật Hồ sơ số đo
+                        </a>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="commerce-summary anim-reveal">
+                <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; margin-bottom:1.5rem;">Lối tắt</h3>
+                <a class="commerce-button primary" asp-controller="Order" asp-action="MyOrders" style="margin-bottom:1rem;">
+                    <span class="material-symbols-outlined">receipt_long</span> Lịch sử Đơn hàng
+                </a>
+                <a class="commerce-button" asp-controller="Cart" asp-action="Index" style="margin-bottom:1rem;">
+                    <span class="material-symbols-outlined">shopping_bag</span> Xem Giỏ hàng
+                </a>
+                <a class="commerce-button" asp-controller="Account" asp-action="BodyMeasurements" style="margin-bottom:1rem;">
+                    <span class="material-symbols-outlined">straighten</span> Số đo Cơ thể
+                </a>
+                <a class="commerce-button" asp-controller="FittingRoom" asp-action="Index">
+                    <span class="material-symbols-outlined">auto_awesome</span> Phòng thử đồ
+                </a>
+                
+                <div style="margin-top:2rem; border-top:1px solid rgba(26,42,58,0.1); padding-top:2rem;">
+                    <h4 style="font-size:0.8rem; color:var(--clr-navy); margin-bottom:1rem;">Bạn cần hỗ trợ?</h4>
+                    <p style="font-size:0.85rem; color:var(--clr-muted); line-height:1.6;">Đội ngũ hỗ trợ luôn sẵn sàng từ Thứ 2 - Thứ 6, 9h - 18h để giải đáp mọi thắc mắc của bạn.</p>
+                    <a href="#" style="display:block; margin-top:1rem; color:var(--clr-navy); font-weight:600; text-decoration:none; font-size:0.9rem;">Liên hệ Hỗ trợ</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>

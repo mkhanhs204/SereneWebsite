@@ -1,0 +1,118 @@
+@model ProductIndexViewModel
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "Shop Collections";
+    ViewData["ActiveMenu"] = "Shop";
+    var paged = Model.PagedProducts;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/product.css" asp-append-version="true" />
+}
+
+<div class="product-page-header anim-reveal">
+    <h1 class="product-page-title">The <em>Collections</em></h1>
+    <p class="product-page-sub">Explore our curated selection of pure silk and breathable linen sleepwear, designed for your ultimate comfort.</p>
+    
+    <form asp-action="Index" method="get" class="filter-bar ajax-filter">
+        <input name="searchTerm" value="@Model.SearchTerm" placeholder="Search products..." />
+        <select name="categoryId">
+            <option value="">All Categories</option>
+            @foreach (var category in Model.Categories)
+            {
+                <option value="@category.CategoryId" selected="@(Model.CategoryId == category.CategoryId)">
+                    @category.CategoryName
+                </option>
+            }
+        </select>
+        <label class="check">
+            <input type="checkbox" name="isFeatured" value="true" checked="@(Model.IsFeatured == true)" />
+            Featured
+        </label>
+        <button class="filter-btn" type="submit">Filter</button>
+    </form>
+</div>
+
+<section class="section ajax-content">
+    <div class="container">
+        <div class="section-header-row anim-reveal">
+            <div>
+                <span class="section-label">Our Pieces</span>
+                <h2 class="section-title">Showing @paged.TotalCount <em>results</em></h2>
+            </div>
+        </div>
+
+        <div class="products-grid">
+            @foreach (var product in paged.Items)
+            {
+                var image = product.ThumbnailUrl ?? product.Images.OrderBy(i => i.DisplayOrder).FirstOrDefault()?.ImageUrl;
+                <div class="product-card anim-reveal hover-lift">
+                    <div class="product-img-wrap">
+                        @if (!string.IsNullOrWhiteSpace(image))
+                        {
+                            <img src="@image" class="img-base" alt="@product.Name" loading="lazy">
+                        }
+                        @if (!string.IsNullOrWhiteSpace(product.TryOnImageUrl))
+                        {
+                            <img src="@product.TryOnImageUrl" class="img-hover" alt="@product.Name" loading="lazy">
+                        }
+                        
+                        @if (string.IsNullOrWhiteSpace(image) && string.IsNullOrWhiteSpace(product.TryOnImageUrl))
+                        {
+                            <div class="product-gallery-placeholder">No image</div>
+                        }
+                        
+                        @if (product.IsFeatured)
+                        {
+                            <span class="product-badge">Featured</span>
+                        }
+                        
+                        <a href="/Product/Details/@product.ProductId" class="product-quick-add">View Details</a>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-stars">
+                            <span class="material-symbols-outlined">star</span>
+                            <span class="material-symbols-outlined">star</span>
+                            <span class="material-symbols-outlined">star</span>
+                            <span class="material-symbols-outlined">star</span>
+                            <span class="material-symbols-outlined">star</span>
+                        </div>
+                        <p class="product-meta-cat">@product.Category.CategoryName</p>
+                        <h3 class="product-name">@product.Name</h3>
+                        <p class="product-price">@product.Price.ToString("N0") VND</p>
+                    </div>
+                </div>
+            }
+        </div>
+        
+        @if (!paged.Items.Any())
+        {
+            <div class="commerce-empty">
+                <span class="material-symbols-outlined commerce-empty-icon">search_off</span>
+                <h3>No products found</h3>
+                <p>Try adjusting your filters or search term.</p>
+            </div>
+        }
+
+        @if (paged.TotalPages > 1)
+        {
+            <div class="pagination-container ajax-pagination">
+                <a href="@Url.Action("Index", new { page = paged.PageNumber - 1, searchTerm = Model.SearchTerm, categoryId = Model.CategoryId, isFeatured = Model.IsFeatured })" 
+                   class="pagination-btn @(!paged.HasPreviousPage ? "disabled" : "")">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </a>
+
+                @for (int i = 1; i <= paged.TotalPages; i++)
+                {
+                    <a href="@Url.Action("Index", new { page = i, searchTerm = Model.SearchTerm, categoryId = Model.CategoryId, isFeatured = Model.IsFeatured })" 
+                       class="pagination-btn @(i == paged.PageNumber ? "active" : "")">@i</a>
+                }
+
+                <a href="@Url.Action("Index", new { page = paged.PageNumber + 1, searchTerm = Model.SearchTerm, categoryId = Model.CategoryId, isFeatured = Model.IsFeatured })" 
+                   class="pagination-btn @(!paged.HasNextPage ? "disabled" : "")">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </a>
+            </div>
+        }
+    </div>
+</section>

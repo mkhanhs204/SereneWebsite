@@ -1,0 +1,72 @@
+@model AdminCouponFormViewModel
+@{
+    ViewData["Title"] = "Thêm mã giảm giá";
+}
+
+<section class="form-page wide">
+    <p class="eyebrow">Khu vực Quản lý</p>
+    <h1>Thêm mã giảm giá</h1>
+    <form asp-area="Manager" asp-action="Create" method="post" class="form-stack">
+        <div asp-validation-summary="ModelOnly" class="validation"></div>
+        <div class="grid two">
+            <label>
+                Mã giảm giá
+                <input asp-for="Code" />
+                <span asp-validation-for="Code"></span>
+            </label>
+            <label>
+                Loại
+                <select asp-for="Type" asp-items="EnumDisplayHelper.GetSelectList<CouponType>()"></select>
+            </label>
+        </div>
+        <label>
+            Mô tả
+            <input asp-for="Description" />
+        </label>
+        <div class="grid two">
+            <label>
+                Giá trị giảm
+                <input asp-for="DiscountValue" type="number" min="0" step="1000" />
+            </label>
+            <label>
+                Số tiền giảm tối đa
+                <input asp-for="MaxDiscountAmount" type="number" min="0" step="1000" />
+            </label>
+        </div>
+        <div class="grid two">
+            <label>
+                Giá trị đơn hàng tối thiểu
+                <input asp-for="MinOrderValue" type="number" min="0" step="1000" />
+            </label>
+            <label>
+                Số lượng sử dụng tối đa
+                <input asp-for="MaxUsageCount" type="number" min="0" />
+            </label>
+        </div>
+        <div class="grid two">
+            <label>
+                Số lần dùng tối đa mỗi người
+                <input asp-for="MaxUsagePerUser" type="number" min="1" />
+            </label>
+            <label class="check">
+                <input asp-for="IsActive" />
+                Hoạt động
+            </label>
+        </div>
+        <div class="grid two">
+            <label>
+                Ngày bắt đầu
+                <input asp-for="StartDate" type="datetime-local" />
+            </label>
+            <label>
+                Ngày kết thúc
+                <input asp-for="EndDate" type="datetime-local" />
+                <span asp-validation-for="EndDate"></span>
+            </label>
+        </div>
+        <div class="actions">
+            <button class="button primary" type="submit">Thêm mới</button>
+            <a class="button" asp-area="Manager" asp-action="Index">Hủy</a>
+        </div>
+    </form>
+</section>

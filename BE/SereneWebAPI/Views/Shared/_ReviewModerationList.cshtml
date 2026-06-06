@@ -1,0 +1,126 @@
+@model List<Review>
+@{
+    var currentStatus = ViewData["Status"] as ReviewStatus?;
+    var area = ViewContext.RouteData.Values["area"]?.ToString();
+}
+
+<div class="dashboard-card" style="margin-bottom:2rem;">
+    <form method="get" style="display:flex; gap:1rem; align-items:center;">
+        <label style="font-weight:700; font-size:0.75rem; text-transform:uppercase; color:var(--mngr-muted);">Lọc theo trạng thái:</label>
+        <select name="status" style="padding:0.6rem 1.25rem; border-radius:999px; border:1px solid var(--mngr-border); background:white; font-family:inherit; min-width:200px;">
+            <option value="">Tất cả đánh giá</option>
+            @foreach (var status in Enum.GetValues<ReviewStatus>())
+            {
+                <option value="@status" selected="@(currentStatus == status)">@status.ToVietnameseLabel()</option>
+            }
+        </select>
+        <button class="button" type="submit" style="background:var(--mngr-navy); color:white; border:none; padding:0.6rem 1.5rem;">
+            Lọc
+        </button>
+    </form>
+</div>
+
+<div class="data-table-wrap">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th style="width:200px">Sản phẩm</th>
+                <th style="width:200px">Khách hàng</th>
+                <th style="width:120px">Đánh giá</th>
+                <th>Nội dung đánh giá</th>
+                <th style="width:150px">Trạng thái</th>
+                <th style="width:180px; text-align:right">Kiểm duyệt</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="6" style="text-align:center; padding:3rem; color:var(--mngr-muted);">
+                        <span class="material-symbols-outlined" style="font-size:3rem; display:block; margin-bottom:1rem; opacity:0.3;">rate_review</span>
+                        Không tìm thấy đánh giá nào.
+                    </td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var review in Model)
+                {
+                    <tr>
+                        <td>
+                            <div style="font-weight:600; color:var(--mngr-navy); font-size:0.9rem;">@review.Product.Name</div>
+                            <div style="font-size:0.75rem; color:var(--mngr-muted)">ID: #@review.ProductId</div>
+                        </td>
+                        <td>
+                            <div style="font-weight:600; font-size:0.9rem;">@review.User.FullName</div>
+                            <div style="font-size:0.75rem; color:var(--mngr-muted)">@review.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy")</div>
+                        </td>
+                        <td>
+                            <div style="display:flex; color:#f1c40f; gap:2px;">
+                                @for(int i=0; i<5; i++) {
+                                    <span class="material-symbols-outlined" style="font-size:16px; font-variation-settings:'FILL' @(i < review.Rating ? 1 : 0)">star</span>
+                                }
+                            </div>
+                        </td>
+                        <td>
+                            <div style="background:var(--mngr-bg); padding:1rem; border-radius:var(--radius-sm); border:1px solid var(--mngr-border); position:relative;">
+                                <p style="margin:0; font-size:0.9rem; line-height:1.5;">@(review.Comment ?? "Không có bình luận.")</p>
+                                @if (!string.IsNullOrWhiteSpace(review.ImageUrl))
+                                {
+                                    <a href="@review.ImageUrl" target="_blank" style="display:inline-flex; align-items:center; gap:0.4rem; margin-top:0.5rem; font-size:0.75rem; color:var(--mngr-blue); text-decoration:none; font-weight:600;">
+                                        <span class="material-symbols-outlined" style="font-size:16px">image</span> Xem đính kèm
+                                    </a>
+                                }
+                            </div>
+                            
+                            <div style="margin-top:1rem; padding-left:1.5rem; border-left:2px solid var(--mngr-border);">
+                                <form asp-area="@area" asp-controller="Reviews" asp-action="Reply" method="post">
+                                    <input type="hidden" name="id" value="@review.ReviewId" />
+                                    <input type="hidden" name="status" value="@currentStatus" />
+                                    <textarea name="reply" rows="2" placeholder="Viết phản hồi..." 
+                                              style="width:100%; padding:0.75rem; border-radius:var(--radius-sm); border:1px solid var(--mngr-border); font-size:0.85rem; font-family:inherit; outline:none; transition:border-color 0.2s;"
+                                              onfocus="this.style.borderColor='var(--mngr-blue)'" onblur="this.style.borderColor='var(--mngr-border)'">@review.AdminReply</textarea>
+                                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.5rem;">
+                                        @if (review.RepliedAt.HasValue) {
+                                            <span style="font-size:0.7rem; color:var(--mngr-muted)">Đã phản hồi lần cuối: @review.RepliedAt.Value.ToLocalTime().ToString("MMM dd")</span>
+                                        } else { <span></span> }
+                                        <button class="button small" type="submit" style="font-size:0.7rem; padding:0.4rem 1rem;">Gửi phản hồi</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="status-pill @review.Status.ToString().ToLowerInvariant()" style="font-size:0.65rem;">
+                                @review.Status.ToVietnameseLabel()
+                            </span>
+                        </td>
+                        <td style="text-align:right">
+                            <div style="display:flex; flex-direction:column; gap:0.5rem; align-items:flex-end;">
+                                @if (review.Status != ReviewStatus.Approved)
+                                {
+                                    <form asp-area="@area" asp-controller="Reviews" asp-action="Approve" method="post" style="width:100%">
+                                        <input type="hidden" name="id" value="@review.ReviewId" />
+                                        <input type="hidden" name="status" value="@currentStatus" />
+                                        <button class="button small btn-success-mngr" type="submit" style="width:100%; justify-content:center;">
+                                            <span class="material-symbols-outlined" style="font-size:16px">check</span> Duyệt
+                                        </button>
+                                    </form>
+                                }
+                                @if (review.Status != ReviewStatus.Rejected)
+                                {
+                                    <form asp-area="@area" asp-controller="Reviews" asp-action="Reject" method="post" style="width:100%">
+                                        <input type="hidden" name="id" value="@review.ReviewId" />
+                                        <input type="hidden" name="status" value="@currentStatus" />
+                                        <button class="button small btn-danger-mngr" type="submit" style="width:100%; justify-content:center;">
+                                            <span class="material-symbols-outlined" style="font-size:16px">close</span> Từ chối
+                                        </button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

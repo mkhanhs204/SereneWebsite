@@ -1,0 +1,64 @@
+@model ProductFitProfile?
+
+@if (Model != null)
+{
+    var tags = new List<string>();
+    if (Model.BreathabilityScore >= 8) tags.Add("Cool and breathable");
+    if (Model.WarmthScore >= 7) tags.Add("Best for colder nights");
+    if (Model.SoftnessScore >= 8) tags.Add("Soft on skin");
+    if (Model.StretchScore >= 7) tags.Add("Flexible movement");
+    if (Model.FabricDrape == FabricDrape.Flowy) tags.Add("Vải rũ mềm");
+
+    var bestFor = tags.Any()
+        ? string.Join(", ", tags)
+        : "everyday sleep, relaxed home wear";
+
+    <section class="fabric-feel-card">
+        <div class="fabric-feel-head">
+            <div>
+                <p class="fabric-feel-kicker">Fabric feel</p>
+                <h3>Touch and comfort profile</h3>
+            </div>
+            <span class="material-symbols-outlined">texture</span>
+        </div>
+
+        <div class="fabric-score-grid">
+            <div class="fabric-score-item">
+                <span>Softness</span>
+                <strong>@Model.SoftnessScore/10</strong>
+                <div class="fabric-meter"><i style="width:@(Model.SoftnessScore * 10)%"></i></div>
+            </div>
+            <div class="fabric-score-item">
+                <span>Breathability</span>
+                <strong>@Model.BreathabilityScore/10</strong>
+                <div class="fabric-meter"><i style="width:@(Model.BreathabilityScore * 10)%"></i></div>
+            </div>
+            <div class="fabric-score-item">
+                <span>Warmth</span>
+                <strong>@Model.WarmthScore/10</strong>
+                <div class="fabric-meter"><i style="width:@(Model.WarmthScore * 10)%"></i></div>
+            </div>
+            <div class="fabric-score-item">
+                <span>Stretch</span>
+                <strong>@Model.StretchScore/10</strong>
+                <div class="fabric-meter"><i style="width:@(Model.StretchScore * 10)%"></i></div>
+            </div>
+        </div>
+
+        <div class="fabric-traits">
+            <span>Co giãn @Model.FabricStretch.ToVietnameseLabel()</span>
+            <span>Độ rũ @Model.FabricDrape.ToVietnameseLabel()</span>
+            <span>Độ dày @Model.FabricThickness.ToVietnameseLabel()</span>
+        </div>
+
+        <div class="fabric-best-for">
+            <span>Best for</span>
+            <p>@bestFor</p>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Notes))
+        {
+            <p class="fabric-note">@Model.Notes</p>
+        }
+    </section>
+}

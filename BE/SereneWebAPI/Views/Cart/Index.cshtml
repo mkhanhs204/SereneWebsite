@@ -1,0 +1,114 @@
+@model Cart?
+@{
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+    ViewData["Title"] = "Giỏ hàng của bạn";
+    ViewData["ActiveMenu"] = "Shop";
+    var items = Model?.CartItems ?? new List<CartItem>();
+    var total = items.Sum(i => i.UnitPrice * i.Quantity);
+}
+
+<section class="commerce-page ajax-content">
+    <div class="commerce-shell">
+        <header class="commerce-header anim-reveal">
+            <div>
+                <p class="commerce-kicker">Sản phẩm</p>
+                <h1 class="commerce-title"><em>Giỏ hàng</em> của bạn</h1>
+                <p class="commerce-subtitle">@items.Count sản phẩm đã sẵn sàng.</p>
+            </div>
+            @if (items.Any())
+            {
+                <form asp-action="Clear" method="post" style="margin-top: auto;">
+                    <button class="commerce-button danger small" type="submit">
+                        <span class="material-symbols-outlined">delete_sweep</span> Xóa tất cả
+                    </button>
+                </form>
+            }
+        </header>
+
+        @if (!items.Any())
+        {
+            <section class="commerce-empty anim-reveal">
+                <span class="commerce-empty-icon material-symbols-outlined">shopping_bag</span>
+                <h2>Giỏ hàng của bạn đang trống</h2>
+                <p class="commerce-subtitle">Khám phá nghệ thuật sống mềm mại với các bộ sưu tập của chúng tôi.</p>
+                <a class="commerce-button primary" asp-controller="Product" asp-action="Index" style="max-width: 300px; margin: 2rem auto 0;">Bắt đầu mua sắm</a>
+            </section>
+        }
+        else
+        {
+            <div class="commerce-grid">
+                <section class="commerce-table-card anim-reveal">
+                    <table class="commerce-table">
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th>Giá</th>
+                                <th>SL</th>
+                                <th>Tổng cộng</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in items)
+                            {
+                                var lineTotal = item.UnitPrice * item.Quantity;
+                                <tr class="cart-item-row">
+                                    <td>
+                                        <div class="cart-product">
+                                            <strong>@item.Variant.Product.Name</strong>
+                                            <span>@item.Variant.Size / @item.Variant.Color</span>
+                                        </div>
+                                    </td>
+                                    <td>@item.UnitPrice.ToString("N0") VND</td>
+                                    <td style="width: 120px;">
+                                        <form asp-action="Update" method="post">
+                                            <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                            <input type="number" name="quantity" value="@item.Quantity" min="1" max="99" class="product-qty-input cart-qty-input" />
+                                        </form>
+                                    </td>
+                                    <td><strong>@lineTotal.ToString("N0")</strong></td>
+                                    <td style="width: 50px;">
+                                        <form asp-action="Remove" method="post">
+                                            <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                            <button type="button" class="ajax-cart-remove" style="background:none; border:none; color:#e74c3c; cursor:pointer;">
+                                                <span class="material-symbols-outlined">delete</span>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </section>
+
+                <aside class="commerce-summary anim-reveal">
+                    <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; margin-bottom:1.5rem;">Tóm tắt đơn hàng</h3>
+                    <div class="summary-row">
+                        <span>Tổng tiền hàng</span>
+                        <strong>@total.ToString("N0") VND</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Phí vận chuyển</span>
+                        <span style="font-style:italic">Tính khi thanh toán</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Tổng cộng</span>
+                        <strong>@total.ToString("N0") VND</strong>
+                    </div>
+                    
+                    <a class="commerce-button primary" asp-controller="Order" asp-action="Checkout">
+                        Thanh toán an toàn <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                    <a class="commerce-button" asp-controller="Product" asp-action="Index" style="border:none">
+                        Tiếp tục mua sắm
+                    </a>
+                    
+                    <div style="margin-top:2rem; padding:1rem; background:rgba(26,42,58,0.03); border-radius:var(--radius-sm); font-size:0.75rem; color:var(--clr-muted); display:flex; gap:0.5rem; align-items:center;">
+                        <span class="material-symbols-outlined" style="font-size:1rem">verified_user</span>
+                        Thanh toán an toàn được bảo mật bởi Lumiere.
+                    </div>
+                </aside>
+            </div>
+        }
+    </div>
+</section>
